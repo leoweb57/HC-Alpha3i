@@ -1,0 +1,33 @@
+# Chaîne minimale pour AutoTest, en syntaxe GitHub Actions (Gitea et Forgejo Actions la reprennent).
+# NON EXÉCUTÉ : votre forge et ses runners sont à confirmer. À placer dans .gitea/workflows/ ou .forgejo/workflows/.
+# C'est le « lot 0 » de votre document INDUSTRIALISATION : typecheck et node --check, avant toute revue par un modèle.
+name: verifications
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Types du service d'agents
+        working-directory: agent-service
+        run: |
+          npm ci
+          npm run typecheck
+      - name: Syntaxe de l'interface
+        run: node --check desktop/renderer/app.js
+      - name: Fins de ligne des .bat
+        run: |
+          mauvais=$(git ls-files '*.bat' | while read -r f; do grep -lq $'\r$' "$f" || echo "$f"; done)
+          if [ -n "$mauvais" ]; then echo "En LF : $mauvais"; exit 1; fi
+      - name: Les trois a3i.css sont identiques
+        run: |
+          cmp agent-service/public/a3i.css desktop/renderer/a3i.css
+          cmp agent-service/public/a3i.css form/a3i.css

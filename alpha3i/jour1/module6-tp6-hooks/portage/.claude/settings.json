@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": ["Bash(node jeu-essai/comparer.mjs *)", "PowerShell(node jeu-essai/comparer.mjs *)"],
+    "deny": ["Read(./resultat-a-la-main/**)", "Edit(./resultat-a-la-main/**)", "Edit(./source-delphi/**)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-references.mjs"]
+          }
+        ]
+      }
+    ]
+  }
+}

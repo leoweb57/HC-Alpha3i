@@ -14,6 +14,7 @@ Dépôt de la formation « Claude Code : étendre et automatiser » (Human Coder
 | `tp5-sous-agents/` | Un sous-agent relecteur, des explorations en parallèle |
 | `tp6-reglages-hooks/` | Permissions et hooks |
 | `tp7-claude-p/` | Claude Code dans un script |
+| `alpha3i/` | Session du 14 au 17 décembre : les exemples adaptés aux cas d'Alpha 3i et d'Atelog, rangés par jour, module et TP |
 
 Chaque dossier de TP a un `README.md` (le point de départ, ce qu'il faut faire, le critère de réussite) et un dossier `exemple/`.
 
