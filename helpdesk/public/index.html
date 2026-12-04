@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HelpDesk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>HelpDesk</h1>
+      <p>Tickets de support · appli d'exemple</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="titre-nouveau">
+        <h2 id="titre-nouveau">Nouveau ticket</h2>
+        <form id="formulaire">
+          <label>Titre <input name="titre" required minlength="3" /></label>
+          <label>Client <input name="client" required /></label>
+          <label>
+            Priorité
+            <select name="priorite">
+              <option value="basse">Basse</option>
+              <option value="normale" selected>Normale</option>
+              <option value="haute">Haute</option>
+              <option value="critique">Critique</option>
+            </select>
+          </label>
+          <label class="large">Description <textarea name="description" rows="2"></textarea></label>
+          <button type="submit">Créer le ticket</button>
+          <p id="message" role="status"></p>
+        </form>
+      </section>
+
+      <section aria-labelledby="titre-liste">
+        <h2 id="titre-liste">Tickets</h2>
+        <div class="barre">
+          <label>
+            Statut
+            <select id="filtre-statut">
+              <option value="">Tous</option>
+              <option value="ouvert">Ouverts</option>
+              <option value="en_cours">En cours</option>
+              <option value="clos">Clos</option>
+            </select>
+          </label>
+          <button id="precedente" type="button">Page précédente</button>
+          <span id="pagination"></span>
+          <button id="suivante" type="button">Page suivante</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>N°</th>
+              <th>Titre</th>
+              <th>Client</th>
+              <th>Priorité</th>
+              <th>Statut</th>
+              <th>Agent</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="lignes"></tbody>
+        </table>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+--- a/helpdesk/src/services/tickets.ts
++++ b/helpdesk/src/services/tickets.ts
+@@ -54,7 +54,7 @@
+     throw new ErreurMetier(400, `Statut inconnu : ${options.statut}.`);
+   }
+   const statut = options.statut as Statut | undefined;
+-  const decalage = page * parPage;
++  const decalage = (page - 1) * parPage;
+   return {
+     tickets: pageDeTickets(parPage, decalage, statut).map((t) => afficher(t, maintenant)),
+     total: compterTickets(statut),
+--- a/helpdesk/src/services/retard.ts
++++ b/helpdesk/src/services/retard.ts
+@@ -12,6 +12,6 @@
+ export function estEnRetard(ticket: Ticket, maintenant: Date = new Date()): boolean {
+   if (ticket.statut === 'clos') return false;
+   const creeLe = new Date(ticket.cree_le);
+-  const heuresEcoulees = maintenant.getHours() - creeLe.getHours();
++  const heuresEcoulees = (maintenant.getTime() - creeLe.getTime()) / 3_600_000;
+   return heuresEcoulees > DELAIS_HEURES[ticket.priorite];
+ }
+--- a/helpdesk/src/services/priorite.ts
++++ b/helpdesk/src/services/priorite.ts
+@@ -3,9 +3,10 @@
+ 
+ /**
+  * Priorité affichée aux agents : un ticket en retard monte d'un cran,
+- * pour remonter dans leur file.
++ * pour remonter dans leur file. Un ticket critique reste critique.
+  */
+ export function prioriteEffective(ticket: Ticket, maintenant: Date = new Date()): Priorite {
+   if (!estEnRetard(ticket, maintenant)) return ticket.priorite;
+-  return PRIORITES[PRIORITES.indexOf(ticket.priorite) + 1];
++  const cran = Math.min(PRIORITES.indexOf(ticket.priorite) + 1, PRIORITES.length - 1);
++  return PRIORITES[cran];
+ }
+--- /dev/null
++++ b/helpdesk/tests/priorite.test.ts
+@@ -0,0 +1,36 @@
++import { describe, expect, it } from 'vitest';
++import { prioriteEffective } from '../src/services/priorite.js';
++import type { Ticket } from '../src/types.js';
++
++const maintenant = new Date('2026-12-14T12:00:00Z');
++
++function ticket(partiel: Partial<Ticket>): Ticket {
++  return {
++    id: 1,
++    titre: 'Un ticket',
++    description: '',
++    priorite: 'normale',
++    statut: 'ouvert',
++    agent_id: null,
++    client: 'Garage Lemoine',
++    cree_le: '2026-12-14T11:00:00Z',
++    clos_le: null,
++    ...partiel,
++  };
++}
++
++describe('priorité effective', () => {
++  it('un ticket dans les temps garde sa priorité', () => {
++    expect(prioriteEffective(ticket({ priorite: 'haute' }), maintenant)).toBe('haute');
++  });
++
++  it('un ticket en retard monte d’un cran', () => {
++    const t = ticket({ priorite: 'haute', cree_le: '2026-12-13T12:00:00Z' });
++    expect(prioriteEffective(t, maintenant)).toBe('critique');
++  });
++
++  it('un ticket critique en retard reste critique', () => {
++    const t = ticket({ priorite: 'critique', cree_le: '2026-12-13T12:00:00Z' });
++    expect(prioriteEffective(t, maintenant)).toBe('critique');
++  });
++});

@@ -1,0 +1,23 @@
+--- a/helpdesk/src/routes/tickets.ts
++++ b/helpdesk/src/routes/tickets.ts
+@@ -1,4 +1,5 @@
+ import { Router } from 'express';
++import { tous } from '../depot/base.js';
+ import {
+   assignerTicket,
+   cloturerTicket,
+@@ -29,6 +30,14 @@
+   res.json(listerTicketsEnRetard());
+ });
+ 
++routesTickets.get('/recherche', (req, res) => {
++  const q = String(req.query.q ?? '');
++  const limite = 50;
++  console.log('recherche de', q);
++  const lignes = tous(`SELECT * FROM tickets WHERE titre LIKE '%${q}%' ORDER BY id`);
++  res.json(lignes);
++});
++
+ routesTickets.get('/:id', (req, res) => {
+   res.json(lireTicket(Number(req.params.id)));
+ });
