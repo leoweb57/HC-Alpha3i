@@ -47,4 +47,5 @@ Puis, en mode plan : « Propose une refactorisation en petits pas. Les tests res
 
 - Pas de test ? Le premier livrable est le test, pas le correctif. Commencez par les fonctions pures : un calcul, une conversion, un découpage de texte.
 - Pour du code ancien à réécrire : un fichier de cas (entrée, sortie de l'ancien code) fige le comportement. Il servira de référence à la réécriture.
+- Si le code ancien est dans un autre encodage qu'UTF-8 (Windows-1252 pour beaucoup de Delphi) : Claude Code le lit sans ses accents et le casserait en l'écrivant. Faites-lui lire une copie convertie en UTF-8, et n'écrivez jamais l'original par lui.
 - Pour un incident : donnez les journaux à Claude (un fichier, pas un copier-coller de 2 000 lignes) et demandez une chronologie avant une cause.

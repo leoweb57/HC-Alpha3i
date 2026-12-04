@@ -45,3 +45,5 @@ La lecture de `.env` est refusée, un `rm -rf` est bloqué, Claude ne finit pas 
 - Remplacez `npm test` par votre commande, et la liste des dossiers surveillés par les vôtres.
 - Interdisez la lecture de vos fichiers de secrets par leur nom : `Read(./config/*.secret.json)`.
 - Un hook `PreToolUse` sur `Edit|Write` peut refuser un fichier selon une règle de l'équipe : une fin de ligne, un encodage, un dossier généré.
+- Pour un portage : les fichiers de référence (les résultats attendus, le script qui compare) ne doivent pas pouvoir être modifiés. `exemple/.claude/hooks/proteger-references.mjs` le fait pour `Edit` et `Write` ; il n'est pas branché dans `settings.json`, la marche à suivre est en tête du fichier.
+- Un hook se teste sans Claude, avec des actions simulées, comme plus haut : gardez ces essais dans un script, il vous dira si une règle refuse à tort.
