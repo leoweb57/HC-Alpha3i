@@ -1,8 +1,16 @@
 # TP 5 · Un relecteur qui apprend, trois explorateurs (25 min)
 
-## Point de départ
+## Point de départ : au choix
+
+### Sur HelpDesk
 
 Le changement du TP 4 est toujours là, corrigé ou non.
+
+### Sur votre projet
+
+- **myScore (Delphi)** : la carte de migration : un sous-agent explorateur par lot d'unités, un format de réponse imposé. Le guide : [`alpha3i/jour1/module5-tp5-sous-agents/carte-du-delphi.md`](../alpha3i/jour1/module5-tp5-sous-agents/carte-du-delphi.md).
+
+Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
 ## À faire
 

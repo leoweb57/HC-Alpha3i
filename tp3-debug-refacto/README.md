@@ -1,8 +1,17 @@
 # TP 3 · Corriger, révéler, faire relire (20 min)
 
-## Point de départ
+## Point de départ : au choix
+
+### Sur HelpDesk
 
 Dans `helpdesk/`, `npm test` affiche deux tests rouges. Un troisième bug existe, qu'aucun test ne montre : vous l'avez peut-être repéré au TP 2.
+
+### Sur votre projet
+
+- **myScore, le modèle horaire (Delphi)** : figez l'ancien code avec les sept cas relevés, et comparez ancien et nouveau avec `comparer.mjs`. Le guide : [`alpha3i/jour1/module3-tp3-figer/portage-modele-horaire.md`](../alpha3i/jour1/module3-tp3-figer/portage-modele-horaire.md).
+- **AutoTest** : écrivez les premiers tests du service d'agents, en partant d'un défaut constaté.
+
+Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
 ## À faire
 

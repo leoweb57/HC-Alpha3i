@@ -1,8 +1,16 @@
 # TP 7 · Un script de revue automatique (15 min)
 
-## Point de départ
+## Point de départ : au choix
+
+### Sur HelpDesk
 
 `revue_diff.mjs` : un squelette. Il lit le diff et prépare la consigne. Il manque trois morceaux, marqués `À COMPLÉTER`.
+
+### Sur votre projet
+
+- **AutoTest ou myScore** : lancez le script sur le diff d'une de vos branches, avant un commit. C'est le brouillon du job de revue en CI de mercredi.
+
+Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
 ## À faire
 

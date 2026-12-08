@@ -1,8 +1,17 @@
 # TP 6 · Un fichier de réglages pour l'équipe (30 min)
 
-## Point de départ
+## Point de départ : au choix
+
+### Sur HelpDesk
 
 Dans `helpdesk/` : copiez `.env.example` en `.env`. Pas encore de `.claude/settings.json`.
+
+### Sur votre projet
+
+- **AutoTest** : interdire le fichier de configuration, garder les `.bat` en CRLF. Le guide : [`alpha3i/jour1/module6-tp6-hooks/autotest/`](../alpha3i/jour1/module6-tp6-hooks/autotest/).
+- **Le portage Delphi** : protéger les résultats de référence par un hook. Le guide : [`alpha3i/jour1/module6-tp6-hooks/portage/`](../alpha3i/jour1/module6-tp6-hooks/portage/).
+
+Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
 ## À faire
 

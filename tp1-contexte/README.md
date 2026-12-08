@@ -4,6 +4,8 @@
 
 Votre propre projet, s'il a un `CLAUDE.md`. Sinon `helpdesk/CLAUDE.md` : 130 lignes, en partie périmées.
 
+Pour AutoTest, un exemple de `CLAUDE.md` et deux règles : [`alpha3i/jour1/module1-tp1-contexte/autotest/`](../alpha3i/jour1/module1-tp1-contexte/autotest/).
+
 ## À faire
 
 1. **Mesurer.** `/context all`, section **Memory files** : ce que pèsent le `CLAUDE.md`, les règles chargées et la mémoire. Ignorez les MCP et les skills.

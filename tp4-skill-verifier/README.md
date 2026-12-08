@@ -1,6 +1,8 @@
 # TP 4 · Écrire le skill /verifier (35 min)
 
-## Point de départ
+## Point de départ : au choix
+
+### Sur HelpDesk
 
 Commitez d'abord votre travail des TP précédents. Puis appliquez le changement fourni, depuis la racine du dépôt :
 
@@ -9,6 +11,13 @@ git apply tp4-skill-verifier/changement.patch
 ```
 
 Il ajoute une recherche de tickets (`GET /tickets/recherche?q=`). Il contient au moins trois défauts. Ne les cherchez pas à la main.
+
+### Sur votre projet
+
+- **AutoTest** : un `/verifier` adapté au service d'agents. Le guide : [`alpha3i/jour1/module4-tp4-skill/autotest/verifier/SKILL.md`](../alpha3i/jour1/module4-tp4-skill/autotest/verifier/SKILL.md).
+- **Le portage Delphi** : un skill de portage, à confronter au vôtre. Le guide : [`alpha3i/jour1/module4-tp4-skill/portage/portage/SKILL.md`](../alpha3i/jour1/module4-tp4-skill/portage/portage/SKILL.md).
+
+Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
 ## À faire
 

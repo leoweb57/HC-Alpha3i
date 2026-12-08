@@ -1,8 +1,17 @@
 # TP 2 · Cartographier HelpDesk (30 min)
 
-## Point de départ
+## Point de départ : au choix
+
+### Sur HelpDesk
 
 Vous ne connaissez pas le code de `helpdesk/`. Vous voulez le comprendre et en tirer une documentation.
+
+### Sur votre projet
+
+- **myScore, le modèle horaire (Delphi)** : faites expliquer les trois unités, puis extraire les règles métier, avec fichier et ligne. Le guide : [`alpha3i/jour1/module2-tp2-analyse/portage-modele-horaire.md`](../alpha3i/jour1/module2-tp2-analyse/portage-modele-horaire.md).
+- **AutoTest** : cartographiez le service d'agents : couches, points d'entrée, trajet d'un `POST /run`.
+
+Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
 ## À faire
 
