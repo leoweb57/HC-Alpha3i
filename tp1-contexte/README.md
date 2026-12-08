@@ -7,13 +7,15 @@ Votre propre projet, s'il a un `CLAUDE.md`. Sinon `helpdesk/CLAUDE.md` : 130 lig
 ## À faire
 
 1. **Mesurer.** `/context all`, section **Memory files** : ce que pèsent le `CLAUDE.md`, les règles chargées et la mémoire. Ignorez les MCP et les skills.
-2. **Auditer.** `/doctor prompt-audit CLAUDE.md` : il propose ce qu'il faut supprimer, corriger ou mettre en place. Une dizaine de minutes : lancez-le tôt.
+2. **Auditer.** `/doctor prompt-audit` propose ce qu'il faut supprimer, corriger ou mettre en place. Une dizaine de minutes : lancez-le tôt.
+   - `/doctor prompt-audit CLAUDE.md` : le seul `CLAUDE.md`, plus rapide ;
+   - `/doctor prompt-audit`, sans argument : toutes les instructions, règles comprises, si vous avez le temps.
 3. **Optimiser.** Appliquez ses propositions avec ce qu'on a vu dans la formation :
    - pas ce que Claude lit seul dans le code, ni les évidences ;
    - les consignes propres à certains fichiers dans des règles, avec `paths` ;
    - les documents longs importés avec `@chemin`, ou simplement cités ;
    - vos préférences personnelles dans `CLAUDE.local.md`.
-4. **Vérifier.** `/context all` : le poids a-t-il baissé ? Relancez `/doctor prompt-audit CLAUDE.md` : reste-t-il des remarques ?
+4. **Vérifier.** `/context all` : le poids a-t-il baissé ? Relancez l'audit : reste-t-il des remarques ?
 
 ## C'est réussi quand
 
