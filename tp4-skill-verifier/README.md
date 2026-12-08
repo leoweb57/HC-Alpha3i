@@ -24,6 +24,7 @@ Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt p
 1. **Écrire.** `helpdesk/.claude/skills/verifier/SKILL.md` : la description, le diff injecté avec `` !`git diff` ``, puis les quatre étapes (ce qui a changé, le linter, la guideline, les retours).
 2. **Éprouver.** Lancez `/verifier`. Puis, dans une session neuve, écrivez « vérifie mes changements » : le skill se déclenche-t-il seul ?
 3. **Mesurer.** Session neuve, sans le skill (renommez le dossier) : « vérifie mes changements avant le commit ». Comparez les deux sorties.
+   En option, avec le plugin skill-creator, qui rejoue vos prompts de test avec et sans le skill et compare les résultats : `/plugin install skill-creator@claude-plugins-official`, puis « Évalue mon skill /verifier ».
 
 ## C'est réussi quand
 
