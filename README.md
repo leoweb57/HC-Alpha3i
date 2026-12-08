@@ -9,7 +9,7 @@ Dépôt de la formation « Claude Code : étendre et automatiser » (Human Coder
 | `helpdesk/` | L'appli d'exemple : des tickets de support, en TypeScript. Elle a des défauts volontaires |
 | `tp1-contexte/` | Optimiser nos instructions |
 | `tp2-analyse/` | Cartographier une base de code |
-| `tp3-debug-refacto/` | Corriger depuis un test rouge, révéler un bug, faire relire |
+| `tp3-debug-refacto/` | Déboguer, tester, refactoriser : essayer les outils |
 | `tp4-skill-verifier/` | Écrire un skill |
 | `tp5-sous-agents/` | Un sous-agent relecteur, des explorations en parallèle |
 | `tp6-reglages-hooks/` | Permissions et hooks |

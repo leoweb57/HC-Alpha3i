@@ -1,4 +1,4 @@
-# TP 3 · Corriger, révéler, faire relire (20 min)
+# TP 3 · Déboguer, tester, refactoriser : essayer les outils (30 min)
 
 ## Point de départ : au choix
 
@@ -13,17 +13,46 @@ Dans `helpdesk/`, `npm test` affiche deux tests rouges. Un troisième bug existe
 
 Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
+## L'idée
+
+Essayer chaque méthode et chaque outil, voir ce qu'il apporte. On n'installe rien de durable : skills, agents et pipelines viennent mardi et mercredi.
+
+## Avant de commencer : les plugins
+
+```bash
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install code-simplifier@claude-plugins-official --scope user
+```
+
+Constaté le 8 décembre : sans la première commande, le plugin est introuvable. Installé avec `--scope project`, il n'a pas été chargé.
+
 ## À faire
 
-1. **Corriger.** Donnez à Claude la sortie de `npm test`, pas votre impression. Un test à la fois : la pagination, puis les tickets en retard. Demandez la cause avant le correctif.
-2. **Révéler.** Le bug caché est dans `src/services/priorite.ts`. Demandez d'abord le test qui le montre (il doit échouer), puis la correction.
-3. **Faire relire.** Lancez `/code-review` sur vos corrections. Triez les constats : Important, Pre-existing, Nit.
+1. **Déboguer (10 min).** Donnez le contexte, pas une impression : la sortie de `npm test`. Cadrez : constaté, attendu, critère d'acceptation. Demandez la cause avant le correctif. Puis le bug caché de `src/services/priorite.ts` : le test qui le montre d'abord, la correction ensuite.
+2. **Tester (5 min).** `/verify GET /tickets?page=2&parPage=10 doit renvoyer les tickets 11 à 20`. Claude lance le serveur, interroge l'API et rend un verdict avec la preuve.
+3. **Refactoriser (10 min).** Sur `src/services/penalite.ts`, au choix :
+   - `/simplify src/services/penalite.ts` (intégré) ;
+   - « Utilise l'agent code-simplifier sur src/services/penalite.ts » (plugin).
+
+   Lancez `npm test` avant et après : les tests qui passaient passent toujours.
+4. **Faire relire (5 min).** `/code-review` sur vos changements. Triez : Important, Pre-existing, Nit.
 
 ## C'est réussi quand
 
-- `npm test` : tous les tests passent, sans qu'aucun test existant ait été modifié.
-- Un nouveau fichier `tests/priorite.test.ts` couvre le cas du ticket critique en retard.
-- Vous savez dire, pour chaque constat de la revue, si vous le corrigez ou non, et pourquoi.
+- Les deux tests rouges et le bug caché sont corrigés, avec un nouveau test pour le bug caché.
+- `penalite.ts` est refactorisé, et les mêmes tests passent avant et après.
+- Vous savez dire ce que chaque outil essayé vous a apporté.
+
+## Ce qu'on a mesuré sur HelpDesk (8 décembre)
+
+| Outil | Ce qu'il a fait | Durée | Coût |
+|---|---|---|---|
+| `/verify` | Lancé le serveur, interrogé l'API, verdict ÉCHEC : la page 2 renvoie 480 à 483 | 1 min | 0,70 $ |
+| `/simplify` | `penalite.ts` en un tableau de barèmes, comportement comparé sur 20 000 cas | 1 min 40 | 1,40 $ |
+| agent code-simplifier | La même refactorisation, mêmes 18 tests verts avant et après | 2 min 20 | 1,20 $ |
+| `/batch` | Sur une petite tâche (des JSDoc), a fait le travail lui-même, sans sous-agents | 1 min | 0,55 $ |
+
+`/batch` sert aux gros changements (5 à 30 unités en parallèle) : pas dans ce TP. `code-modernization` demande trois commandes de préparation avant la première analyse : à découvrir chez soi, pas en 30 minutes.
 
 ## Des prompts qui marchent
 
@@ -36,17 +65,6 @@ Ne corrige pas encore.
 Dans src/services/priorite.ts, que renvoie prioriteEffective pour un ticket critique en retard ?
 Écris d'abord le test qui le montre. Lance-le : il doit échouer. Corrige ensuite.
 ```
-
-## S'il reste du temps : figer avant de réécrire
-
-`src/services/penalite.ts` est le module à refactoriser. Avant d'y toucher :
-
-```text
-Écris des tests de caractérisation pour calculerPenalites : ils décrivent ce que le code fait
-aujourd'hui, pas ce qu'il devrait faire. Couvre chaque branche. Ne modifie pas penalite.ts.
-```
-
-Puis, en mode plan : « Propose une refactorisation en petits pas. Les tests restent verts après chaque pas. »
 
 ## Exemple
 
