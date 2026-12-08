@@ -1,4 +1,4 @@
-# TP 1 · Remettre d'aplomb le contexte de HelpDesk (25 min)
+# TP 1 · Optimiser le contexte dans CLAUDE.md (25 min)
 
 ## Point de départ
 
@@ -14,7 +14,6 @@ Votre propre projet, s'il a un `CLAUDE.md`. Sinon `helpdesk/CLAUDE.md` : 130 lig
    - les documents longs importés avec `@chemin`, ou simplement cités ;
    - vos préférences personnelles dans `CLAUDE.local.md`.
 4. **Vérifier.** `/context all` : le poids a-t-il baissé ? Relancez `/doctor prompt-audit CLAUDE.md` : reste-t-il des remarques ?
-5. **Piloter**, s'il reste du temps : une petite modification, `! npm test`, `/diff`, `/rewind`, `/btw`, `/effort`.
 
 ## C'est réussi quand
 
