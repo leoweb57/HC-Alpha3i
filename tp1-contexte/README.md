@@ -1,29 +1,16 @@
 # TP 1 · Remettre d'aplomb le contexte de HelpDesk (25 min)
 
-## But
-
-Un `CLAUDE.md` plus court, et juste : chaque ligne est vraie, sert à chaque session, et ne dit rien que Claude trouverait seul dans le code. Moins de lignes, c'est moins de contexte payé à chaque message, et des consignes mieux suivies.
-
 ## Point de départ
 
-- **Vous avez déjà un projet avec un `CLAUDE.md`** : faites le TP dessus, dans votre projet. C'est le cas le plus utile.
-- **Sinon** : `helpdesk/CLAUDE.md`, 130 lignes, en partie périmées. Il parle de Jest, de MySQL, de React et de commandes qui n'existent plus.
+Votre propre projet, s'il a un `CLAUDE.md`. Sinon `helpdesk/CLAUDE.md` : 130 lignes, en partie périmées.
 
 ## À faire
 
-1. **Mesurer.** Lancez `claude` à la racine du projet, puis `/context all`. Ne lisez que la section **Memory files** : les `CLAUDE.md`, les règles et la mémoire chargés, avec le poids de chacun. Vos serveurs MCP et vos skills s'affichent aussi : ignorez-les pour ce TP.
-2. **Auditer.** Lancez `/doctor prompt-audit CLAUDE.md`. Il n'analyse que ce fichier : il vérifie chaque affirmation dans le code et propose, pour chaque partie, comment l'optimiser. Comptez une dizaine de minutes : lancez-le tôt.
-3. **Optimiser.** Lisez les retours de l'audit. Pour chacun, décidez avec ce qu'on a vu dans le module :
-   - une ligne fausse, évidente ou que Claude lit dans le code : la supprimer ;
-   - une consigne qui ne vaut que pour certains fichiers (les tests, le SQL…) : une règle dans `.claude/rules/`, avec `paths` ;
-   - un long document de référence : le citer par son chemin, ou l'importer avec `@chemin` s'il doit être lu à chaque session ;
-   - une note pour les collègues, pas pour Claude : un commentaire HTML ;
-   - une préférence à vous : `CLAUDE.local.md` ;
-   - une procédure en plusieurs étapes : un skill (module 4) ; une règle sans exception : un hook (module 6).
-
-   Appliquez les changements.
-4. **Vérifier.** Relancez `/context all` : comparez le poids avant et après.
-5. **Piloter**, s'il reste du temps. Demandez une petite modification (un message d'erreur, par exemple). Lancez les tests avec `! npm test`, regardez `/diff`, annulez avec `/rewind`. Essayez `/btw` et `/effort`.
+1. **Mesurer.** `/context all`, section **Memory files** : les `CLAUDE.md`, les règles et la mémoire chargés, et ce qu'ils pèsent. Ignorez les MCP et les skills.
+2. **Auditer.** `/doctor prompt-audit CLAUDE.md` : il n'analyse que ce fichier. Une dizaine de minutes : lancez-le tôt.
+3. **Optimiser.** À partir des retours de l'audit, avec ce qu'on a vu : règles avec `paths`, import `@`, `CLAUDE.local.md`…
+4. **Vérifier.** `/context all` à nouveau : le poids avant et après.
+5. **Piloter**, s'il reste du temps : une petite modification, `! npm test`, `/diff`, `/rewind`, `/btw`, `/effort`.
 
 ## C'est réussi quand
 
