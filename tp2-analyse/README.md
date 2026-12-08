@@ -15,7 +15,7 @@ Vous ne connaissez pas le code de `helpdesk/`. Vous voulez le comprendre et en t
 
 ## C'est réussi quand
 
-- `docs/ARCHITECTURE.md` existe, avec un schéma, et votre voisin y retrouve le trajet d'une requête.
+- `docs/ARCHITECTURE.md` existe, avec un schéma et le trajet d'une requête.
 - Vous avez une liste de zones à risque, avec des fichiers et des lignes.
 - Vous savez dire ce que l'outil essayé apporte, ou non, face à la méthode.
 
