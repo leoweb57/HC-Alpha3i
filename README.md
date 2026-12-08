@@ -7,7 +7,7 @@ Dépôt de la formation « Claude Code : étendre et automatiser » (Human Coder
 | Dossier | Contenu |
 |---|---|
 | `helpdesk/` | L'appli d'exemple : des tickets de support, en TypeScript. Elle a des défauts volontaires |
-| `tp1-contexte/` | Optimiser le contexte dans CLAUDE.md |
+| `tp1-contexte/` | Optimiser nos instructions |
 | `tp2-analyse/` | Cartographier une base de code |
 | `tp3-debug-refacto/` | Corriger depuis un test rouge, révéler un bug, faire relire |
 | `tp4-skill-verifier/` | Écrire un skill |

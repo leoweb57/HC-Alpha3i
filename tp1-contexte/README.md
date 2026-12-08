@@ -1,4 +1,4 @@
-# TP 1 · Optimiser le contexte dans CLAUDE.md (25 min)
+# TP 1 · Optimiser nos instructions (25 min)
 
 ## Point de départ
 
