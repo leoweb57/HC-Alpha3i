@@ -10,4 +10,4 @@
 
 ## Pour le document
 
-Écris `docs/ARCHITECTURE.md` à partir du code, pas de `docs/API.md`. Sections : les couches (avec un schéma Mermaid), le modèle de données, les endpoints, les zones à risque. Une page au plus.
+Écris `docs/ARCHITECTURE.md` à partir du code. Sections : les couches (avec un schéma Mermaid), le modèle de données, les endpoints, les zones à risque. Une page au plus.

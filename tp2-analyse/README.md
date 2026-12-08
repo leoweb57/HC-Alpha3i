@@ -1,24 +1,27 @@
-# TP 2 · Cartographier HelpDesk (20 min)
+# TP 2 · Cartographier HelpDesk (30 min)
 
 ## Point de départ
 
-Vous ne connaissez pas le code de `helpdesk/`. La documentation `docs/API.md` date de mars 2025.
+Vous ne connaissez pas le code de `helpdesk/`. Vous voulez le comprendre et en tirer une documentation.
 
 ## À faire
 
-1. **Explorer.** En mode plan (Maj+Tab), posez les cinq questions de `questions.md`. Ne modifiez rien.
-2. **Documenter.** Faites écrire `docs/ARCHITECTURE.md`, avec un schéma Mermaid des couches.
-3. **Confronter.** « Compare docs/API.md au code des routes et liste les écarts. » Puis faites corriger la doc.
+1. **La méthode (15 min).** En mode plan (Maj+Tab), posez les cinq questions de `questions.md`, du macro au micro. Puis faites écrire `docs/ARCHITECTURE.md`, avec un schéma Mermaid des couches.
+2. **Un outil (10 min).** Sur le même code, essayez un outil au choix :
+   - `code-modernization` (plugin officiel) : `/code-modernization:modernize-map` ou `/code-modernization:modernize-extract-rules`. Le résultat est dans `analysis/`.
+   - `feature-dev` (plugin officiel) : « Launch code-explorer to trace how GET /tickets works ». Le résultat est dans la conversation.
+   - Archify (skill communautaire, [archify.si](https://archify.si)) : « Analyze this repository, then use archify to create a high-level runtime architecture diagram ».
+3. **Comparer (5 min).** Qu'est-ce que l'outil a trouvé en plus, ou raté, par rapport à votre document ?
 
 ## C'est réussi quand
 
-- `docs/ARCHITECTURE.md` existe, votre voisin l'a relu et y a retrouvé le trajet d'une requête.
+- `docs/ARCHITECTURE.md` existe, avec un schéma, et votre voisin y retrouve le trajet d'une requête.
 - Vous avez une liste de zones à risque, avec des fichiers et des lignes.
-- `docs/API.md` ne décrit plus que des routes qui existent.
+- Vous savez dire ce que l'outil essayé apporte, ou non, face à la méthode.
 
 ## Ce qu'il y a à trouver
 
-Trois écarts au moins entre la doc et le code, et deux zones à risque. La liste est dans `exemple/ecarts-et-risques.md` : regardez-la après avoir cherché.
+Quatre zones à risque. La liste est dans `exemple/zones-a-risque.md` : regardez-la après avoir cherché.
 
 ## Sur votre projet
 

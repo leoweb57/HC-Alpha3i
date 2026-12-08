@@ -46,7 +46,7 @@ Priorités : basse, normale, haute, critique. Statuts : ouvert, en_cours, clos.
 
 ## Zones à risque
 
-Voir `ecarts-et-risques.md`.
+Voir `zones-a-risque.md`.
 
 ## À vérifier par un humain
 
