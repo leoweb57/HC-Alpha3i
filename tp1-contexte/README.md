@@ -12,18 +12,18 @@ Un `CLAUDE.md` plus court, et juste : chaque ligne est vraie, sert à chaque ses
 ## À faire
 
 1. **Mesurer.** Lancez `claude` à la racine du projet, puis `/context all`. Ne lisez que la section **Memory files** : les `CLAUDE.md`, les règles et la mémoire chargés, avec le poids de chacun. Vos serveurs MCP et vos skills s'affichent aussi : ignorez-les pour ce TP.
-2. **Trier.** Passez chaque ligne au tableau ci-dessous. Notez ce qui est faux, inutile, ou à déplacer.
-3. **Découper.** Réécrivez un `CLAUDE.md` court. Sortez ce qui ne concerne qu'une partie du code (les tests, le SQL…) dans `.claude/rules/`, avec un en-tête `paths`.
+2. **Auditer.** Lancez `/doctor prompt-audit CLAUDE.md`. Il n'analyse que ce fichier : il vérifie chaque affirmation dans le code et propose, pour chaque partie, comment l'optimiser. Comptez une dizaine de minutes : lancez-le tôt.
+3. **Optimiser.** Lisez les retours de l'audit. Pour chacun, décidez avec ce qu'on a vu dans le module :
+   - une ligne fausse, évidente ou que Claude lit dans le code : la supprimer ;
+   - une consigne qui ne vaut que pour certains fichiers (les tests, le SQL…) : une règle dans `.claude/rules/`, avec `paths` ;
+   - un long document de référence : le citer par son chemin, ou l'importer avec `@chemin` s'il doit être lu à chaque session ;
+   - une note pour les collègues, pas pour Claude : un commentaire HTML ;
+   - une préférence à vous : `CLAUDE.local.md` ;
+   - une procédure en plusieurs étapes : un skill (module 4) ; une règle sans exception : un hook (module 6).
+
+   Appliquez les changements.
 4. **Vérifier.** Relancez `/context all` : comparez le poids avant et après.
 5. **Piloter**, s'il reste du temps. Demandez une petite modification (un message d'erreur, par exemple). Lancez les tests avec `! npm test`, regardez `/diff`, annulez avec `/rewind`. Essayez `/btw` et `/effort`.
-
-### L'audit automatique : à lancer tôt
-
-`/doctor prompt-audit` relit vos consignes et signale les lignes périmées, les contradictions et les fichiers cités qui n'existent plus. Il vérifie chaque affirmation dans le code : comptez une dizaine de minutes. Lancez-le dès le début, limité au fichier, et lisez son rapport à l'étape 2 :
-
-```text
-/doctor prompt-audit CLAUDE.md
-```
 
 ## C'est réussi quand
 
@@ -31,7 +31,7 @@ Un `CLAUDE.md` plus court, et juste : chaque ligne est vraie, sert à chaque ses
 - Vous savez ce que pesaient vos fichiers de consignes avant, et ce qu'ils pèsent après.
 - `/context all` montre que la règle de tests ne se charge qu'après l'ouverture d'un fichier de `tests/`.
 
-## Pour trier une ligne de CLAUDE.md
+## Pour trancher sur une ligne
 
 | La ligne… | Décision |
 |---|---|
