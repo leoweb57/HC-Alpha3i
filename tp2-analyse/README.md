@@ -1,4 +1,4 @@
-# TP 2 · Cartographier HelpDesk (30 min)
+# TP 2 · Cartographier HelpDesk (20 min)
 
 ## Point de départ : au choix
 
@@ -15,12 +15,12 @@ Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt p
 
 ## À faire
 
-1. **La méthode (15 min).** En mode plan (Maj+Tab), posez les cinq questions de `questions.md`, du macro au micro. Puis faites écrire `docs/ARCHITECTURE.md`, avec un schéma Mermaid des couches.
-2. **Un outil (10 min).** Sur le même code, essayez un outil au choix :
+1. **La méthode (10 min).** En mode plan (Maj+Tab), posez les cinq questions de `questions.md`, du macro au micro. Puis faites écrire `docs/ARCHITECTURE.md`, avec un schéma Mermaid des couches.
+2. **Un outil (7 min).** Sur le même code, essayez un outil au choix :
    - `code-modernization` (plugin officiel) : `/code-modernization:modernize-map` ou `/code-modernization:modernize-extract-rules`. Le résultat est dans `analysis/`.
    - `feature-dev` (plugin officiel) : « Launch code-explorer to trace how GET /tickets works ». Le résultat est dans la conversation.
    - Archify (skill communautaire, [archify.si](https://archify.si)) : « Analyze this repository, then use archify to create a high-level runtime architecture diagram ».
-3. **Comparer (5 min).** Qu'est-ce que l'outil a trouvé en plus, ou raté, par rapport à votre document ?
+3. **Comparer (3 min).** Qu'est-ce que l'outil a trouvé en plus, ou raté, par rapport à votre document ?
 
 ## C'est réussi quand
 

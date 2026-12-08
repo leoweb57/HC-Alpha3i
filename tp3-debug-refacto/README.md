@@ -1,4 +1,4 @@
-# TP 3 · Déboguer, tester, refactoriser : essayer les outils (30 min)
+# TP 3 · Déboguer, tester, refactoriser : essayer les outils (20 min)
 
 ## Point de départ : au choix
 
@@ -28,14 +28,14 @@ Constaté le 8 décembre : sans la première commande, le plugin est introuvable
 
 ## À faire
 
-1. **Déboguer (10 min).** Donnez le contexte, pas une impression : la sortie de `npm test`. Cadrez : constaté, attendu, critère d'acceptation. Demandez la cause avant le correctif. Puis le bug caché de `src/services/priorite.ts` : le test qui le montre d'abord, la correction ensuite.
-2. **Tester (5 min).** `/verify GET /tickets?page=2&parPage=10 doit renvoyer les tickets 11 à 20`. Claude lance le serveur, interroge l'API et rend un verdict avec la preuve.
-3. **Refactoriser (10 min).** Sur `src/services/penalite.ts`, au choix :
+1. **Déboguer (7 min).** Donnez le contexte, pas une impression : la sortie de `npm test`. Cadrez : constaté, attendu, critère d'acceptation. Demandez la cause avant le correctif. Puis le bug caché de `src/services/priorite.ts` : le test qui le montre d'abord, la correction ensuite.
+2. **Tester (3 min).** `/verify GET /tickets?page=2&parPage=10 doit renvoyer les tickets 11 à 20`. Claude lance le serveur, interroge l'API et rend un verdict avec la preuve.
+3. **Refactoriser (7 min).** Sur `src/services/penalite.ts`, au choix :
    - `/simplify src/services/penalite.ts` (intégré) ;
    - « Utilise l'agent code-simplifier sur src/services/penalite.ts » (plugin).
 
    Lancez `npm test` avant et après : les tests qui passaient passent toujours.
-4. **Faire relire (5 min).** `/code-review` sur vos changements. Triez : Important, Pre-existing, Nit.
+4. **Faire relire (3 min).** `/code-review` sur vos changements. Triez : Important, Pre-existing, Nit.
 
 ## C'est réussi quand
 
@@ -52,7 +52,7 @@ Constaté le 8 décembre : sans la première commande, le plugin est introuvable
 | agent code-simplifier | La même refactorisation, mêmes 18 tests verts avant et après | 2 min 20 | 1,20 $ |
 | `/batch` | Sur une petite tâche (des JSDoc), a fait le travail lui-même, sans sous-agents | 1 min | 0,55 $ |
 
-`/batch` sert aux gros changements (5 à 30 unités en parallèle) : pas dans ce TP. `code-modernization` demande trois commandes de préparation avant la première analyse : à découvrir chez soi, pas en 30 minutes.
+`/batch` sert aux gros changements (5 à 30 unités en parallèle) : pas dans ce TP. `code-modernization` demande trois commandes de préparation avant la première analyse : à découvrir chez soi, pas en 20 minutes.
 
 ## Des prompts qui marchent
 
