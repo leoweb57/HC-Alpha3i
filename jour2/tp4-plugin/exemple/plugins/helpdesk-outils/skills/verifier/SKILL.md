@@ -8,7 +8,7 @@ allowed-tools: Bash(git status *) Bash(git diff *) Bash(npx eslint *) Bash(npx v
 # Vérifier le code modifié
 
 Arguments reçus : « $ARGUMENTS ».
-Un chemin limite la vérification à ce dossier. `--ui` ajoute l'étape 7. Sans argument : tout ce qui a changé.
+Un chemin limite la vérification à ce dossier. `--ui` ajoute l'étape 6. Sans argument : tout ce qui a changé.
 
 ## 1. Ce qui a changé
 
@@ -34,8 +34,9 @@ Un test rouge est un retour « bloquant ». Ne modifie aucun test.
 
 ## 5. La couverture
 
-Lance : `node "${CLAUDE_SKILL_DIR}/scripts/couverture.mjs" --seuil 80 --modifies`
-Une ligne ECHEC est un retour « bloquant ». N'ouvre pas le rapport complet.
+Sans chemin : `node "${CLAUDE_SKILL_DIR}/scripts/couverture.mjs" --seuil 80 --modifies`
+Avec un chemin : `node "${CLAUDE_SKILL_DIR}/scripts/couverture.mjs" --seuil 80 --dossier <chemin>`
+Une ligne ECHEC est un retour « bloquant » : recopie-la telle quelle. N'ouvre pas le rapport complet.
 
 ## 6. L'interface, seulement avec --ui
 
@@ -47,6 +48,6 @@ dans la liste avec le bon badge. Si le serveur MCP ou l'appli ne répond pas, di
 Suis le format de [format-retours.md](format-retours.md). En cas de doute sur une gravité : [exemples.md](exemples.md).
 
 Termine par la question, avec les bons nombres :
-« N problèmes bloquants, M remarques. Je corrige, ou vous corrigez ? »
+« N bloquants, M à corriger, P remarques. Je corrige, ou vous corrigez ? »
 
 N'écris aucun fichier avant la réponse.

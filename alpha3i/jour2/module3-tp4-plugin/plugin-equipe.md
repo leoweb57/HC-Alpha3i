@@ -1,6 +1,6 @@
 # Jour 2 · Module 3 · TP 4 — Votre plugin d'équipe
 
-Votre idée `plugin-equipe`, à la taille du TP : une skill, deux hooks, un catalogue sur votre GitLab, un poste neuf.
+Votre idée de plugin d'équipe, à la taille du TP : une skill, deux hooks, un catalogue sur votre GitLab, un poste neuf.
 
 ## Ce qu'on met dedans aujourd'hui
 
@@ -8,7 +8,7 @@ Votre idée `plugin-equipe`, à la taille du TP : une skill, deux hooks, un cata
 |---|---|
 | `skills/portage/` | La skill de portage commune, dans l'état où elle sort de lundi |
 | `skills/verifier/` | Votre vérification avant commit (`jour1/module4-tp4-skill/`) |
-| `hooks/hooks.json` + `scripts/` | Deux ou trois de vos hooks : `garde-git`, `garde-cp1252`, et la protection des références d'un portage |
+| `hooks/hooks.json` + `scripts/` | Les hooks de lundi : `bat-crlf.mjs` (AutoTest) et `proteger-references.mjs` (portage), dans `alpha3i/jour1/module6-tp6-hooks/` |
 | `.claude-plugin/plugin.json` | Le nom, la description, la version, l'auteur |
 
 Pas les 33 skills : une skill qui dépend de myScore installé sur le poste ne s'installe pas mieux par un plugin.
@@ -16,18 +16,24 @@ Pas les 33 skills : une skill qui dépend de myScore installé sur le poste ne s
 ## Les étapes
 
 ```bash
-claude plugin validate ./outils-equipe
-claude --plugin-dir ./outils-equipe          # essai local, sans rien publier
+claude plugin validate ./outils-alpha3i
+claude --plugin-dir ./outils-alpha3i          # essai local, sans rien publier
 ```
 
 Puis un dépôt sur votre GitLab, avec `.claude-plugin/marketplace.json` à la racine et le plugin dans `plugins/`. Sur le poste neuf :
 
 ```bash
 claude plugin marketplace add https://<votre GitLab>/<groupe>/<dépôt>.git
-claude plugin install outils-equipe@<nom du marketplace>
+claude plugin install outils-alpha3i@forge-alpha3i
 ```
 
+Ici, le plugin s'appelle `outils-alpha3i` et le marketplace `forge-alpha3i` (le `name` de `marketplace.json`). Deux noms distincts : on ne les confond pas.
+
 Claude Code lance `git` avec les identifiants déjà présents sur le poste : le jeton GitLab doit y être, dans le gestionnaire d'identifiants ou par une clé SSH.
+
+Le poste neuf doit avoir Node (les hooks sont en `.mjs`) et Git for Windows.
+
+Si la forge refuse (certificat interne, pas de clé) : un dossier partagé marche aussi, `claude plugin marketplace add <chemin du dossier>`.
 
 ## À comparer
 

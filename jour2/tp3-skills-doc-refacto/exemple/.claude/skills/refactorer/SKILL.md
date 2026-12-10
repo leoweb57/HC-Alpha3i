@@ -16,7 +16,7 @@ Lance `npm test`. S'ils ne passent pas, arrête-toi et dis-le : on ne refactoris
 
 ## 2. Le filet
 
-Mesure la couverture de la cible : `node scripts/couverture.mjs --seuil 80 --dossier <dossier de la cible>`.
+Mesure la couverture de la cible : `node "${CLAUDE_SKILL_DIR}/scripts/couverture.mjs" --seuil 80 --dossier <dossier de la cible>`.
 Sous le seuil, écris d'abord des tests de caractérisation : ils décrivent ce que le code fait aujourd'hui.
 Ne modifie pas les tests existants.
 

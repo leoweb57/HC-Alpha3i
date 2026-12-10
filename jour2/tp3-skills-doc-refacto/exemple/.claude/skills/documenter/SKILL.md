@@ -2,14 +2,14 @@
 name: documenter
 description: Met à jour la documentation d'un module à partir du code. Pour « documente », « mets la doc à jour », ou après un changement de route ou de règle métier.
 argument-hint: "[dossier]"
-allowed-tools: Bash(git diff *)
+allowed-tools: Bash(git status *) Bash(git diff *)
 ---
 
 # Mettre la documentation à jour
 
-Fichiers modifiés depuis main :
+Fichiers modifiés, commités ou non :
 
-!`git diff --name-only main...HEAD`
+!`git status --short`
 
 Dossier demandé : « $ARGUMENTS » (vide : les fichiers modifiés ci-dessus).
 
