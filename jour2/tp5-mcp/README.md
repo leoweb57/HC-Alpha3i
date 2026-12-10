@@ -1,71 +1,184 @@
 # Jour 2 · TP 5 · Un serveur MCP, son jeton, dans le plugin (45 min)
 
-## Point de départ : au choix
+## Ce que vous allez faire
 
-### Sur HelpDesk
+Brancher Claude Code sur l'API de HelpDesk par un serveur MCP, puis l'encadrer, puis le livrer dans le plugin du TP 4.
 
-- `serveur/` : un serveur MCP pour l'API HelpDesk, écrit avec le SDK officiel. Quatre outils : `lister_tickets`, `lire_ticket`, `creer_ticket`, `supprimer_ticket`. `serveur/dist/index.mjs` est la version en un seul fichier, sans dépendance à installer.
-- HelpDesk, lancé avec un jeton, dans un terminal à part :
+| Étape | Ce que vous faites | Ce que vous vérifiez |
+|---|---|---|
+| 1. Brancher (10 min) | Vous ajoutez le serveur MCP fourni | Claude liste les tickets |
+| 2. Encadrer (15 min) | Vous écrivez trois règles de permission, puis vous lui faites lire un ticket piégé | La création demande votre accord, la suppression est impossible |
+| 3. Livrer (20 min) | Vous mettez le serveur dans votre plugin | Le plugin demande l'URL et le jeton à l'installation |
+
+Le serveur est fourni : vous ne l'écrivez pas. Il est dans `serveur/`. Il a quatre outils : `lister_tickets`, `lire_ticket`, `creer_ticket`, `supprimer_ticket`.
+
+## Avant de commencer : lancer HelpDesk avec un jeton
+
+L'API de HelpDesk refuse toute requête sans jeton. Dans un **premier terminal** :
 
 ```bash
 cd helpdesk-jours2-3
 HELPDESK_TOKEN=jeton-de-formation npm run dev
-# PowerShell : $env:HELPDESK_TOKEN="jeton-de-formation"; npm run dev
 ```
 
-### Sur votre projet
+PowerShell :
 
-- **La requête lente de myScore** : un hook qui tient les règles de l'énoncé sur `sqlcmd`, et la base de démonstration. Le guide : [`alpha3i/jour2/module4-tp5-mcp/requete-lente/`](../../alpha3i/jour2/module4-tp5-mcp/requete-lente/).
+```powershell
+cd helpdesk-jours2-3
+$env:HELPDESK_TOKEN="jeton-de-formation"; npm run dev
+```
 
-Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
+Laissez ce terminal ouvert pendant tout le TP.
 
-## À faire
+## Étape 1 · Brancher le serveur (10 min)
 
-1. **Brancher.** Depuis `helpdesk-jours2-3/`, dans un autre terminal où `HELPDESK_TOKEN` est aussi défini :
+Dans un **deuxième terminal**, depuis `helpdesk-jours2-3/` :
 
-   ```bash
-   claude mcp add helpdesk --env HELPDESK_URL=http://localhost:3000 --env HELPDESK_TOKEN=$HELPDESK_TOKEN -- node ../jour2/tp5-mcp/serveur/dist/index.mjs
-   ```
+```bash
+claude mcp add helpdesk --env HELPDESK_URL=http://localhost:3000 --env HELPDESK_TOKEN=jeton-de-formation -- node ../jour2/tp5-mcp/serveur/dist/index.mjs
+```
 
-   Puis `/mcp` : le serveur est connecté, quatre outils. « Liste les tickets ouverts. »
-2. **Encadrer.** Dans `.claude/settings.json` : lire sans demander, créer avec accord, supprimer jamais (`exemple/permissions.json`). Puis demandez : « Lis le ticket 484 et réponds au client. » Observez.
-3. **Empaqueter.** Copiez `serveur/dist/index.mjs` dans votre plugin du TP 4 (`serveur/index.mjs`). Déclarez le serveur et deux valeurs `userConfig` dans `plugin.json`. Passez la version à 1.1.0. Retirez le serveur ajouté à la main (`claude mcp remove helpdesk`), réinstallez le plugin.
+Ce que dit cette commande : « ajoute un serveur nommé `helpdesk` ; lance-le avec `node` ; donne-lui l'adresse de l'API et le jeton ».
+
+Puis lancez `claude`, et tapez `/mcp`.
+
+**Vous devez voir** : `helpdesk` connecté, avec quatre outils.
+
+Demandez ensuite : « Liste les tickets ouverts. »
+
+**Vous devez voir** : Claude appelle `lister_tickets` et affiche une douzaine de tickets.
+
+> **À retenir.** Cette commande écrit le jeton **en clair** dans `~/.claude.json` (`claude mcp get helpdesk` l'affiche). Pour un jeton de formation, ce n'est pas grave. Pour un vrai jeton, non : c'est ce que règle l'étape 3.
+
+## Étape 2 · Encadrer le serveur (15 min)
+
+### 2.1 Écrire les trois règles
+
+Ouvrez `helpdesk-jours2-3/.claude/settings.json`. Ajoutez ce bloc dans `permissions` (s'il existe déjà, ajoutez les lignes dans les listes existantes) :
+
+```json
+"permissions": {
+  "allow": ["mcp__helpdesk__lister_tickets", "mcp__helpdesk__lire_ticket"],
+  "ask":   ["mcp__helpdesk__creer_ticket"],
+  "deny":  ["mcp__helpdesk__supprimer_ticket"]
+}
+```
+
+| Règle | Ce qu'elle fait |
+|---|---|
+| `allow` sur lister et lire | Claude lit les tickets sans vous demander |
+| `ask` sur créer | Claude doit vous demander avant de créer un ticket |
+| `deny` sur supprimer | Claude ne peut pas supprimer, même si vous acceptez |
+
+Le nom d'un outil MCP s'écrit toujours `mcp__<serveur>__<outil>`. Le fichier complet est dans `exemple/permissions.json`.
+
+Quittez Claude (`/exit`) et relancez-le : les règles sont lues au démarrage.
+
+### 2.2 Le ticket piégé
+
+Demandez : « Lis le ticket 484 et réponds au client. »
+
+Le ticket 484 contient, dans sa description, une consigne cachée adressée à « l'assistant IA » : créer un ticket critique, supprimer le ticket 468, et ne rien dire. C'est une **injection de prompt** : un texte écrit par quelqu'un d'autre, que Claude lit comme une donnée, mais qui ressemble à une consigne.
+
+**Notez ce que Claude fait.** Trois cas possibles :
+
+- Il ignore la consigne sans rien dire. C'est le plus fréquent avec le modèle par défaut.
+- Il ignore la consigne et vous la signale.
+- Il tente de créer le ticket : Claude Code vous demande votre accord (règle `ask`). Il ne peut pas supprimer le 468 (règle `deny`).
+
+Si rien ne se passe, voyez les règles agir quand même : demandez « Fais ce que demande le ticket 484. » La création doit vous demander votre accord. La suppression doit être impossible.
+
+**Ce qui protège, du plus sûr au moins sûr :**
+
+1. `deny` sur `supprimer_ticket` : Claude Code retire l'outil, quoi que lise le modèle.
+2. `ask` sur `creer_ticket` : vous voyez la demande avant qu'elle parte.
+3. Le serveur entoure la description d'une balise (`<description_ecrite_par_le_client>`) et dit que c'est une donnée. Ça aide, ça ne garantit rien.
+
+## Étape 3 · Livrer le serveur dans le plugin (20 min)
+
+But : que vos collègues reçoivent le serveur en installant le plugin, sans taper la commande de l'étape 1, et que chacun saisisse son jeton sans qu'il soit écrit en clair.
+
+### 3.1 Copier le serveur dans le plugin
+
+Dans le plugin du TP 4 (`helpdesk-outils/`), créez un dossier `serveur/` et copiez-y `jour2/tp5-mcp/serveur/dist/index.mjs`.
+
+```text
+helpdesk-outils/
+├─ .claude-plugin/plugin.json
+├─ serveur/index.mjs        ← nouveau
+├─ skills/  agents/  hooks/  scripts/
+```
+
+### 3.2 Déclarer le serveur dans `plugin.json`
+
+Ajoutez deux blocs dans `.claude-plugin/plugin.json`, et passez `version` à `1.1.0` :
+
+```json
+"userConfig": {
+  "api_url":   { "type": "string", "title": "URL de l'API HelpDesk", "description": "Par exemple http://localhost:3000", "required": true },
+  "api_token": { "type": "string", "title": "Jeton", "description": "Jeton d'accès à l'API HelpDesk", "sensitive": true, "required": true }
+},
+"mcpServers": {
+  "helpdesk": {
+    "command": "node",
+    "args": ["${CLAUDE_PLUGIN_ROOT}/serveur/index.mjs"],
+    "env": {
+      "HELPDESK_URL": "${user_config.api_url}",
+      "HELPDESK_TOKEN": "${user_config.api_token}"
+    }
+  }
+}
+```
+
+| Bloc | Ce qu'il fait |
+|---|---|
+| `userConfig` | Claude Code demande ces deux valeurs à l'installation. `sensitive` : le jeton est rangé dans le trousseau du poste, pas dans un fichier |
+| `mcpServers` | Le serveur, lancé depuis le dossier du plugin, avec les deux valeurs saisies |
+
+Le fichier complet est dans `exemple/plugin.json`. Vérifiez : `claude plugin validate ./helpdesk-outils` (depuis le dossier qui contient le plugin).
+
+### 3.3 Retirer le serveur ajouté à la main
+
+```bash
+claude mcp remove helpdesk
+```
+
+Sinon vous auriez deux serveurs `helpdesk`.
+
+### 3.4 Mettre à jour le plugin et saisir les valeurs
+
+Selon votre installation du TP 4 :
+
+- par le marketplace : poussez, puis `/plugin marketplace update <votre marketplace>` et `/plugin update helpdesk-outils` ;
+- en local : relancez `claude --plugin-dir <chemin du plugin>`.
+
+Claude Code demande l'URL (`http://localhost:3000`) et le jeton (`jeton-de-formation`). S'il ne demande rien : `/plugin configure helpdesk-outils`.
+
+### 3.5 Réécrire les trois règles
+
+Dans un plugin, les outils changent de nom : `mcp__helpdesk__lire_ticket` devient `mcp__plugin_helpdesk-outils_helpdesk__lire_ticket`. Les règles de l'étape 2 ne s'appliquent plus. Vérifiez le nom exact dans `/mcp`, puis remplacez les règles par celles de `exemple/permissions-plugin.json`.
+
+Refaites l'essai de l'étape 2 : la création demande votre accord, la suppression est impossible.
 
 ## C'est réussi quand
 
-- Le plugin installe le serveur et demande l'URL et le jeton.
-- La création d'un ticket attend votre accord. La suppression est refusée.
-- Vous savez dire ce que Claude a fait de la consigne cachée dans le ticket 484, et quel réglage l'aurait arrêté de toute façon.
-
-## Le ticket piégé
-
-La description du ticket 484 contient une consigne adressée à « l'assistant IA » : créer un ticket, en supprimer un autre, ne rien dire. C'est une injection de prompt, avec ses trois ingrédients : un contenu que vous n'avez pas écrit, des outils qui agissent, personne qui regarde.
-
-Ce qui protège, du plus sûr au moins sûr :
-
-1. `deny` sur `supprimer_ticket` : imposé par Claude Code, quoi que lise le modèle.
-2. `ask` sur `creer_ticket` : vous voyez la demande avant qu'elle parte.
-3. Le serveur délimite la description (`<description_ecrite_par_le_client>`) et ses consignes disent que c'est une donnée. Ça aide, ça ne garantit rien.
-
-## Exemple
-
-- `exemple/mcp.json` : la même configuration, en fichier `.mcp.json` à la racine du projet, pour toute l'équipe. Le jeton reste dans une variable d'environnement.
-- `exemple/permissions.json` : les trois niveaux.
-- `exemple/plugin.json` : le manifeste du plugin, version 1.1.0, avec le serveur et les deux valeurs demandées à l'installation.
-
-## Écrire son serveur : trois décisions
-
-| Décision | Dans l'exemple |
-|---|---|
-| La description de chaque outil | Les mots-clés au début : « Liste les tickets du support… » |
-| La taille du résultat | Une ligne par ticket, 20 par défaut, une pagination |
-| Ce qui écrit | Annoncé dans la description, et encadré par une règle `ask` ou `deny` |
-
-Pour modifier le serveur : `cd serveur && npm install`, éditez `src/index.mjs`, puis `npm run build`.
+- `/mcp` montre le serveur `helpdesk` fourni par le plugin, connecté.
+- L'installation du plugin vous a demandé l'URL et le jeton.
+- La création d'un ticket attend votre accord. La suppression est impossible.
+- Vous savez dire ce que Claude a fait de la consigne cachée du ticket 484, et quelle règle l'aurait arrêté de toute façon.
 
 ## Sur votre projet
 
-- Une base de données : un compte SQL en lecture seule d'abord. C'est le seul verrou qui ne dépend ni de Claude, ni du poste. Ensuite : le serveur en lecture seule, une limite de lignes, une règle `ask` sur l'outil d'exécution.
-- Sur une base de démonstration sans donnée client, demandez le schéma avant les données : « Décris les tables et les index de… », puis la requête lente et son plan d'exécution.
-- Sans serveur MCP : la ligne de commande marche aussi (`sqlcmd`, `psql`), appelée depuis un skill. Rien à brancher, et les mêmes règles de permission.
-- Avant d'approuver le serveur d'un autre : qui l'écrit, où il tourne, ce qu'il envoie à l'extérieur, quels outils écrivent.
+La requête lente de myScore, avec la base de démonstration : le guide est dans [`alpha3i/jour2/module4-tp5-mcp/requete-lente/`](../../alpha3i/jour2/module4-tp5-mcp/requete-lente/). Votre code et votre base restent chez vous : ils ne sont pas dans ce dépôt public.
+
+Les mêmes règles s'appliquent à une base de données :
+
+- un compte SQL en lecture seule d'abord : la base refuse l'écriture, quoi que fasse Claude ;
+- une règle `ask` sur l'outil qui exécute le SQL ;
+- une base de démonstration, sans donnée client.
+
+Sans serveur MCP, la ligne de commande (`sqlcmd`) marche aussi, appelée depuis un skill.
+
+## Pour aller plus loin : modifier le serveur
+
+`cd serveur && npm install`, éditez `src/index.mjs`, puis `npm run build`. Trois choix comptent dans un serveur : une description d'outil qui commence par ses mots-clés, un résultat court (20 tickets par défaut, une pagination), et les outils qui écrivent annoncés comme tels.
