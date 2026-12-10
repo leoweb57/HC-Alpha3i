@@ -1,0 +1,12 @@
+{
+  "name": "outils-equipe",
+  "description": "Les plugins Claude Code de l'équipe",
+  "owner": { "name": "Équipe support" },
+  "plugins": [
+    {
+      "name": "helpdesk-outils",
+      "source": "./plugins/helpdesk-outils",
+      "description": "Vérification, documentation, refactorisation et relecture pour HelpDesk"
+    }
+  ]
+}

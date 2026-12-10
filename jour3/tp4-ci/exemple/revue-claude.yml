@@ -1,0 +1,47 @@
+# Revue automatique, en syntaxe GitHub Actions. À placer dans .gitea/workflows/ ou .forgejo/workflows/.
+# NON EXÉCUTÉ sur Gitea ni Forgejo : à essayer sur votre instance.
+# Secrets à créer dans les réglages du dépôt :
+#   ANTHROPIC_API_KEY   la clé API
+#   JETON_FORGE         un jeton qui peut commenter les pull requests, rien de plus
+name: revue-claude
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  revue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install -g @anthropic-ai/claude-code
+
+      # Claude rédige. Cette étape n'a pas le jeton de la forge.
+      - name: Revue
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          BASE="origin/${{ github.base_ref }}"
+          git show "$BASE:REVIEW.md" > /tmp/consignes.md
+          claude --bare -p "Relis le diff entre $BASE et HEAD." \
+            --append-system-prompt-file /tmp/consignes.md \
+            --permission-mode dontAsk --allowedTools "Bash(git diff *)" \
+            --max-turns 15 --max-budget-usd 1 > revue.md
+
+      # Le job publie. API de Gitea et de Forgejo : une pull request se commente comme un ticket.
+      - name: Publier
+        env:
+          JETON: ${{ secrets.JETON_FORGE }}
+        run: |
+          jq -Rs '{body: .}' revue.md > corps.json
+          curl --fail -sS -X POST \
+            -H "Authorization: token $JETON" -H "Content-Type: application/json" \
+            --data @corps.json \
+            "${{ github.server_url }}/api/v1/repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments"

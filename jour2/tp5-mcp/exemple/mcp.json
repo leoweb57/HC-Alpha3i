@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "helpdesk": {
+      "command": "node",
+      "args": ["../jour2/tp5-mcp/serveur/dist/index.mjs"],
+      "env": {
+        "HELPDESK_URL": "http://localhost:3000",
+        "HELPDESK_TOKEN": "${HELPDESK_TOKEN}"
+      }
+    }
+  }
+}

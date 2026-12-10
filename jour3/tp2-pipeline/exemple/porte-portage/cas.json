@@ -1,0 +1,6 @@
+[
+  { "nom": "sous le seuil", "entree": { "montant": 80, "fidele": false }, "sortie": { "remise": 0, "net": 80 } },
+  { "nom": "au seuil", "entree": { "montant": 100, "fidele": false }, "sortie": { "remise": 5, "net": 95 } },
+  { "nom": "client fidèle", "entree": { "montant": 200, "fidele": true }, "sortie": { "remise": 30, "net": 170 } },
+  { "nom": "arrondi au centime", "entree": { "montant": 133.33, "fidele": true }, "sortie": { "remise": 20, "net": 113.33 } }
+]

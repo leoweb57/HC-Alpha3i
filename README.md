@@ -1,52 +1,49 @@
-# Claude Code · Jour 1 — travaux pratiques
+# Claude Code · Alpha 3i et Atelog — travaux pratiques
 
-Dépôt de la formation « Claude Code : étendre et automatiser » (Human Coders, Raphaël Léo).
+Dépôt de la formation Claude Code du 14 au 17 décembre 2026 (Human Coders, Raphaël Léo) : les trois jours de TP, l'appli d'exemple et les exemples adaptés à vos cas.
 
 ## Ce que contient ce dépôt
 
 | Dossier | Contenu |
 |---|---|
-| `helpdesk/` | L'appli d'exemple : des tickets de support, en TypeScript. Elle a des défauts volontaires |
-| `tp1-contexte/` | Optimiser nos instructions |
-| `tp2-analyse/` | Cartographier une base de code |
-| `tp3-debug-refacto/` | Déboguer, tester, refactoriser : essayer les outils |
-| `tp4-skill-verifier/` | Écrire un skill |
-| `tp5-sous-agents/` | Un sous-agent relecteur, des explorations en parallèle |
-| `tp6-reglages-hooks/` | Permissions et hooks |
-| `tp7-claude-p/` | Claude Code dans un script |
-| `alpha3i/` | Session du 14 au 17 décembre : les exemples adaptés aux cas d'Alpha 3i et d'Atelog, rangés par jour, module et TP |
+| `helpdesk/` | L'appli d'exemple pour lundi : des tickets de support, en TypeScript, avec des défauts volontaires |
+| `helpdesk-jours2-3/` | La même appli dans l'état de fin de lundi, pour mardi et mercredi : tests verts, dossier `.claude/` équipé |
+| `jour1/` | Lundi, utiliser : `tp1-contexte` à `tp7-claude-p` |
+| `jour2/` | Mardi, outiller : prompts, skills, plugin, MCP |
+| `jour3/` | Mercredi, orchestrer : modèles, pipeline, SDK, CI, plan de test, atelier |
+| `alpha3i/` | Les exemples adaptés à vos cas, rangés par jour, module et TP |
 
-Chaque dossier de TP a un `README.md` (le point de départ, ce qu'il faut faire, le critère de réussite) et un dossier `exemple/`.
+Chaque dossier de TP a un `README.md` : le point de départ (sur HelpDesk ou sur votre projet), ce qu'il faut faire, le critère de réussite, puis « Sur votre projet ».
 
 ## Les exemples sont des exemples
 
-Les fichiers de `exemple/` sont un résultat possible, testé sur HelpDesk. Ce ne sont ni des corrigés, ni des fichiers à copier tels quels dans vos projets : un skill ou un hook ne devine pas vos outils. Chaque README se termine par « Sur votre projet » : ce qu'il faut remplacer pour l'adapter.
+Les dossiers `exemple/` contiennent un résultat possible, essayé sur HelpDesk. Ce ne sont ni des corrigés, ni des fichiers à copier tels quels dans vos projets. Un skill, un hook ou un agent ne devine pas vos outils : remplacez les commandes, les chemins et les règles par les vôtres.
+
+Ce qui n'a pas été exécuté est signalé dans le README du TP : les jobs de CI, en particulier.
 
 ## Installer
 
 ```bash
-git clone https://github.com/leoweb57/HC-Claude-Code.git
-cd HC-Claude-Code/helpdesk
+git clone https://github.com/leoweb57/HC-Alpha3i.git
+cd HC-Alpha3i/helpdesk
 npm install
-npm test          # deux tests échouent : c'est le point de départ du TP 3
+npm test          # deux tests échouent : c'est le point de départ du TP 3 de lundi
 npm run dev       # http://localhost:3000
 ```
 
-Il faut : Node 20 ou plus, Git, Claude Code à jour (`claude --version`, puis `claude update`). Sous Windows : Git for Windows, pour que les skills et les hooks disposent de Git Bash.
+Mardi et mercredi, même chose dans `helpdesk-jours2-3/` : tous les tests passent.
 
-Lancez toujours `claude` depuis `helpdesk/` : c'est la racine du projet pour CLAUDE.md, les règles, les skills et les hooks.
+Il faut : Node 20 ou plus, Git, Claude Code à jour (`claude --version`, puis `claude update`). Sous Windows : Git for Windows, pour que les skills et les hooks disposent de Git Bash. Pour le TP SDK de mercredi : une clé API Anthropic.
 
-## Pratique guidée du module 7 : Playwright
+Lancez toujours `claude` depuis le dossier de l'appli (`helpdesk/` ou `helpdesk-jours2-3/`) : c'est la racine du projet pour CLAUDE.md, les règles, les skills et les hooks.
+
+## Pratique guidée du module 7 de lundi : Playwright
 
 ```bash
 claude mcp add playwright -- npx @playwright/mcp@latest
 ```
 
 Puis, HelpDesk lancé dans un autre terminal : « Ouvre http://localhost:3000 et crée un ticket critique. Le badge de priorité est-il correct ? »
-
-## Vos cas
-
-Les TP se font sur HelpDesk ou sur votre propre code. Sur votre code, gardez le critère de réussite du TP et remplacez le point de départ.
 
 ## Licence
 

@@ -1,0 +1,31 @@
+# Job de revue automatique pour GitLab CI. À fusionner dans votre .gitlab-ci.yml.
+# Variables à créer dans Settings > CI/CD > Variables, masquées :
+#   ANTHROPIC_API_KEY   la clé API (une par projet, pour suivre la dépense)
+#   GITLAB_TOKEN        un jeton de projet, rôle Reporter, portée api : il ne sert qu'à publier le commentaire
+revue-claude:
+  stage: test
+  image: node:22
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  timeout: 20m
+  variables:
+    GIT_DEPTH: "0"
+  before_script:
+    - npm install -g @anthropic-ai/claude-code
+    - curl -sSL "https://gitlab.com/gitlab-org/cli/-/releases/permalink/latest/downloads/glab_linux_amd64.deb" -o /tmp/glab.deb && dpkg -i /tmp/glab.deb
+  script:
+    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - BASE="origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    # Les consignes viennent de la branche cible, pas de la branche relue.
+    - git show "$BASE:REVIEW.md" > /tmp/consignes.md
+    # Claude rédige, sans le jeton de la forge dans son environnement.
+    - >
+      env -u GITLAB_TOKEN claude --bare -p "Relis le diff entre $BASE et HEAD."
+      --append-system-prompt-file /tmp/consignes.md
+      --permission-mode dontAsk --allowedTools "Bash(git diff *)"
+      --max-turns 15 --max-budget-usd 1 > revue.md
+    # Le job publie.
+    - glab mr note "$CI_MERGE_REQUEST_IID" -m "$(cat revue.md)"
+  artifacts:
+    paths: [revue.md]
+    when: always

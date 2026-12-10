@@ -1,0 +1,141 @@
+:root {
+  --fond: #f6f7f9;
+  --carte: #fff;
+  --texte: #1c2430;
+  --discret: #5b6676;
+  --trait: #d9dee6;
+  --bleu: #1f5fbf;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+}
+header {
+  padding: 16px 24px;
+  background: var(--carte);
+  border-bottom: 1px solid var(--trait);
+}
+header h1 {
+  margin: 0;
+  font-size: 22px;
+}
+header p {
+  margin: 0;
+  color: var(--discret);
+}
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 24px 48px;
+}
+section {
+  background: var(--carte);
+  border: 1px solid var(--trait);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 16px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+label {
+  display: grid;
+  gap: 4px;
+  color: var(--discret);
+  font-size: 13px;
+}
+label.large {
+  grid-column: 1 / -1;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--trait);
+  border-radius: 6px;
+}
+button {
+  background: var(--bleu);
+  color: #fff;
+  border-color: var(--bleu);
+  cursor: pointer;
+}
+button.secondaire {
+  background: #fff;
+  color: var(--bleu);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.barre {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 12px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 8px;
+  border-top: 1px solid var(--trait);
+  vertical-align: top;
+}
+th {
+  color: var(--discret);
+  font-size: 13px;
+  font-weight: 600;
+}
+.badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.badge.basse {
+  background: #e8edf3;
+  color: #40506a;
+}
+.badge.normale {
+  background: #dcebff;
+  color: #184b99;
+}
+.badge.haute {
+  background: #ffe9c7;
+  color: #8a4b00;
+}
+.badge.critique {
+  background: #ffd6d6;
+  color: #9b1010;
+}
+.retard {
+  color: #9b1010;
+  font-size: 12px;
+  margin-left: 6px;
+}
+#message {
+  grid-column: 1 / -1;
+  margin: 0;
+  min-height: 1.5em;
+}
