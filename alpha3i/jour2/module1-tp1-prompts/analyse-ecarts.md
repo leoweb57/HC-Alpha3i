@@ -1,6 +1,6 @@
 # Jour 2 · Module 1 · TP 1 — Analyse d’écarts : du besoin d’un client au paramétrage
 
-Point de départ pour le TP 1 de mardi, à ajuster avec un vrai dossier. La structure est celle du support : la raison, le périmètre, les exemples, le format, la question à la fin.
+Un exemple pour le parcours B du TP 1 de mardi. Écrivez d'abord votre prompt, puis comparez : celui-ci n'est pas à copier, il n'a pas été essayé sur un vrai dossier. La structure est celle du support : le pourquoi, la tâche, la matière balisée, le périmètre, le format, la question à la fin.
 
 ```text
 Je prépare le paramétrage de CIMAG pour un nouveau client. Je dois savoir ce que le standard couvre
