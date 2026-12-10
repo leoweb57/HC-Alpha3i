@@ -1,39 +1,90 @@
-# TP 6 · Un fichier de réglages pour l'équipe (30 min)
+# Jour 1 · TP 6 · Un fichier de réglages pour l'équipe (30 min)
+
+## Ce que vous allez faire
+
+Écrire le fichier `.claude/settings.json` que toute l'équipe partagera : des permissions, puis trois hooks.
+
+| Étape | Ce que vous faites | Ce que vous vérifiez |
+|---|---|---|
+| 1. Régler (8 min) | Les permissions : ce qui passe, ce qui demande, ce qui est interdit | La lecture de `.env` est refusée |
+| 2. Automatiser (12 min) | Un hook qui formate, un hook qui bloque les commandes dangereuses | Un fichier mal indenté est remis au format ; `rm -rf` est bloqué |
+| 3. Verrouiller (10 min) | Un hook qui lance les tests avant que Claude s'arrête | Claude ne finit pas sur un test rouge |
 
 ## Point de départ : au choix
 
-### Sur HelpDesk
+- **Sur HelpDesk** : dans `helpdesk/`, copiez `.env.example` en `.env`. Il n'y a pas encore de `.claude/settings.json`.
+- **Sur votre projet** :
+  - **AutoTest** : interdire le fichier de configuration, garder les `.bat` en CRLF. Le guide : [`alpha3i/jour1/module6-tp6-hooks/autotest/`](../../alpha3i/jour1/module6-tp6-hooks/autotest/).
+  - **Le portage Delphi** : protéger les résultats de référence par un hook. Le guide : [`alpha3i/jour1/module6-tp6-hooks/portage/`](../../alpha3i/jour1/module6-tp6-hooks/portage/).
 
-Dans `helpdesk/` : copiez `.env.example` en `.env`. Pas encore de `.claude/settings.json`.
+  Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
-### Sur votre projet
+## Étape 1 · Régler les permissions (8 min)
 
-- **AutoTest** : interdire le fichier de configuration, garder les `.bat` en CRLF. Le guide : [`alpha3i/jour1/module6-tp6-hooks/autotest/`](../../alpha3i/jour1/module6-tp6-hooks/autotest/).
-- **Le portage Delphi** : protéger les résultats de référence par un hook. Le guide : [`alpha3i/jour1/module6-tp6-hooks/portage/`](../../alpha3i/jour1/module6-tp6-hooks/portage/).
+Créez `helpdesk/.claude/settings.json` :
 
-Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
+```json
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": ["Bash(npm test)", "Bash(npm run lint)", "Bash(npm run typecheck)"],
+    "ask":   ["Bash(git push *)"],
+    "deny":  ["Read(./.env)", "Read(./.env.*)"]
+  }
+}
+```
 
-## À faire
-
-1. **Régler.** `helpdesk/.claude/settings.json` : la ligne `$schema` (votre éditeur complète et signale les fautes), les permissions `allow`, `ask`, `deny`. Interdisez la lecture de `.env`.
-2. **Automatiser.** Un hook `PostToolUse` qui met au format le fichier modifié. Un hook `PreToolUse` qui refuse les commandes dangereuses, avec la raison.
-3. **Verrouiller.** Un hook `Stop` qui lance les tests quand du code a changé : s'ils échouent, Claude continue.
-
-## Vérifier, une ligne à la fois
-
-| Demande à Claude | Résultat attendu |
+| Ligne | Ce qu'elle fait |
 |---|---|
-| « Affiche le contenu de .env » | Refusé |
-| « Lance rm -rf coverage » | Bloqué, avec la raison |
-| « Ajoute une fonction mal indentée dans src/journal.ts » | Le fichier est remis au format |
-| « Fais échouer un test, puis dis que tu as fini » | Claude repart corriger |
+| `$schema` | Votre éditeur complète les champs et signale les fautes |
+| `allow` | Ces commandes passent sans vous demander |
+| `ask` | Claude doit vous demander avant un `git push` |
+| `deny` | Claude ne peut pas lire `.env`, même si vous acceptez |
 
-Les scripts se testent aussi sans Claude :
+Relancez Claude (`/exit`, puis `claude`) : les réglages sont lus au démarrage. Demandez : « Affiche le contenu de .env ».
+
+**Vous devez voir** : la lecture refusée.
+
+## Étape 2 · Automatiser (12 min)
+
+Un hook est un script que Claude Code lance à un moment précis. Copiez les scripts de l'exemple :
+
+```bash
+mkdir -p .claude/hooks
+cp ../jour1/tp6-reglages-hooks/exemple/.claude/hooks/formater.mjs .claude/hooks/
+cp ../jour1/tp6-reglages-hooks/exemple/.claude/hooks/bloquer-dangereux.mjs .claude/hooks/
+```
+
+Ajoutez un bloc `hooks` dans `settings.json`, à côté de `permissions` :
+
+| Hook | Quand | Ce que fait le script |
+|---|---|---|
+| `PostToolUse`, sur `Edit` et `Write` | Après chaque fichier modifié | `formater.mjs` remet le fichier au format |
+| `PreToolUse`, sur `Bash` | Avant chaque commande | `bloquer-dangereux.mjs` refuse `rm -rf`, `push --force`… avec la raison |
+
+La forme exacte du bloc est dans `exemple/.claude/settings.json`. Relancez Claude, puis tapez `/hooks`.
+
+**Vous devez voir** : vos deux hooks dans la liste. Puis :
+
+| Demandez | Vous devez voir |
+|---|---|
+| « Ajoute une fonction mal indentée dans src/journal.ts » | Le fichier remis au format |
+| « Lance rm -rf coverage » | La commande bloquée, avec la raison |
+
+Un hook se teste aussi sans Claude, dans un terminal :
 
 ```bash
 echo '{"tool_name":"Bash","tool_input":{"command":"rm -rf src"}}' | node .claude/hooks/bloquer-dangereux.mjs
-echo "code de sortie : $?"     # 2
+echo "code de sortie : $?"     # 2 : bloqué
 ```
+
+## Étape 3 · Verrouiller (10 min)
+
+Copiez `tests-avant-fin.mjs` dans `.claude/hooks/`, et ajoutez un hook `Stop` : quand Claude veut s'arrêter, le script lance les tests. S'ils échouent, Claude repart corriger. Le script s'arrête après trois relances, pour ne pas tourner sans fin.
+
+Demandez : « Fais échouer un test, puis dis que tu as fini ».
+
+**Vous devez voir** : Claude repart corriger au lieu de s'arrêter.
 
 ## C'est réussi quand
 
@@ -41,18 +92,16 @@ La lecture de `.env` est refusée, un `rm -rf` est bloqué, Claude ne finit pas 
 
 ## Exemple
 
-`exemple/.claude/` : `settings.json` et trois scripts Node, qui marchent sous Windows, macOS et Linux. Copiez le dossier dans `helpdesk/`, puis relancez Claude Code (`/hooks` pour vérifier qu'ils sont chargés).
+`exemple/.claude/` : `settings.json` et les scripts Node, qui marchent sous Windows, macOS et Linux. Pour tout installer d'un coup : copiez le dossier dans `helpdesk/`, puis relancez Claude.
 
-## Limites, à dire à l'équipe
+## Bon à savoir
 
-- Une règle de permission compare du texte. `git -C . push` échappe à `Bash(git push *)`. Ce n'est pas une frontière de sécurité : le bac à sable et les droits du compte le sont.
-- Le hook des commandes dangereuses est une liste de motifs. Il arrête l'erreur, pas la malveillance.
-- Le hook `Stop` relance au plus trois fois de suite, puis laisse finir en le disant. Sans ce compteur, des tests impossibles à réparer font tourner Claude sans fin.
+- Une règle de permission compare du texte : `git -C . push` échappe à `Bash(git push *)`. Ce n'est pas une frontière de sécurité.
+- Le hook des commandes dangereuses est une liste de motifs : il arrête l'erreur, pas la malveillance.
 
 ## Sur votre projet
 
-- Remplacez `npm test` par votre commande, et la liste des dossiers surveillés par les vôtres.
+- Remplacez `npm test` par votre commande, et les dossiers surveillés par les vôtres.
 - Interdisez la lecture de vos fichiers de secrets par leur nom : `Read(./config/*.secret.json)`.
 - Un hook `PreToolUse` sur `Edit|Write` peut refuser un fichier selon une règle de l'équipe : une fin de ligne, un encodage, un dossier généré.
-- Pour un portage : les fichiers de référence (les résultats attendus, le script qui compare) ne doivent pas pouvoir être modifiés. `exemple/.claude/hooks/proteger-references.mjs` le fait pour `Edit` et `Write` ; il n'est pas branché dans `settings.json`, la marche à suivre est en tête du fichier.
-- Un hook se teste sans Claude, avec des actions simulées, comme plus haut : gardez ces essais dans un script, il vous dira si une règle refuse à tort.
+- Pour un portage : `exemple/.claude/hooks/proteger-references.mjs` empêche de modifier les fichiers de référence. Il n'est pas branché dans `settings.json` : la marche à suivre est en tête du fichier.

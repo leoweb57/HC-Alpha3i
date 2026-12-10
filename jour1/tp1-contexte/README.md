@@ -1,47 +1,93 @@
-# TP 1 · Optimiser nos instructions : CLAUDE.md, memory files et règles (25 min)
+# Jour 1 · TP 1 · Alléger ses instructions : CLAUDE.md et règles (25 min)
 
-## Point de départ
+## Ce que vous allez faire
 
-Votre propre projet, s'il a un `CLAUDE.md`. Sinon `helpdesk/CLAUDE.md` : 130 lignes, en partie périmées.
+Le `CLAUDE.md` est lu à chaque session : chaque ligne inutile coûte de l'attention à Claude. Vous allez le mesurer, le faire auditer, puis le réduire.
 
-Pour AutoTest, un exemple de `CLAUDE.md` et deux règles : [`alpha3i/jour1/module1-tp1-contexte/autotest/`](../../alpha3i/jour1/module1-tp1-contexte/autotest/).
+| Étape | Ce que vous faites | Ce que vous vérifiez |
+|---|---|---|
+| 1. Mesurer (3 min) | `/context all` | Ce que pèsent vos fichiers de consignes |
+| 2. Auditer (10 min) | `/doctor prompt-audit` | La liste de ce qu'il faut supprimer ou corriger |
+| 3. Alléger (10 min) | Vous réécrivez le `CLAUDE.md` et créez des règles | Moins de 60 lignes, plus rien de faux |
+| 4. Vérifier (2 min) | `/context all` à nouveau | Le poids a baissé |
 
-## À faire
+## Point de départ : au choix
 
-1. **Mesurer.** `/context all`, section **Memory files** : ce que pèsent le `CLAUDE.md`, les règles chargées et la mémoire. Ignorez les MCP et les skills.
-2. **Auditer.** `/doctor prompt-audit` propose ce qu'il faut supprimer, corriger ou mettre en place. Une dizaine de minutes : lancez-le tôt.
-   - `/doctor prompt-audit CLAUDE.md` : le seul `CLAUDE.md`, plus rapide ;
-   - `/doctor prompt-audit`, sans argument : toutes les instructions, règles comprises, si vous avez le temps.
-3. **Optimiser.** Appliquez ses propositions avec ce qu'on a vu dans la formation :
-   - pas ce que Claude lit seul dans le code, ni les évidences ;
-   - les consignes propres à certains fichiers dans des règles, avec `paths` ;
-   - les documents longs importés avec `@chemin`, ou simplement cités ;
-   - vos préférences personnelles dans `CLAUDE.local.md`.
-4. **Vérifier.** `/context all` : le poids a-t-il baissé ? Relancez l'audit : reste-t-il des remarques ?
+- **Sur HelpDesk** : `helpdesk/CLAUDE.md`, 130 lignes, en partie fausses ou inutiles.
+- **Sur votre projet** : votre propre `CLAUDE.md`. Pour AutoTest, un exemple de `CLAUDE.md` et deux règles : [`alpha3i/jour1/module1-tp1-contexte/autotest/`](../../alpha3i/jour1/module1-tp1-contexte/autotest/).
+
+Lancez `claude` depuis le dossier du projet (`helpdesk/` pour HelpDesk).
+
+## Étape 1 · Mesurer (3 min)
+
+Dans Claude, tapez :
+
+```text
+/context all
+```
+
+**Regardez la section Memory files.** Notez ce que pèsent le `CLAUDE.md`, les règles et la mémoire. Ignorez le reste (MCP, skills).
+
+## Étape 2 · Auditer (10 min)
+
+L'audit prend une dizaine de minutes : lancez-le tout de suite.
+
+```text
+/doctor prompt-audit CLAUDE.md
+```
+
+Cette forme n'audite que le `CLAUDE.md` : c'est la plus rapide. Sans argument, `/doctor prompt-audit` audite toutes les instructions, règles comprises.
+
+**Vous devez voir** : une liste de propositions, ligne par ligne : supprimer, corriger, déplacer.
+
+## Étape 3 · Alléger (10 min)
+
+Appliquez les propositions, en tranchant chaque ligne avec ce tableau :
+
+| La ligne… | Ce que vous en faites |
+|---|---|
+| est fausse ou périmée | Supprimer |
+| répète ce que le linter ou le formateur impose | Supprimer |
+| est une évidence (« écris du code propre ») | Supprimer |
+| se lit dans le code (l'arborescence) | Supprimer |
+| ne sert que pour certains fichiers | La déplacer dans une règle, avec `paths` |
+| doit être vraie à chaque session | La garder, en une ligne |
+
+**Une règle** est un fichier dans `.claude/rules/`, chargé seulement quand Claude ouvre les fichiers concernés. Exemple pour les tests :
+
+```markdown
+---
+paths:
+  - "tests/**/*.ts"
+---
+
+# Tests
+
+- Un test ne dépend pas de l'heure courante : il passe `maintenant` en argument.
+```
+
+Vos préférences personnelles vont dans `CLAUDE.local.md`, qui n'est pas commité.
+
+## Étape 4 · Vérifier (2 min)
+
+```text
+/context all
+```
+
+**Vous devez voir** : un poids plus bas dans Memory files. La règle de tests n'y apparaît pas tant que Claude n'a pas ouvert un fichier de `tests/`. Demandez-lui d'en lire un, puis relancez `/context all` : elle apparaît.
 
 ## C'est réussi quand
 
-- `CLAUDE.md` est plus court et ne contient plus rien de faux (sur HelpDesk : moins de 60 lignes).
-- Vous savez ce que pesaient vos fichiers de consignes avant, et ce qu'ils pèsent après.
-- `/context all` montre que la règle de tests ne se charge qu'après l'ouverture d'un fichier de `tests/`.
-
-## Pour trancher sur une ligne
-
-| La ligne… | Décision |
-|---|---|
-| est fausse ou périmée | supprimer |
-| répète ce que le linter ou le formateur impose | supprimer |
-| est une évidence (« écris du code propre ») | supprimer |
-| se lit dans le code (l'arborescence) | supprimer |
-| ne sert que pour certains fichiers | une règle, avec `paths` |
-| doit être vraie à chaque session | garder, en une ligne |
+- Le `CLAUDE.md` est plus court et ne contient plus rien de faux. Sur HelpDesk : moins de 60 lignes.
+- Vous savez ce que pesaient vos consignes avant, et ce qu'elles pèsent après.
+- La règle de tests ne se charge qu'après l'ouverture d'un fichier de `tests/`.
 
 ## Exemple
 
-`exemple/` contient un résultat possible : un `CLAUDE.md` de 30 lignes et trois règles. C'est un exemple, pas un corrigé : le vôtre peut être différent et meilleur.
+`exemple/` : un `CLAUDE.md` de 30 lignes et trois règles (`git.md`, `sql.md`, `tests.md`). Un résultat possible, pas un corrigé : le vôtre peut être différent et meilleur.
 
 ## Sur votre projet
 
-- Partez de ce que Claude ne peut pas deviner : les commandes, ce qui est interdit, les pièges connus.
+- Gardez ce que Claude ne peut pas deviner : les commandes, ce qui est interdit, les pièges connus.
 - Une règle par technologie ou par dossier : `front/angular.md` avec `paths: ["src/app/**"]`, `legacy/delphi.md` avec `paths: ["**/*.pas"]`.
 - Faites relire le fichier par un collègue : une ligne que personne ne défend sort.

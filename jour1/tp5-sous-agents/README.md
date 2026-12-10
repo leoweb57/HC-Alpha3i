@@ -1,40 +1,93 @@
-# TP 5 · Un relecteur qui apprend, trois explorateurs (25 min)
+# Jour 1 · TP 5 · Un relecteur qui apprend, trois explorateurs (25 min)
+
+## Ce que vous allez faire
+
+Créer un sous-agent relecteur qui retient vos corrections, puis lancer trois sous-agents en parallèle et mesurer ce que ça coûte.
+
+| Étape | Ce que vous faites | Ce que vous vérifiez |
+|---|---|---|
+| 1. Créer (8 min) | Vous écrivez le fichier du relecteur | `/agents` le liste |
+| 2. Déléguer (10 min) | Vous lui faites relire vos changements, vous le corrigez une fois | Il retient la correction d'une session à l'autre |
+| 3. Paralléliser (7 min) | Trois explorateurs sur trois dossiers | Le coût, avant et après |
 
 ## Point de départ : au choix
 
-### Sur HelpDesk
+- **Sur HelpDesk** : le changement du TP 4 est toujours là, corrigé ou non. Lancez `claude` depuis `helpdesk/`.
+- **Sur votre projet** : **myScore (Delphi)**, la carte de migration : un sous-agent explorateur par lot d'unités, avec un format de réponse imposé. Le guide : [`alpha3i/jour1/module5-tp5-sous-agents/carte-du-delphi.md`](../../alpha3i/jour1/module5-tp5-sous-agents/carte-du-delphi.md).
 
-Le changement du TP 4 est toujours là, corrigé ou non.
+  Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
-### Sur votre projet
+## Étape 1 · Créer le relecteur (8 min)
 
-- **myScore (Delphi)** : la carte de migration : un sous-agent explorateur par lot d'unités, un format de réponse imposé. Le guide : [`alpha3i/jour1/module5-tp5-sous-agents/carte-du-delphi.md`](../../alpha3i/jour1/module5-tp5-sous-agents/carte-du-delphi.md).
+Créez le fichier `helpdesk/.claude/agents/relecteur.md`. L'en-tête :
 
-Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
+```markdown
+---
+name: relecteur
+description: Relit une modification de code sans l'avoir écrite. À utiliser avant un commit, ou quand on demande une relecture.
+tools: Read, Grep, Glob
+model: sonnet
+memory: project
+---
+```
 
-## À faire
+| Champ | Ce qu'il fait |
+|---|---|
+| `tools` | Il peut lire et chercher, pas modifier ni lancer de commande |
+| `model` | Un modèle moins cher que celui de la session suffit pour relire |
+| `memory: project` | Il a un dossier de notes, gardé d'une session à l'autre |
 
-1. **Créer.** `helpdesk/.claude/agents/relecteur.md` : pas de Bash, une mémoire de projet, un rôle précis. Vérifiez avec `/agents`.
-2. **Déléguer.** « Fais relire mes changements par le relecteur. » Corrigez-le une fois, par exemple : « un test manquant est bloquant chez nous, pas une remarque ». Relancez dans une session neuve : la note est-elle dans `.claude/agent-memory/relecteur/` ?
-3. **Paralléliser.** Notez `/usage`, lancez le prompt de `trois-explorateurs.md`, puis relisez `/usage`.
+Sous l'en-tête, écrivez son rôle : ce qu'il cherche (un bug, une faille, un écart à `GUIDELINES.md`, un test manquant), dans quel ordre, et sous quelle forme il rend sa revue. Commencez par « Lis ta mémoire et applique-la ».
+
+Dans Claude, tapez `/agents`.
+
+**Vous devez voir** : `relecteur` dans la liste.
+
+## Étape 2 · Déléguer et corriger (10 min)
+
+Demandez :
+
+```text
+Fais relire mes changements par le relecteur.
+```
+
+**Vous devez voir** : une revue, et aucun fichier du code modifié.
+
+Corrigez-le une fois, par exemple :
+
+```text
+Dis au relecteur : chez nous, un test manquant est bloquant, pas une remarque. Qu'il le note dans sa mémoire.
+```
+
+Ouvrez une session neuve (`/clear`) et redemandez une relecture.
+
+**Vous devez voir** : un fichier dans `.claude/agent-memory/relecteur/` qui contient votre correction, et le test manquant classé « bloquant » dans la nouvelle revue.
+
+## Étape 3 · Paralléliser (7 min)
+
+Tapez `/usage` et notez le chiffre. Puis collez le prompt de `trois-explorateurs.md` : trois sous-agents Explore, un par dossier (`src/routes`, `src/services`, `src/depot`), avec les trois mêmes questions.
+
+Quand c'est fini, retapez `/usage`.
+
+**Vous devez voir** : un tableau final, une ligne par dossier. Et la différence de coût entre les deux `/usage`.
 
 ## C'est réussi quand
 
-- Le sous-agent rend une revue sans avoir modifié un seul fichier du code.
-- Votre correction est écrite dans sa mémoire, et il l'applique à la revue suivante.
+- Le relecteur rend une revue sans avoir modifié un seul fichier du code.
+- Votre correction est dans sa mémoire, et il l'applique à la revue suivante.
 - Vous avez le coût des trois explorations, et vous savez dire si le parallèle valait le coup.
+
+## Bon à savoir
+
+- Le sous-agent ne voit ni votre conversation, ni vos fichiers ouverts. Ce qu'il doit savoir est dans la demande ou dans son fichier.
+- `memory: project` lui permet d'écrire dans son dossier de mémoire, même sans `Write` dans `tools`. Relisez ce dossier de temps en temps : il se commite avec le projet.
+- Trois explorateurs coûtent à peu près trois fois plus qu'un. Ils font gagner du temps, pas des tokens.
 
 ## Exemple
 
 `exemple/.claude/agents/relecteur.md`. À adapter : le rôle, les outils, le modèle.
 
-## À retenir
-
-- Le sous-agent ne voit ni votre conversation, ni vos fichiers ouverts. Tout ce qu'il doit savoir est dans la consigne de délégation ou dans son fichier.
-- `memory: project` lui donne le droit d'écrire dans son dossier de mémoire, même sans `Write` dans `tools`. Relisez ce dossier de temps en temps : il se commite avec le projet.
-- Trois explorateurs coûtent à peu près trois fois plus qu'un. Ils font gagner du temps, pas des tokens.
-
 ## Sur votre projet
 
 - Un explorateur par module ou par dossier, avec la même question pour tous : la synthèse compare des réponses de même forme.
-- Pour un incident : un explorateur par fichier de journal, chacun rend une chronologie. Le contexte principal ne reçoit que les trois chronologies.
+- Pour un incident : un explorateur par fichier de journal, chacun rend une chronologie. La conversation principale ne reçoit que les trois chronologies.
