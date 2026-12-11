@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Le relecteur du pipeline, lancé sans écran : une commande claude -p.
-# Usage, depuis jour3/tp3-sans-ecran : bash relire.sh [dossier du projet] [base Git]
+# Usage, depuis jour3/tp3-headless : bash relire.sh [dossier du projet] [base Git]
 set -u
 ICI="$(cd "$(dirname "$0")" && pwd)"
 PROJET="${1:-$ICI/../../helpdesk-jours2-3}"

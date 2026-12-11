@@ -1,10 +1,10 @@
-# Jour 3 · TP 3 · Le relecteur, sans écran (20 min)
+# Jour 3 · TP 3 · Le relecteur, en mode headless (20 min)
 
 ## Ce que vous allez faire
 
 Lancer une revue de code par une commande, sans ouvrir Claude Code, puis changer ses réglages et mesurer ce que chacun change.
 
-`claude -p` fait tourner Claude sans personne devant l'écran : il prend une consigne, travaille, rend un résultat et s'arrête. C'est la base d'un script, d'un job de nuit, d'une CI. Écrire un agent dans votre propre code avec l'Agent SDK, c'est jeudi.
+`claude -p` lance Claude en mode headless, sans personne devant l'écran : il prend une consigne, travaille, rend un résultat et s'arrête. C'est la base d'un script, d'un job de nuit, d'une CI. Écrire un agent dans votre propre code avec l'Agent SDK, c'est jeudi.
 
 Deux parcours. Choisissez-en un : les étapes ne sont pas les mêmes.
 
@@ -42,7 +42,7 @@ Si le patch est déjà appliqué, `git apply` refuse : c'est bon signe, passez.
 
 ### Étape 2 · Lancer (5 min)
 
-Dans `jour3/tp3-sans-ecran/` :
+Dans `jour3/tp3-headless/` :
 
 ```bash
 bash relire.sh
