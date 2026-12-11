@@ -12,6 +12,128 @@ Deux parcours. Choisissez-en un : les étapes ne sont pas les mêmes.
 | Le contrôle | La couverture des fichiers modifiés ≥ 80 % | La comparaison ancien / nouveau, ou vos tests Angular |
 | Vous repartez avec | Un pipeline qui livre un ticket sans vous | Le même pipeline, adapté à votre cas |
 
+## Avant de commencer : comment marche le pipeline
+
+À lire avant l'étape 1 : tout ce qui suit sert dans les deux parcours.
+
+### Un pipeline, c'est quoi ?
+
+Des sous-agents qui travaillent **à la suite**. Chacun fait une seule tâche, puis passe un fichier au suivant. Celui du TP mène un ticket jusqu'au code relu.
+
+| Rôle · fichier agent | Ce qu'il fait | Outils | Modèle | Il passe au suivant |
+|---|---|---|---|---|
+| 1 · Règles · `regles` | Lit le ticket et les règles, écrit la spec | Lecture | Opus | `SPEC.md` |
+| 2 · Code · `dev` | Implémente la spec, rien d'autre | Édition | Sonnet | le diff |
+| 3 · Tests · `testeur` | Écrit et lance les tests | Édition dans `tests/` | Sonnet | `rapport-tests.md` |
+| 4 · Couverture | Compare la couverture au seuil | Un script | Aucun | un code de sortie |
+| 5 · Revue · `relecteur` | Relit le diff, qu'il n'a pas écrit | Lecture | Opus | `revue.md` |
+
+- **La couverture est un script, pas un agent.** Comparer un chiffre à un seuil ne demande pas de modèle.
+- **Le modèle suit le module 1.** Opus là où l'on décide (la spec, la revue), Sonnet là où l'on exécute.
+- **Deux rôles en plus, selon le ticket.** Une maquette si le ticket touche le front, validée avant le code. Une mise à jour de la doc si le diff change un comportement documenté.
+
+### Les rôles se passent des fichiers, pas des résumés
+
+Chaque rôle écrit dans `docs/pipeline/<ticket>/` : `SPEC.md`, `rapport-tests.md`, `couverture.txt`, `revue.md`. Le code, lui, est dans le diff git.
+
+- **On peut le relire** : vous, le rôle suivant, un job de CI.
+- **Il survit à `/compact`** : un résumé s'oublie, un fichier reste.
+- **On peut reprendre** : une étape échoue, on la relance seule, avec la même spec.
+- **Il sert de preuve** : affiché dans la conversation, il permet à `/goal` de juger.
+
+Un résumé passé de rôle en rôle se déforme à chaque passage. Un fichier se relit.
+
+### Un rôle, de près : l'agent `testeur`
+
+Un rôle de pipeline est un fichier `.claude/agents/<nom>.md` : un en-tête, puis la consigne du rôle.
+
+| Champ | Ce qu'on y met |
+|---|---|
+| `tools` | Seulement les outils utiles au rôle. Le relecteur n'a ni `Edit` ni `Write` |
+| `model` | `sonnet` pour exécuter, `opus` pour décider |
+| `maxTurns` | Une borne par rôle : un rôle qui tourne en rond s'arrête |
+| `skills` | Les skills chargés dès le départ, par exemple les conventions de test de l'équipe |
+| Le corps | Ce qu'il lit, ce qu'il ne touche pas, ce qu'il rend |
+
+« Ne modifie jamais `src/` » est une consigne : elle est suivie le plus souvent, sans garantie. Pour en être sûr, un script vérifie après le rôle avec `git diff --name-only`.
+
+Le testeur signale un test qui échoue à cause du code, il ne corrige pas le code. Sinon, il finit par réécrire le code pour faire passer ses tests.
+
+### Le chef d'orchestre : le skill `/livrer`
+
+Un skill, lancé dans votre conversation, enchaîne les rôles. Il connaît tout le déroulé ; chaque rôle ne connaît que son étape.
+
+```text
+1. Délègue à regles : la spec du ticket.
+2. Délègue à dev : implémenter la spec.
+3. Délègue à testeur : les tests et leur rapport.
+4. Lance le script de couverture. Échec : retour à l'étape 3, deux fois au plus.
+5. Délègue à relecteur : la revue du diff. Constat important : retour à l'étape 2, une fois.
+6. Affiche : fichiers modifiés, couverture, constats.
+```
+
+- **`disable-model-invocation: true`** : c'est vous qui lancez une livraison, pas Claude de sa propre initiative.
+- **« Délègue à … »** : chaque rôle démarre dans une conversation vierge. Votre conversation ne reçoit que son retour court.
+- **Les contrôles sont écrits** : un script, ou la revue, décide si on passe à l'étape suivante.
+- **Les retours sont comptés** : deux fois, puis arrêt et compte rendu. Sans nombre, deux rôles peuvent se renvoyer la balle longtemps.
+- **L'étape 6 affiche le résumé** : c'est ce que vous lisez, et ce que `/goal` pourra juger.
+
+Le skill est une consigne : Claude la suit le plus souvent. Pour un enchaînement garanti à l'identique, il faut un workflow.
+
+### Un contrôle : trois façons de l'imposer
+
+| Où | Comment | Ce que ça vaut |
+|---|---|---|
+| Dans l'étape du skill | Un script rend un code de sortie ; Claude le lit et applique la règle écrite | Suivi, sans garantie |
+| Dans les réglages | Un hook `SubagentStop` ou `Stop` refuse la fin (code 2) tant que le seuil n'est pas atteint | Imposé |
+| Pour la session | `/goal` : après chaque tour, un modèle juge ce que la conversation montre | Jugé |
+
+On les combine : le script mesure, le skill réagit, `/goal` garde Claude au travail tant que le script ne passe pas.
+
+Un hook `Stop` n'est pas coupé au bout de huit refus si Claude utilise des outils entre deux : prévoyez un compteur dans le script.
+
+### Piloter par une condition de fin
+
+Le skill fait **une** passe complète. Si tout passe du premier coup, c'est fini. Sinon, `/goal` relance un tour tant que la condition n'est pas remplie, avec la raison du verdict : couverture trop basse, constat important dans la revue…
+
+- Le skill décrit le chemin, la condition dit où s'arrêter : il faut les deux.
+- L'évaluateur ne lit que la conversation : c'est l'étape 6 du skill, qui affiche les résultats, qui rend la condition jugeable.
+- Tant qu'un rôle travaille en arrière-plan, l'évaluation attend : c'est normal.
+- `Ctrl+O` montre le détail des verdicts, `/goal` montre l'état.
+
+### Six bornes pour un pipeline
+
+Un pipeline qui tourne seul doit pouvoir s'arrêter seul.
+
+| Borne | Où |
+|---|---|
+| `maxTurns` | Par rôle, dans l'en-tête de l'agent |
+| Des retours comptés | Deux reprises par contrôle, puis arrêt et compte rendu |
+| « arrêt après 25 tours » | Dans la condition de `/goal`. En script : `--max-turns`, `--max-budget-usd` |
+| Peu d'outils | Le relecteur lit, il n'édite pas. Aucun rôle ne pousse |
+| `claude -w ticket-482` | Tout le pipeline dans un worktree : votre copie de travail reste propre |
+| Une personne | Elle lit la revue, pousse la branche et ouvre la merge request |
+
+Un seul worktree pour tout le pipeline, pas un par rôle : chaque rôle doit voir le travail du précédent. `claude -w` part de la branche par défaut du dépôt distant ; pour emporter un travail non poussé, réglez `worktree.baseRef` à `head`. `--max-budget-usd` est une estimation : gardez une marge.
+
+### Un relecteur qui n'a pas écrit le code
+
+La même recette que Code Review, le service de revue d'Anthropic :
+
+1. **Chercher** sous plusieurs angles : logique, sécurité, tests.
+2. **Vérifier** chaque constat, avec une preuve `fichier:ligne`.
+3. **Classer** : fusionner les doublons, trier en important ou détail.
+4. **Publier** peu de constats, pas de remarques de style.
+
+Quatre règles pour votre relecteur :
+
+- **Un contexte neuf** : un sous-agent, pas une copie de la conversation, qui hériterait des angles morts de l'auteur.
+- **En lecture seule** : il signale, la correction revient au rôle code.
+- **Des consignes de revue écrites** : quoi signaler, à quel niveau, quoi ignorer.
+- **Un modèle fort** : relire, c'est décider. Opus, ou un advisor.
+
+Attention au champ `memory` : dès qu'il est activé, le sous-agent reçoit `Read`, `Write` et `Edit`. Un relecteur avec mémoire n'est plus en lecture seule.
+
 ## Parcours A · Sur HelpDesk
 
 | Étape | Ce que vous faites | Ce que vous vérifiez |
@@ -136,6 +258,23 @@ Deux cas, au choix. Votre code reste dans votre dépôt d'exercices : il n'est p
 ### Cas 1 · Atelog : le portage du modèle horaire
 
 Les étapes 4 à 6 de votre chaîne de portage. Les règles (`regles.md`) et les tests de lundi sont là.
+
+**Le principe : ancien contre nouveau.** Pour un portage, le contrôle n'est pas un seuil de couverture : c'est la comparaison des sorties de l'ancien et du nouveau code, sur les mêmes entrées.
+
+```text
+pour chaque cas enregistré (entrée, sortie de l'ancien) :
+    sortie ← nouveau module NestJS(entrée)
+    si sortie ≠ sortie de référence :
+        afficher le cas, l'attendu, l'obtenu
+        sortir en erreur
+sortir en 0 : tous les cas sont identiques
+```
+
+- **Pas de Delphi dans le pipeline** : on rejoue les sorties déjà relevées, ici les 7 cas.
+- **Le premier écart** donne au rôle `dev` un cas précis à corriger.
+- **Pour aller plus loin** : des entrées tirées au hasard, ou un échantillon de production, là où l'ancien code tourne encore.
+
+Quand la spec ne correspond plus au code, l'ancien comportement est la seule référence.
 
 | Étape | Ce que vous faites | Ce que vous vérifiez |
 |---|---|---|
