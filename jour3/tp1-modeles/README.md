@@ -1,4 +1,4 @@
-# Jour 3 · TP 1 · Trois réglages, une tâche (45 min)
+# Jour 3 · TP 1 · Trois réglages, une tâche (30 min)
 
 ## Ce que vous allez faire
 
@@ -17,9 +17,9 @@ Deux parcours. Choisissez-en un : les étapes ne sont pas les mêmes.
 | Étape | Ce que vous faites | Ce que vous vérifiez |
 |---|---|---|
 | 1. Préparer (3 min) | Un dépôt propre, un commit de départ noté | `git status --short` est vide |
-| 2. Lancer (20 min) | Votre réglage, puis la tâche, copiée telle quelle | Claude s'arrête seul, tâche faite ou 20 tours atteints |
+| 2. Lancer (15 min) | Votre réglage, puis la tâche, copiée telle quelle | Claude s'arrête seul, tâche faite ou 20 tours atteints |
 | 3. Relever (5 min) | Le coût, la durée, les tours, les tests, vos reprises | La fiche est remplie pour votre réglage |
-| 4. Décider (17 min) | Mise en commun des trois groupes | Un réglage par défaut, un pour les cas difficiles |
+| 4. Décider (7 min) | Mise en commun des trois groupes | Un réglage par défaut, un pour les cas difficiles |
 
 La salle se partage en trois groupes. Même tâche, même point de départ, un réglage par groupe :
 
@@ -52,7 +52,7 @@ Notez le commit de départ, en haut de `fiche-releve.md` :
 git log --oneline -1
 ```
 
-### Étape 2 · Lancer (20 min)
+### Étape 2 · Lancer (15 min)
 
 ```bash
 claude
@@ -99,7 +99,7 @@ Remplissez votre ligne de `fiche-releve.md`. Regardez aussi le résultat, pas se
 - Les tests de caractérisation ont-ils été écrits avant la modification ?
 - Les tarifs sont-ils dans une table (critère CA3 du ticket) ?
 
-### Étape 4 · Décider (17 min)
+### Étape 4 · Décider (7 min)
 
 Chaque groupe donne sa ligne. En groupe : le réglage par défaut de l'équipe, et celui des cas difficiles.
 
@@ -131,16 +131,16 @@ Puis `/clear`, et l'étape 2.
 
 | Étape | Ce que vous faites | Ce que vous vérifiez |
 |---|---|---|
-| 1. La référence (10 min) | Une génération AutoTest avec les réglages actuels | Sa ligne dans la page Statistique |
+| 1. La référence (5 min) | Une génération AutoTest avec les réglages actuels | Sa ligne dans la page Statistique |
 | 2. Changer un agent (5 min) | Un seul agent passe sur un modèle moins cher | Les deux autres n'ont pas bougé |
-| 3. Relancer (15 min) | La même génération, sur le même cahier des charges | Elle va au bout |
-| 4. Comparer (15 min) | Durée, tokens, et le scénario produit | Vous décidez si cet agent garde le modèle moins cher |
+| 3. Relancer (10 min) | La même génération, sur le même cahier des charges | Elle va au bout |
+| 4. Comparer (10 min) | Durée, tokens, et le scénario produit | Vous décidez si cet agent garde le modèle moins cher |
 
 ### Ce que vous testez
 
 AutoTest enchaîne trois agents : `analyse`, `descriptif` et `final`. Aujourd'hui, les trois tournent sur le même modèle, Opus, en effort élevé (`tools/agents-config.json`). La question : l'agent `final`, qui rédige le scénario à partir du descriptif, tient-il avec Sonnet ?
 
-### Étape 1 · La référence (10 min)
+### Étape 1 · La référence (5 min)
 
 Choisissez un cahier des charges que vous avez déjà traité, et dont vous connaissez le bon scénario.
 
@@ -156,11 +156,11 @@ Un seul changement à la fois : sinon, vous ne saurez pas lequel a fait la diff�
 
 **Vous devez voir** : dans `tools/agents-config.json`, seul le bloc `final` a changé.
 
-### Étape 3 · Relancer (15 min)
+### Étape 3 · Relancer (10 min)
 
 Relancez la génération sur le même cahier des charges, dans le même espace de travail.
 
-### Étape 4 · Comparer (15 min)
+### Étape 4 · Comparer (10 min)
 
 | Ce que vous comparez | Où |
 |---|---|
