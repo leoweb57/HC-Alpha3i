@@ -139,7 +139,7 @@ Les tests DUnitX disent le résultat attendu : traduits d'abord, ils deviennent 
 
 Si l'issue n'est pas `success`, une borne a été atteinte : ne lisez pas le résultat comme un travail fini.
 
-### Cas 2 · Atelog : la pré-analyse des issues, sans écran
+### Cas 2 · Atelog : la pré-analyse des issues, en headless
 
 ```bash
 claude -p "Pré-analyse l'issue décrite dans issues/5020.md. Lis le code, ne lance rien. Écris sorties/5020.md : ce qui est lu dans le code, ce qui est supposé, et la mention « non reproduit »." \
