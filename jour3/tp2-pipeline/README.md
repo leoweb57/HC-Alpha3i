@@ -4,6 +4,16 @@
 
 Compléter un pipeline de quatre agents et un skill qui les enchaîne, puis lui confier un ticket du début à la fin, sans intervenir.
 
+Deux parcours. Choisissez-en un : les étapes ne sont pas les mêmes.
+
+| | Parcours A · Sur HelpDesk | Parcours B · Sur votre projet |
+|---|---|---|
+| Vous partez de | Le ticket 482, quatre agents à compléter | Le portage du modèle horaire (Atelog), ou le ticket #5589 (Alpha 3i) |
+| Le contrôle | La couverture des fichiers modifiés ≥ 80 % | La comparaison ancien / nouveau, ou vos tests Angular |
+| Vous repartez avec | Un pipeline qui livre un ticket sans vous | Le même pipeline, adapté à votre cas |
+
+## Parcours A · Sur HelpDesk
+
 | Étape | Ce que vous faites | Ce que vous vérifiez |
 |---|---|---|
 | 1. Installer (5 min) | Vous copiez les agents et le skill dans HelpDesk | `/agents` montre les quatre rôles |
@@ -13,7 +23,7 @@ Compléter un pipeline de quatre agents et un skill qui les enchaîne, puis lui 
 
 Le ticket : `helpdesk-jours2-3/tickets/482.md`, rouvrir un ticket clos. Sept critères d'acceptation, un point ouvert.
 
-## Étape 1 · Installer (5 min)
+### Étape 1 · Installer (5 min)
 
 Depuis la racine du dépôt, sur une branche, avec un dépôt propre :
 
@@ -37,7 +47,7 @@ Lancez `claude`, puis `/agents`. **Vous devez voir** : `regles`, `dev`, `testeur
 | `/livrer` | Enchaîne les quatre, lance les scripts, compte les retours | Rien : il délègue |
 | `conventions-tests` | Les conventions de test, lues par le testeur | Rien : un skill de référence |
 
-## Étape 2 · Les rôles (10 min)
+### Étape 2 · Les rôles (10 min)
 
 Ouvrez les quatre fichiers de `.claude/agents/`. Chaque trou est marqué `TROU 1` ou `TROU 2`.
 
@@ -52,7 +62,7 @@ Ouvrez les quatre fichiers de `.claude/agents/`. Chaque trou est marqué `TROU 1
 
 Pour le relecteur, la première ligne doit permettre de trancher sans tout relire. La condition de fin de l'étape 4 attend : `Constats importants : 0`.
 
-## Étape 3 · Les portes (10 min)
+### Étape 3 · Les portes (10 min)
 
 Ouvrez `.claude/skills/livrer/SKILL.md`. Trois passages sont marqués `À COMPLÉTER`.
 
@@ -66,7 +76,7 @@ Un retour sans limite, c'est une boucle sans fin. Donnez toujours un nombre.
 
 Relancez Claude (`/exit`, puis `claude`) : les agents et les skills sont lus au démarrage.
 
-## Étape 4 · Lancer (20 min)
+### Étape 4 · Lancer (20 min)
 
 Dans Claude, `/clear`, puis la condition de fin :
 
@@ -93,7 +103,7 @@ Laissez tourner. Ne répondez pas à sa place : s'il s'arrête, lisez pourquoi.
 
 Relisez ensuite `docs/pipeline/482/` : la spec, le rapport de tests, la revue. Cherchez le « À CONFIRMER » : c'est à vous de trancher.
 
-## C'est réussi quand
+### C'est réussi quand
 
 - Le ticket 482 est livré sans que vous interveniez, en moins de 25 tours.
 - La couverture des fichiers modifiés est au moins de 80 %, la revue n'a aucun constat important.
@@ -101,7 +111,7 @@ Relisez ensuite `docs/pipeline/482/` : la spec, le rapport de tests, la revue. C
 
 Gardez la branche : le TP 5 part de `docs/pipeline/482/`.
 
-## Exemple
+### Exemple
 
 `exemple/.claude/` : les quatre agents et le skill, complets. Si le temps manque, copiez-les à la place des vôtres et passez à l'étape 4 :
 
@@ -109,7 +119,7 @@ Gardez la branche : le TP 5 part de `docs/pipeline/482/`.
 cp -r ../jour3/tp2-pipeline/exemple/.claude/. .claude/
 ```
 
-## Ce que chaque pièce apporte
+### Ce que chaque pièce apporte
 
 | Pièce | Ce qu'elle garantit | Ce qu'elle ne garantit pas |
 |---|---|---|
@@ -119,11 +129,62 @@ cp -r ../jour3/tp2-pipeline/exemple/.claude/. .claude/
 | Les retours comptés | Pas de boucle sans fin | Que deux retours suffisent |
 | `/goal` | Un tour de plus tant que la preuve manque | Rien que la conversation ne montre pas |
 
-## Sur votre projet
+## Parcours B · Sur votre projet
 
-Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
+Deux cas, au choix. Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
-- **Le portage du modèle horaire** : le même pipeline, avec un script qui compare l'ancien et le nouveau code comme porte. Le guide : [`alpha3i/jour3/module2-tp2-pipeline/portage-modele-horaire.md`](../../alpha3i/jour3/module2-tp2-pipeline/portage-modele-horaire.md). Le principe, sur un exemple jouet : `exemple/porte-portage/`.
-- **Le ticket #5589** : ce qu'il faut régler avant de le lancer dans le pipeline. Le guide : [`alpha3i/jour3/module2-tp2-pipeline/ticket-5589-avant-de-lancer.md`](../../alpha3i/jour3/module2-tp2-pipeline/ticket-5589-avant-de-lancer.md).
-- Commencez par deux rôles (code, revue) et une porte. Ajoutez un rôle quand vous savez ce qu'il rend.
-- Un cahier des charges avec des points ouverts : tranchez-les avant de lancer. Le pipeline va vite dans la direction qu'on lui donne, bonne ou mauvaise.
+### Cas 1 · Atelog : le portage du modèle horaire
+
+Les étapes 4 à 6 de votre chaîne de portage. Les règles (`regles.md`) et les tests de lundi sont là.
+
+| Étape | Ce que vous faites | Ce que vous vérifiez |
+|---|---|---|
+| 1. Installer (5 min) | Les quatre agents et `/livrer`, comme au parcours A | `/agents` montre les quatre rôles |
+| 2. Changer le contrôle (10 min) | L'étape 4 de `/livrer` compare au lieu de mesurer la couverture | La commande de comparaison est écrite en entier |
+| 3. Trancher (10 min) | Les trois points ouverts, avant de lancer | Chaque point a une décision écrite |
+| 4. Lancer (20 min) | La condition de fin, puis `/livrer` | `comparer.mjs` répond CONFORME |
+
+**Étape 2.** Dans `.claude/skills/livrer/SKILL.md`, remplacez l'étape 4 par :
+
+```text
+4. Lance les tests, puis joue les 7 cas et lance :
+   node jeu-essai/comparer.mjs resultat-a-la-main/resultats-attendus.csv <correspondance.json> <dossier des cas obtenus>
+   Affiche la sortie. Un cas « ÉCART » : retour à l'étape 2 avec le détail du cas, deux fois au plus.
+```
+
+**Étape 3.** Le pipeline ne tranchera pas ces points pour vous :
+
+- Les deux comportements discutables du Delphi : reproduits à l'identique, ou écart décidé et écrit ?
+- Où le pipeline capture-t-il la liste produite par le NestJS, pour qu'elle ait le format du corps envoyé à `GestionCreneauFiltre` ?
+- La base de test : myScore y est-il installé ? Sinon, on compare aux sept cas déjà relevés, pas à un rejeu.
+
+**Étape 4.**
+
+```text
+/goal comparer.mjs répond CONFORME pour les 7 cas ; les tests unitaires passent ; aucun fichier de resultat-a-la-main/ ni de source-delphi/ n'est modifié ; les comportements discutables sont listés dans le rapport ; arrêt après 30 tours.
+```
+
+**C'est réussi quand** `comparer.mjs` répond CONFORME, le code suit les règles de l'équipe, et le temps passé est noté à côté des six jours estimés à la main.
+
+Le principe de la comparaison, sur un exemple jouet : `exemple/porte-portage/`.
+
+### Cas 2 · Alpha 3i : le ticket #5589, page « liste des incidents »
+
+Le cahier des charges (v0) donne la matière de chaque rôle. Il laisse aussi huit points ouverts.
+
+| Rôle | Ce que donne le cahier des charges | À trancher avant de lancer |
+|---|---|---|
+| Règles | Trois niveaux : incident, analyse, action. Douze critères d'acceptation | Les huit points ouverts : filtres, pagination… |
+| Maquette | Arborescence dépliable, zone de filtres, colonnes par niveau | Les colonnes, à faire valider. Joignez la maquette du 23/10 |
+| Code | Une page Angular à créer ; la page de détail et l'endpoint existent | L'endpoint rend-il une liste ? Sinon, le périmètre change |
+| Tests | CA1 à CA12, déjà écrits « étant donné, quand, alors » | Un test par critère décidé, pas par critère ouvert |
+| Revue, doc | Le périmètre et le hors périmètre sont écrits | Rien hors du périmètre |
+
+Ce qui change par rapport au pipeline HelpDesk :
+
+- Le rôle `regles` lit le cahier des charges et vos règles Angular (la charte CIMAG 19). Il marque chaque point ouvert « À CONFIRMER » et s'arrête s'il en reste : pour ce ticket, mieux vaut un arrêt qu'une décision par défaut.
+- Un rôle `maquette` en plus : une page HTML statique, qu'une personne valide avant le rôle `dev`.
+- Le rôle `testeur` écrit un test par critère d'acceptation décidé. Le contrôle de couverture utilise votre commande de test Angular.
+- La condition de fin : votre commande de test sort en 0 ; la revue n'a aucun constat important ; aucun fichier hors du périmètre du ticket n'est modifié (`git diff --name-only`).
+
+**C'est réussi quand** les huit points ouverts sont tranchés avant le lancement, et que le ticket est livré dans son périmètre.
