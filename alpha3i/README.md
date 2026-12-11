@@ -31,7 +31,7 @@ Les mêmes outils que dans les TP sur HelpDesk, tels qu'on les écrirait pour vo
 | Module · TP | Sur HelpDesk | Ici |
 |---|---|---|
 | 2 · TP 2 | Le pipeline `/livrer` | `jour3/module2-tp2-pipeline/` : le portage avec `comparer.mjs` comme porte, le ticket #5589 avant de lancer |
-| 3 · TP 3 | Le relecteur par script | `jour3/module3-tp3-sdk/sans-pilotage.md` : un portage lancé par une commande, la pré-analyse des issues |
+| 3 · TP 3 | Le relecteur par `claude -p` | `jour3/module3-tp3-sdk/sans-pilotage.md` : un portage lancé par une commande, la pré-analyse des issues |
 | 4 · TP 4 | La revue en CI | `jour3/module4-tp4-ci/` : la chaîne minimale d'AutoTest, le renvoi vers le job GitLab |
 | 4 · TP 5 | Le plan de test | `jour3/module4-tp5-plan-de-test/ticket-5589-plan-de-test.md` |
 
