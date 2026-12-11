@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__helpdesk__lister_tickets",
+      "mcp__helpdesk__lire_ticket"
+    ],
+    "ask": [
+      "mcp__helpdesk__creer_ticket"
+    ],
+    "deny": [
+      "mcp__helpdesk__supprimer_ticket"
+    ]
+  }
+}

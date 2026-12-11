@@ -1,0 +1,5 @@
+{
+  "scripts": {
+    "relire": "git diff main...HEAD | claude -p \"Relis ce diff selon GUIDELINES.md et liste les problèmes\" --allowedTools \"Read,Grep,Glob\" --permission-mode dontAsk --max-turns 5"
+  }
+}

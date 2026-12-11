@@ -1,0 +1,42 @@
+{
+  "name": "helpdesk-outils",
+  "displayName": "Outils HelpDesk",
+  "version": "1.2.0",
+  "description": "Vérification, documentation, refactorisation, relecture, et l'accès aux tickets HelpDesk",
+  "author": {
+    "name": "Équipe support"
+  },
+  "keywords": [
+    "helpdesk",
+    "revue",
+    "tests"
+  ],
+  "userConfig": {
+    "api_url": {
+      "type": "string",
+      "title": "URL de l'API HelpDesk",
+      "description": "Votre instance, par exemple http://localhost:3000",
+      "default": "http://localhost:3000",
+      "required": true
+    },
+    "api_token": {
+      "type": "string",
+      "title": "Jeton",
+      "description": "Jeton d'accès à l'API HelpDesk",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "helpdesk": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/serveur/index.mjs"
+      ],
+      "env": {
+        "HELPDESK_URL": "${user_config.api_url}",
+        "HELPDESK_TOKEN": "${user_config.api_token}"
+      }
+    }
+  }
+}

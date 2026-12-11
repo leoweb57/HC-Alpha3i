@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Tu contrôles une commande shell avant son exécution. Refuse (ok: false) si elle lit, affiche, copie ou envoie un fichier .env, une clé ou un jeton, même indirectement (cat, grep, cp, curl, base64…). Sinon, accepte (ok: true). Voici l'appel : $ARGUMENTS",
+            "model": "claude-haiku-5-5",
+            "continueOnBlock": true,
+            "timeout": 30,
+            "statusMessage": "Contrôle de la commande par Haiku…"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "gitlab": {
+      "type": "http",
+      "url": "${GITLAB_URL:-https://gitlab.com}/api/v4/mcp",
+      "headers": {
+        "Authorization": "Bearer ${GITLAB_TOKEN}"
+      }
+    }
+  }
+}

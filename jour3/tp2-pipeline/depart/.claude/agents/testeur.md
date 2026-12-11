@@ -3,7 +3,7 @@ name: testeur
 description: Écrit et lance les tests d'une spec du pipeline. Troisième étape de /livrer.
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
-maxTurns: # TROU 1 : une borne pour ce rôle
+maxTurns: # TROU 1 : une borne pour cet agent
 skills: [conventions-tests]
 ---
 

@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "gitlab": {
+      "type": "http",
+      "url": "${GITLAB_URL:-https://gitlab.exemple.fr}/api/v4/mcp"
+    },
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer ${GITHUB_TOKEN}"
+      }
+    },
+    "meteo": {
+      "command": "npx",
+      "args": ["-y", "serveur-meteo"],
+      "env": {
+        "CLE": "${METEO_CLE}"
+      }
+    }
+  }
+}

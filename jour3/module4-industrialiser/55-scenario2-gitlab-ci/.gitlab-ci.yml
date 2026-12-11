@@ -1,0 +1,67 @@
+# Scénario 2 · La revue de chaque merge request, dans un job GitLab CI.
+# À fusionner dans le .gitlab-ci.yml de votre projet.
+#
+# Variables à créer dans Settings > CI/CD > Variables, masquées :
+#   ANTHROPIC_API_KEY   une clé API (une par projet, pour suivre la dépense)
+#   GITLAB_TOKEN        un jeton de projet, portée « api », pour publier le commentaire
+#   GITLAB_HOST         l'adresse de votre GitLab si ce n'est pas gitlab.com (lue par glab)
+#
+# Ce job n'a pas été exécuté sur votre instance : à essayer sur un projet de test.
+
+stages:
+  - test
+
+revue-claude:
+  stage: test
+  image: node:22
+
+  # Seulement sur une merge request, pas sur chaque push.
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+  # Une borne de temps, en plus des bornes de Claude.
+  timeout: 20m
+
+  variables:
+    GIT_DEPTH: "0"        # tout l'historique : il faut la branche cible pour le diff
+
+  before_script:
+    # Claude Code. Le script officiel (curl -fsSL https://claude.ai/install.sh | bash)
+    # marche aussi ; il installe dans ~/.local/bin.
+    - npm install -g @anthropic-ai/claude-code
+    # glab, le CLI de GitLab, pour publier le commentaire.
+    - curl -sSL "https://gitlab.com/gitlab-org/cli/-/releases/permalink/latest/downloads/glab_linux_amd64.deb" -o /tmp/glab.deb && dpkg -i /tmp/glab.deb
+
+  script:
+    # 1. La base : la branche cible de la merge request.
+    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - BASE="origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+
+    # 2. Les consignes, prises sur la branche CIBLE : une merge request ne
+    #    peut pas assouplir les consignes qui la jugent.
+    - git show "$BASE:REVIEW.md" > /tmp/consignes.md
+
+    # 3. Claude relit.
+    #    --append-system-prompt-file  les consignes, ajoutées au prompt système
+    #    --permission-mode dontAsk    tout ce qui demanderait un accord est refusé
+    #    --allowedTools               lire le diff, rien d'autre
+    #    --max-turns, --max-budget-usd  les bornes
+    #    --bare                       n'exécute ni les hooks ni les serveurs MCP
+    #                                 que la merge request pourrait ajouter au dépôt
+    #    env -u GITLAB_TOKEN          Claude travaille sans le jeton de publication
+    - >
+      env -u GITLAB_TOKEN claude --bare -p "Relis le diff entre $BASE et HEAD."
+      --append-system-prompt-file /tmp/consignes.md
+      --permission-mode dontAsk
+      --allowedTools "Bash(git diff *)"
+      --max-turns 15
+      --max-budget-usd 1
+      > revue.md
+
+    # 4. Le job publie le commentaire sur la merge request.
+    - glab mr note "$CI_MERGE_REQUEST_IID" -m "$(cat revue.md)"
+
+  # La revue reste téléchargeable depuis le job, même s'il échoue.
+  artifacts:
+    paths: [revue.md]
+    when: always

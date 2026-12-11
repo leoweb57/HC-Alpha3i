@@ -1,0 +1,14 @@
+{
+  "name": "alpha3i-outils",
+  "description": "Les plugins Claude Code de l'équipe",
+  "owner": {
+    "name": "Alpha 3i"
+  },
+  "plugins": [
+    {
+      "name": "helpdesk-outils",
+      "source": "./plugins/helpdesk-outils",
+      "description": "Vérification, documentation, refactorisation, relecture, et l'accès aux tickets HelpDesk"
+    }
+  ]
+}

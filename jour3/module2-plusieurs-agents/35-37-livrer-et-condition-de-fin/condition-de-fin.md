@@ -1,0 +1,1 @@
+/goal node scripts/couverture.mjs --seuil 80 --modifies sort en 0 ; npm test sort en 0 ; docs/pipeline/482/revue.md n'a aucun constat « important » ; aucun test existant n'est modifié (git diff --name-status main -- tests/ ne montre que des fichiers ajoutés) ; arrêt après 25 tours.

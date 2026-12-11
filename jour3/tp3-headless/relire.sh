@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Le relecteur du pipeline, lancé sans écran : une commande claude -p.
+# Le relecteur du pipeline, lancé en headless : une commande claude -p.
 # Usage, depuis jour3/tp3-headless : bash relire.sh [dossier du projet] [base Git]
 set -u
 ICI="$(cd "$(dirname "$0")" && pwd)"

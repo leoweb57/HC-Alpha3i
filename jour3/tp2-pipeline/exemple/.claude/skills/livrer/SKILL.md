@@ -1,6 +1,6 @@
 ---
 name: livrer
-description: Mène un ticket de la spec à la revue, en déléguant à quatre rôles.
+description: Mène un ticket de la spec à la revue, en déléguant à quatre agents.
 argument-hint: "<ticket>"
 disable-model-invocation: true
 ---

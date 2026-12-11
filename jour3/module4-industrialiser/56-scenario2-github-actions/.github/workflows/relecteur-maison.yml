@@ -1,0 +1,47 @@
+# Variante : votre propre relecteur, avec vos consignes (REVIEW.md), en
+# claude -p, sans l'action. La même logique que le job GitLab de la slide 55.
+#
+# Secret à créer : ANTHROPIC_API_KEY.
+# Non exécuté : à essayer sur un dépôt de test.
+
+name: Revue Claude (maison)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  revue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write   # pour publier le commentaire avec gh
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0     # tout l'historique, pour le diff avec la branche cible
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: npm install -g @anthropic-ai/claude-code
+
+      # Claude relit. Cette étape n'a pas de jeton GitHub dans son environnement.
+      - name: Revue
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          BASE="origin/${{ github.base_ref }}"
+          git show "$BASE:REVIEW.md" > /tmp/consignes.md
+          claude --bare -p "Relis le diff entre $BASE et HEAD." \
+            --append-system-prompt-file /tmp/consignes.md \
+            --permission-mode dontAsk --allowedTools "Bash(git diff *)" \
+            --max-turns 15 --max-budget-usd 1 > revue.md
+
+      # Le job publie, avec le jeton du workflow.
+      - name: Publier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr comment "${{ github.event.pull_request.number }}" --body-file revue.md
