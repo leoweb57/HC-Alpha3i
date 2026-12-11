@@ -20,48 +20,48 @@ Deux parcours. Choisissez-en un : les étapes ne sont pas les mêmes.
 
 Des sous-agents qui travaillent **à la suite**. Chacun fait une seule tâche, puis passe un fichier au suivant. Celui du TP mène un ticket jusqu'au code relu.
 
-| Rôle · fichier agent | Ce qu'il fait | Outils | Modèle | Il passe au suivant |
+| Agent · `.claude/agents/` | Ce qu'il fait | Outils | Modèle | Il passe au suivant |
 |---|---|---|---|---|
-| 1 · Règles · `regles` | Lit le ticket et les règles, écrit la spec | Lecture | Opus | `SPEC.md` |
-| 2 · Code · `dev` | Implémente la spec, rien d'autre | Édition | Sonnet | le diff |
-| 3 · Tests · `testeur` | Écrit et lance les tests | Édition dans `tests/` | Sonnet | `rapport-tests.md` |
-| 4 · Couverture | Compare la couverture au seuil | Un script | Aucun | un code de sortie |
-| 5 · Revue · `relecteur` | Relit le diff, qu'il n'a pas écrit | Lecture | Opus | `revue.md` |
+| 1 · `regles` | Lit le ticket et les règles, écrit la spec | Lecture | Opus | `SPEC.md` |
+| 2 · `dev` | Implémente la spec, rien d'autre | Édition | Sonnet | le diff |
+| 3 · `testeur` | Écrit et lance les tests | Édition dans `tests/` | Sonnet | `rapport-tests.md` |
+| 4 · le script `couverture.mjs` (pas un agent) | Compare la couverture au seuil | Un script | Aucun | un code de sortie |
+| 5 · `relecteur` | Relit le diff, qu'il n'a pas écrit | Lecture | Opus | `revue.md` |
 
 - **La couverture est un script, pas un agent.** Comparer un chiffre à un seuil ne demande pas de modèle.
 - **Le modèle suit le module 1.** Opus là où l'on décide (la spec, la revue), Sonnet là où l'on exécute.
-- **Deux rôles en plus, selon le ticket.** Une maquette si le ticket touche le front, validée avant le code. Une mise à jour de la doc si le diff change un comportement documenté.
+- **Deux agents en plus, selon le ticket.** Une maquette si le ticket touche le front, validée avant le code. Une mise à jour de la doc si le diff change un comportement documenté.
 
-### Les rôles se passent des fichiers, pas des résumés
+### Les agents se passent des fichiers, pas des résumés
 
-Chaque rôle écrit dans `docs/pipeline/<ticket>/` : `SPEC.md`, `rapport-tests.md`, `couverture.txt`, `revue.md`. Le code, lui, est dans le diff git.
+Chaque agent écrit dans `docs/pipeline/<ticket>/` : `SPEC.md`, `rapport-tests.md`, `couverture.txt`, `revue.md`. Le code, lui, est dans le diff git.
 
-- **On peut le relire** : vous, le rôle suivant, un job de CI.
+- **On peut le relire** : vous, l'agent suivant, un job de CI.
 - **Il survit à `/compact`** : un résumé s'oublie, un fichier reste.
 - **On peut reprendre** : une étape échoue, on la relance seule, avec la même spec.
 - **Il sert de preuve** : affiché dans la conversation, il permet à `/goal` de juger.
 
-Un résumé passé de rôle en rôle se déforme à chaque passage. Un fichier se relit.
+Un résumé passé d'agent en agent se déforme à chaque passage. Un fichier se relit.
 
-### Un rôle, de près : l'agent `testeur`
+### Un agent, de près : `testeur`
 
-Un rôle de pipeline est un fichier `.claude/agents/<nom>.md` : un en-tête, puis la consigne du rôle.
+Un agent du pipeline est un fichier `.claude/agents/<nom>.md` : un en-tête, puis sa consigne.
 
 | Champ | Ce qu'on y met |
 |---|---|
-| `tools` | Seulement les outils utiles au rôle. Le relecteur n'a ni `Edit` ni `Write` |
+| `tools` | Seulement les outils utiles à cet agent. Le relecteur n'a ni `Edit` ni `Write` |
 | `model` | `sonnet` pour exécuter, `opus` pour décider |
-| `maxTurns` | Une borne par rôle : un rôle qui tourne en rond s'arrête |
+| `maxTurns` | Une borne par agent : un agent qui tourne en rond s'arrête |
 | `skills` | Les skills chargés dès le départ, par exemple les conventions de test de l'équipe |
 | Le corps | Ce qu'il lit, ce qu'il ne touche pas, ce qu'il rend |
 
-« Ne modifie jamais `src/` » est une consigne : elle est suivie le plus souvent, sans garantie. Pour en être sûr, un script vérifie après le rôle avec `git diff --name-only`.
+« Ne modifie jamais `src/` » est une consigne : elle est suivie le plus souvent, sans garantie. Pour en être sûr, un script vérifie après l'agent avec `git diff --name-only`.
 
 Le testeur signale un test qui échoue à cause du code, il ne corrige pas le code. Sinon, il finit par réécrire le code pour faire passer ses tests.
 
 ### Le chef d'orchestre : le skill `/livrer`
 
-Un skill, lancé dans votre conversation, enchaîne les rôles. Il connaît tout le déroulé ; chaque rôle ne connaît que son étape.
+Un skill, lancé dans votre conversation, enchaîne les agents. Il connaît tout le déroulé ; chaque agent ne connaît que son étape.
 
 ```text
 1. Délègue à regles : la spec du ticket.
@@ -73,9 +73,9 @@ Un skill, lancé dans votre conversation, enchaîne les rôles. Il connaît tout
 ```
 
 - **`disable-model-invocation: true`** : c'est vous qui lancez une livraison, pas Claude de sa propre initiative.
-- **« Délègue à … »** : chaque rôle démarre dans une conversation vierge. Votre conversation ne reçoit que son retour court.
+- **« Délègue à … »** : chaque agent démarre dans une conversation vierge. Votre conversation ne reçoit que son retour court.
 - **Les contrôles sont écrits** : un script, ou la revue, décide si on passe à l'étape suivante.
-- **Les retours sont comptés** : deux fois, puis arrêt et compte rendu. Sans nombre, deux rôles peuvent se renvoyer la balle longtemps.
+- **Les retours sont comptés** : deux fois, puis arrêt et compte rendu. Sans nombre, deux agents peuvent se renvoyer la balle longtemps.
 - **L'étape 6 affiche le résumé** : c'est ce que vous lisez, et ce que `/goal` pourra juger.
 
 Le skill est une consigne : Claude la suit le plus souvent. Pour un enchaînement garanti à l'identique, il faut un workflow.
@@ -98,7 +98,7 @@ Le skill fait **une** passe complète. Si tout passe du premier coup, c'est fini
 
 - Le skill décrit le chemin, la condition dit où s'arrêter : il faut les deux.
 - L'évaluateur ne lit que la conversation : c'est l'étape 6 du skill, qui affiche les résultats, qui rend la condition jugeable.
-- Tant qu'un rôle travaille en arrière-plan, l'évaluation attend : c'est normal.
+- Tant qu'un agent travaille en arrière-plan, l'évaluation attend : c'est normal.
 - `Ctrl+O` montre le détail des verdicts, `/goal` montre l'état.
 
 ### Six bornes pour un pipeline
@@ -107,14 +107,14 @@ Un pipeline qui tourne seul doit pouvoir s'arrêter seul.
 
 | Borne | Où |
 |---|---|
-| `maxTurns` | Par rôle, dans l'en-tête de l'agent |
+| `maxTurns` | Dans l'en-tête de chaque agent |
 | Des retours comptés | Deux reprises par contrôle, puis arrêt et compte rendu |
 | « arrêt après 25 tours » | Dans la condition de `/goal`. En script : `--max-turns`, `--max-budget-usd` |
-| Peu d'outils | Le relecteur lit, il n'édite pas. Aucun rôle ne pousse |
+| Peu d'outils | Le relecteur lit, il n'édite pas. Aucun agent ne pousse |
 | `claude -w ticket-482` | Tout le pipeline dans un worktree : votre copie de travail reste propre |
 | Une personne | Elle lit la revue, pousse la branche et ouvre la merge request |
 
-Un seul worktree pour tout le pipeline, pas un par rôle : chaque rôle doit voir le travail du précédent. `claude -w` part de la branche par défaut du dépôt distant ; pour emporter un travail non poussé, réglez `worktree.baseRef` à `head`. `--max-budget-usd` est une estimation : gardez une marge.
+Un seul worktree pour tout le pipeline, pas un par agent : chaque agent doit voir le travail du précédent. `claude -w` part de la branche par défaut du dépôt distant ; pour emporter un travail non poussé, réglez `worktree.baseRef` à `head`. `--max-budget-usd` est une estimation : gardez une marge.
 
 ### Un relecteur qui n'a pas écrit le code
 
@@ -128,7 +128,7 @@ La même recette que Code Review, le service de revue d'Anthropic :
 Quatre règles pour votre relecteur :
 
 - **Un contexte neuf** : un sous-agent, pas une copie de la conversation, qui hériterait des angles morts de l'auteur.
-- **En lecture seule** : il signale, la correction revient au rôle code.
+- **En lecture seule** : il signale, la correction revient à l'agent `dev`.
 - **Des consignes de revue écrites** : quoi signaler, à quel niveau, quoi ignorer.
 - **Un modèle fort** : relire, c'est décider. Opus, ou un advisor.
 
@@ -138,8 +138,8 @@ Attention au champ `memory` : dès qu'il est activé, le sous-agent reçoit `Rea
 
 | Étape | Ce que vous faites | Ce que vous vérifiez |
 |---|---|---|
-| 1. Installer (5 min) | Vous copiez les agents et le skill dans HelpDesk | `/agents` montre les quatre rôles |
-| 2. Les rôles (10 min) | Vous remplissez deux trous par agent | Chaque agent a ses outils, sa borne, son interdit |
+| 1. Installer (5 min) | Vous copiez les agents et le skill dans HelpDesk | `/agents` montre les quatre agents |
+| 2. Les agents (10 min) | Vous remplissez deux trous par agent | Chaque agent a ses outils, sa borne, son interdit |
 | 3. Les portes (10 min) | Vous complétez trois passages de `/livrer` | Chaque échec a un retour, et un nombre de retours |
 | 4. Lancer (20 min) | La condition de fin, puis `/livrer 482` | Le ticket est livré sans vous |
 
@@ -169,7 +169,7 @@ Lancez `claude`, puis `/agents`. **Vous devez voir** : `regles`, `dev`, `testeur
 | `/livrer` | Enchaîne les quatre, lance les scripts, compte les retours | Rien : il délègue |
 | `conventions-tests` | Les conventions de test, lues par le testeur | Rien : un skill de référence |
 
-### Étape 2 · Les rôles (10 min)
+### Étape 2 · Les agents (10 min)
 
 Ouvrez les quatre fichiers de `.claude/agents/`. Chaque trou est marqué `TROU 1` ou `TROU 2`.
 
@@ -177,7 +177,7 @@ Ouvrez les quatre fichiers de `.claude/agents/`. Chaque trou est marqué `TROU 1
 |---|---|---|
 | `regles` | `tools` : le minimum pour lire le code et écrire un fichier | `model` : écrire une spec, c'est décider |
 | `dev` | `tools` : il écrit du code et lance le linter | Ce qu'il ne doit pas toucher, et pourquoi |
-| `testeur` | `maxTurns` : une borne pour ce rôle | Que faire quand un test échoue à cause du code |
+| `testeur` | `maxTurns` : une borne pour cet agent | Que faire quand un test échoue à cause du code |
 | `relecteur` | `tools` : il signale, il ne corrige pas | La première ligne de `revue.md`, lisible par un script |
 
 `tools` s'écrit comme une liste : `Read, Grep, Glob, Write`.
@@ -245,8 +245,8 @@ cp -r ../jour3/tp2-pipeline/exemple/.claude/. .claude/
 
 | Pièce | Ce qu'elle garantit | Ce qu'elle ne garantit pas |
 |---|---|---|
-| Un agent par rôle | Un contexte neuf, des outils comptés | Qu'il respecte sa consigne (« pas `src/` ») |
-| Des fichiers entre les rôles | Une trace relisible, une étape relançable seule | Que le fichier dise vrai |
+| Un agent par tâche | Un contexte neuf, des outils comptés | Qu'il respecte sa consigne (« pas `src/` ») |
+| Des fichiers entre les agents | Une trace relisible, une étape relançable seule | Que le fichier dise vrai |
 | Le script de couverture | Un chiffre exact, un code de sortie | Que les tests vérifient quelque chose |
 | Les retours comptés | Pas de boucle sans fin | Que deux retours suffisent |
 | `/goal` | Un tour de plus tant que la preuve manque | Rien que la conversation ne montre pas |
@@ -271,14 +271,14 @@ sortir en 0 : tous les cas sont identiques
 ```
 
 - **Pas de Delphi dans le pipeline** : on rejoue les sorties déjà relevées, ici les 7 cas.
-- **Le premier écart** donne au rôle `dev` un cas précis à corriger.
+- **Le premier écart** donne à l'agent `dev` un cas précis à corriger.
 - **Pour aller plus loin** : des entrées tirées au hasard, ou un échantillon de production, là où l'ancien code tourne encore.
 
 Quand la spec ne correspond plus au code, l'ancien comportement est la seule référence.
 
 | Étape | Ce que vous faites | Ce que vous vérifiez |
 |---|---|---|
-| 1. Installer (5 min) | Les quatre agents et `/livrer`, comme au parcours A | `/agents` montre les quatre rôles |
+| 1. Installer (5 min) | Les quatre agents et `/livrer`, comme au parcours A | `/agents` montre les quatre agents |
 | 2. Changer le contrôle (10 min) | L'étape 4 de `/livrer` compare au lieu de mesurer la couverture | La commande de comparaison est écrite en entier |
 | 3. Trancher (10 min) | Les trois points ouverts, avant de lancer | Chaque point a une décision écrite |
 | 4. Lancer (20 min) | La condition de fin, puis `/livrer` | `comparer.mjs` répond CONFORME |
@@ -309,9 +309,9 @@ Le principe de la comparaison, sur un exemple jouet : `exemple/porte-portage/`.
 
 ### Cas 2 · Alpha 3i : le ticket #5589, page « liste des incidents »
 
-Le cahier des charges (v0) donne la matière de chaque rôle. Il laisse aussi huit points ouverts.
+Le cahier des charges (v0) donne la matière de chaque agent. Il laisse aussi huit points ouverts.
 
-| Rôle | Ce que donne le cahier des charges | À trancher avant de lancer |
+| Agent | Ce que donne le cahier des charges | À trancher avant de lancer |
 |---|---|---|
 | Règles | Trois niveaux : incident, analyse, action. Douze critères d'acceptation | Les huit points ouverts : filtres, pagination… |
 | Maquette | Arborescence dépliable, zone de filtres, colonnes par niveau | Les colonnes, à faire valider. Joignez la maquette du 23/10 |
@@ -321,9 +321,9 @@ Le cahier des charges (v0) donne la matière de chaque rôle. Il laisse aussi hu
 
 Ce qui change par rapport au pipeline HelpDesk :
 
-- Le rôle `regles` lit le cahier des charges et vos règles Angular (la charte CIMAG 19). Il marque chaque point ouvert « À CONFIRMER » et s'arrête s'il en reste : pour ce ticket, mieux vaut un arrêt qu'une décision par défaut.
-- Un rôle `maquette` en plus : une page HTML statique, qu'une personne valide avant le rôle `dev`.
-- Le rôle `testeur` écrit un test par critère d'acceptation décidé. Le contrôle de couverture utilise votre commande de test Angular.
+- L'agent `regles` lit le cahier des charges et vos règles Angular (la charte CIMAG 19). Il marque chaque point ouvert « À CONFIRMER » et s'arrête s'il en reste : pour ce ticket, mieux vaut un arrêt qu'une décision par défaut.
+- Un agent `maquette` en plus : une page HTML statique, qu'une personne valide avant l'agent `dev`.
+- L'agent `testeur` écrit un test par critère d'acceptation décidé. Le contrôle de couverture utilise votre commande de test Angular.
 - La condition de fin : votre commande de test sort en 0 ; la revue n'a aucun constat important ; aucun fichier hors du périmètre du ticket n'est modifié (`git diff --name-only`).
 
 **C'est réussi quand** les huit points ouverts sont tranchés avant le lancement, et que le ticket est livré dans son périmètre.

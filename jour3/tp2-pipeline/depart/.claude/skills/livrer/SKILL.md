@@ -8,7 +8,7 @@ disable-model-invocation: true
 # Livrer le ticket $0
 
 Tu tiens le plan. Tu n'écris ni code, ni test, ni revue : tu délègues, tu lances les scripts, tu comptes.
-Dans chaque délégation, donne le numéro du ticket et le chemin des fichiers à lire. Un rôle ne voit pas cette conversation.
+Dans chaque délégation, donne le numéro du ticket et le chemin des fichiers à lire. Un agent ne voit pas cette conversation.
 
 1. Délègue à `regles` : la spec du ticket $0, dans `docs/pipeline/$0/SPEC.md`.
    Si la spec commence par une contradiction du ticket, arrête-toi et affiche-la.

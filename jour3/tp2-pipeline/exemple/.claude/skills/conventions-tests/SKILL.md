@@ -1,6 +1,6 @@
 ---
 name: conventions-tests
-description: Conventions de test de HelpDesk. Connaissance de fond pour les rôles qui écrivent des tests.
+description: Conventions de test de HelpDesk. Connaissance de fond pour les agents qui écrivent des tests.
 user-invocable: false
 ---
 
