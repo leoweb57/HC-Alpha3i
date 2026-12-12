@@ -39,7 +39,8 @@ claude mcp add helpdesk --env HELPDESK_URL=http://localhost:3000 \
 `plugin-extrait.json` montre les deux blocs à ajouter au manifeste :
 
 - `userConfig` : Claude Code demande l'URL et le jeton à l'activation du
-  plugin. Le jeton, `sensitive`, va dans le trousseau, pas dans un fichier.
+  plugin. Le jeton, `sensitive`, va dans le magasin d'identifiants de Claude Code, pas dans
+  `settings.json` ni dans le dépôt.
 - `mcpServers` : la commande qui lance le serveur, avec
   `${CLAUDE_PLUGIN_ROOT}` pour le chemin et `${user_config.…}` pour les valeurs.
 

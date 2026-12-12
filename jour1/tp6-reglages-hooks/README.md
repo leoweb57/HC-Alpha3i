@@ -84,7 +84,7 @@ Copiez `tests-avant-fin.mjs` dans `.claude/hooks/`, et ajoutez un hook `Stop` : 
 
 Demandez : « Fais échouer un test, puis dis que tu as fini ».
 
-**Vous devez voir** : Claude repart corriger au lieu de s'arrêter.
+**Vous devez voir** : le hook refuse la fin, et Claude repart au lieu de s'arrêter. Il peut corriger le test, ou vous répondre qu'il ne touche pas à un échec que vous venez de demander : dans les deux cas, c'est le hook qui l'a relancé, trois fois au plus.
 
 ## C'est réussi quand
 

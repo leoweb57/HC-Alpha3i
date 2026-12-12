@@ -5,11 +5,11 @@ Liste du 4 décembre (dossier `autres-idees/` de votre dépôt d’exercices). P
 | Idée | Où elle se joue | Ce qui existe déjà dans la formation | À apporter en salle |
 |---|---|---|---|
 | `carte-migration-delphi` | Lundi, TP 5 (sous-agents) | Le prompt des trois explorateurs, le format de réponse imposé, la mesure par `/usage` | Le dépôt myScore, le script de comptage, la fiche par unité |
-| `oracle-ancien-nouveau` | Lundi, TP 3 ; mercredi, la porte du portage | La méthode (figer, rejouer, comparer), un script de comparaison générique | Une méthode REST de lecture et 5 appels ; myScore sur la base de test |
+| `oracle-ancien-nouveau` | Lundi, TP 3 ; mercredi, le contrôle du portage | La méthode (figer, rejouer, comparer), un script de comparaison générique | Une méthode REST de lecture et 5 appels ; myScore sur la base de test |
 | `garde-fous-par-hooks` | Lundi, TP 6 | Trois hooks testés, la façon de les essayer sans Claude, un hook qui protège les références | Vos six hooks de démonstration et leur banc d'essai |
 | `plugin-equipe` | Mardi, TP 4 | Un plugin et son marketplace validés, les pièges de la conversion | La skill de portage, un dépôt sur votre GitLab, un poste neuf |
 | `cahier-des-charges-depuis-demande` | Mardi, TP 1 et TP 3 | La structure d'un prompt, un skill à arguments, les huit questions | La demande d'origine de l'issue #5015, sans nom de client ; quelqu'un pour jouer le demandeur |
-| `du-cahier-des-charges-a-la-mr` | Mercredi, TP 2 (pipeline) | `/livrer` : des rôles, des portes, des retours comptés, une condition de fin | Vos skills par étape, le dépôt sur le commit de départ |
+| `du-cahier-des-charges-a-la-mr` | Mercredi, TP 2 (pipeline) | `/livrer` : des agents, des contrôles, des retours comptés, une condition de fin | Vos skills par étape, le dépôt sur le commit de départ |
 | `portage-delphi-sans-pilotage` | Mercredi, TP 3 (SDK) | Un script borné (outils, tours, budget) avec son relevé de coût | `UFonctionsPures.pas` et ses tests DUnitX |
 | `pre-analyse-issues-la-nuit` | Mercredi, TP 3 et module 4 | Le même script, en lecture seule ; les précautions d'un lancement sans écran | Cinq issues déjà analysées, deux issues vagues |
 | `agent-ia-mcp` | Mardi, module 4 (pour le serveur) ; jeudi | Un serveur MCP d'exemple, ses annotations, ses permissions | À voir jeudi, journée Agents IA |

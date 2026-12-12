@@ -1,35 +1,45 @@
-# Atelier · Le workflow de votre équipe (30 min)
+# Discussion · Quel workflow pour votre équipe ? (30 min)
 
-10 minutes pour dessiner, 10 minutes de présentation croisée, 10 minutes de retours.
+Pas un TP : un moment d'échange. Avec ce qu'on a vu en trois jours, quel workflow votre équipe pourrait-elle mettre en place ?
 
-## Le workflow
+## Le déroulé
+
+| Temps | Ce qui se passe |
+|---|---|
+| 1. Chacun propose | Une idée de workflow, à partir d'une étape qui vous coûte aujourd'hui |
+| 2. On confronte | Les autres réagissent, complètent, objectent : on se renvoie la balle |
+| 3. On converge | Une proposition commune, à porter dans l'équipe |
+
+## Trois questions pour lancer la discussion
+
+1. Quelle étape vous prend le plus de temps ?
+2. Quelle brique vue cette semaine s'y branche ?
+3. Qui, ou quoi, vérifie à la place ?
+
+## Pour noter la proposition
 
 | | |
 |---|---|
 | Le déclencheur | un ticket, une fusion, une heure : `________` |
-| La sortie | une merge request, un rapport, un plan : `________` |
+| La sortie | une merge request, un rapport, un plan de test : `________` |
 | Qui valide, et avant quelle action | `________` |
 
-## Les étapes
-
-| # | Étape | Qui : une personne, un agent, un script | La porte : la preuve qui laisse passer |
+| # | Étape | Qui : une personne, un agent, un script | Le contrôle : la preuve qui laisse passer |
 |---|---|---|---|
 | 1 | | | |
 | 2 | | | |
 | 3 | | | |
 | 4 | | | |
-| 5 | | | |
 
-## Pour chaque étape confiée à un agent
+## Les briques, pour mémoire
 
-| Étape | Le modèle | La borne : tours, budget, durée | Les droits : ce qu'elle lit, ce qu'elle écrit | Le coût : par exécution, par mois |
-|---|---|---|---|---|
-| | | | | |
-| | | | | |
-| | | | | |
+| Pour | La brique | Vue |
+|---|---|---|
+| Écrire vos règles | `CLAUDE.md`, les règles, les skills | Lundi, mardi |
+| Déléguer | Les sous-agents, le pipeline | Lundi, mercredi |
+| Imposer | Les permissions, les hooks | Lundi |
+| Partager | Le plugin, le marketplace | Mardi |
+| Lancer sans vous | `claude -p`, la CI | Mercredi |
+| Présenter, interagir | Les artefacts | Mercredi |
 
-## Trois questions avant de présenter
-
-1. Quelle étape peut échouer sans que personne le voie ?
-2. Quelle action ne doit jamais partir sans une personne ?
-3. Qu'est-ce que vous mesurez pour savoir, dans un mois, si ça vaut le coup ?
+Restez modestes : une seule étape bien branchée, avec sa vérification, vaut mieux qu'un schéma complet que personne ne mettra en place.

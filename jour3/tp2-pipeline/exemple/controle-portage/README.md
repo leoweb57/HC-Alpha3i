@@ -1,4 +1,4 @@
-# La porte d'un portage : ancien contre nouveau
+# Le contrôle d'un portage : ancien contre nouveau
 
 Quand on réécrit du code ancien, la spec a souvent dérivé du code. L'ancien comportement est alors la seule référence.
 
@@ -9,6 +9,6 @@ Quand on réécrit du code ancien, la spec a souvent dérivé du code. L'ancien 
 node comparer.mjs cas.json ./nouveau-module.mjs
 ```
 
-« `comparer.mjs` sort en 0 » devient la porte du pipeline, et la condition de fin de `/goal`.
+« `comparer.mjs` sort en 0 » devient le contrôle du pipeline, et la condition de fin de `/goal`.
 
 `cas.json` et `nouveau-module.mjs` sont un exemple jouet : un calcul de remise. Remplacez-les par vos cas et par l'appel de votre nouveau module (une fonction importée, ou une requête HTTP vers le service réécrit).

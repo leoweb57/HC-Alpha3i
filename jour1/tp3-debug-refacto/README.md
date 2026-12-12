@@ -61,7 +61,7 @@ Dans Claude :
 /verify GET /tickets?page=2&parPage=10 doit renvoyer les tickets 11 à 20
 ```
 
-**Vous devez voir** : Claude lance le serveur, interroge l'API et rend un verdict. Le 8 décembre, le verdict était ÉCHEC : la page 2 renvoyait les tickets 480 à 483.
+**Vous devez voir** : Claude lance le serveur, interroge l'API et rend un verdict. Si vous avez corrigé la pagination à l'étape 1 : RÉUSSI, la page 2 renvoie les tickets 470 à 479. Sans cette correction : ÉCHEC, elle renvoie les tickets 480 à 483.
 
 ## Étape 3 · Refactoriser (7 min)
 
@@ -92,7 +92,7 @@ Relancez `npm test`.
 
 | Outil | Ce qu'il a fait | Durée | Coût |
 |---|---|---|---|
-| `/verify` | Lancé le serveur, interrogé l'API, verdict ÉCHEC : la page 2 renvoie 480 à 483 | 1 min | 0,70 $ |
+| `/verify` | Lancé le serveur, interrogé l'API, verdict ÉCHEC (avant la correction de l'étape 1) : la page 2 renvoie 480 à 483 | 1 min | 0,70 $ |
 | `/simplify` | `penalite.ts` en un tableau de barèmes, comportement comparé sur 20 000 cas | 1 min 40 | 1,40 $ |
 | agent code-simplifier | La même refactorisation, mêmes 18 tests verts avant et après | 2 min 20 | 1,20 $ |
 | `/batch` | Sur une petite tâche (des JSDoc), a fait le travail lui-même, sans sous-agents | 1 min | 0,55 $ |

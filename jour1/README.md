@@ -34,5 +34,10 @@ son `.mcp.json`) dans `helpdesk/`, puis suivez « À essayer » dans son
 hooks, on ne remplace pas le fichier.
 
 Ces exemples sont écrits d'après la documentation de Claude Code, consultée en
-décembre 2026. Les scripts ont été vérifiés (syntaxe, et les hooks avec une
-entrée de test) ; les sessions Claude complètes n'ont pas toutes été rejouées.
+décembre 2026. Rejoués le 12 décembre dans de vraies sessions (Claude Code
+2.1.346) : le skill `/verifier` et le sous-agent `relecteur`, avec leurs
+en-têtes commentés ; les hooks des slides 67 (`if`), 68 (demander l'accord) et
+71 (hook `prompt`) ; le script `claude -p`. Les hooks des slides 65, 66 et 72
+ont été vérifiés au terminal, avec une entrée de test, et leurs équivalents
+tournent dans le TP 6. Non rejoués : la slide 69 (après `/compact`) et la
+slide 70 (`asyncRewake`).

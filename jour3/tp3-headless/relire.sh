@@ -13,7 +13,7 @@ TOURS_MAX=15
 BUDGET_MAX=0.5   # dollars
 
 cd "$PROJET" || exit 1
-claude -p "Relis le diff entre $BASE et l'état courant (git diff $BASE). Rends les constats." \
+claude -p "Relis le diff entre $BASE et l'état courant du projet (git diff $BASE -- .). Rends les constats." \
   --model "$MODELE" \
   --permission-mode dontAsk \
   --allowedTools "$OUTILS" \

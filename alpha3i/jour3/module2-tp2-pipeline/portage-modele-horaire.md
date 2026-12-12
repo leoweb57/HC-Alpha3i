@@ -1,10 +1,10 @@
-# Jour 3 · Module 2 · TP 2 — Portage du modèle horaire : le pipeline, avec votre porte
+# Jour 3 · Module 2 · TP 2 — Portage du modèle horaire : le pipeline, avec votre contrôle
 
 Les étapes 4 à 6 de votre chaîne de portage. Les règles (`regles.md`) et les tests de lundi sont là.
 
-## La porte
+## Le contrôle
 
-Dans `/livrer`, l'étape 4 change : la porte n'est plus la couverture, c'est la comparaison.
+Dans `/livrer`, l'étape 4 change : le contrôle n'est plus la couverture, c'est la comparaison.
 
 ```text
 4. Lance les tests, puis joue les 7 cas et lance :

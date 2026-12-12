@@ -42,7 +42,7 @@ Autres champs utiles : `homepage`, `repository`, `license`, `dependencies`
 | `type` | `string`, `number`, `boolean`, `directory` ou `file` (obligatoire) |
 | `title`, `description` | Le libellé et l'aide (obligatoires) |
 | `required`, `default` | Valeur exigée, valeur par défaut |
-| `sensitive` | `true` : saisie masquée, rangée dans le trousseau de Claude Code, pas dans `settings.json` |
+| `sensitive` | `true` : saisie masquée, rangée dans le magasin d'identifiants de Claude Code (trousseau du système sous macOS, `~/.claude/.credentials.json` sous Linux), pas dans `settings.json` |
 | `options` | Une liste fermée de valeurs |
 
 Pour lire une valeur : `${user_config.api_url}` dans la configuration d'un

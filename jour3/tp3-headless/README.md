@@ -71,7 +71,7 @@ Changez-en un seul, relancez. Trois essais :
 |---|---|---|
 | 1 | `MODELE="haiku"` | Le coût, et la qualité des constats |
 | 2 | Retirez `Read,` de `OUTILS` | Claude ne lit plus que le diff : les constats changent-ils ? |
-| 3 | `TOURS_MAX=2` | Le relevé ne dit plus `success` : le script sort en erreur |
+| 3 | `TOURS_MAX=1` | Le relevé ne dit plus `success` mais `error_max_turns` : le script sort en erreur (`echo $?` affiche 2) |
 
 Remettez la valeur d'origine entre deux essais.
 
@@ -104,7 +104,7 @@ cat releve.csv
 
 ### Bon à savoir
 
-- **Le diff relu** : `git diff HEAD`, donc les changements non commités. Pour relire une branche entière, passez la base en second argument : `bash relire.sh ../../helpdesk-jours2-3 origin/main`.
+- **Le diff relu** : `git diff HEAD -- .`, donc les changements non commités de `helpdesk-jours2-3/` seulement (pas vos essais dans `relire.sh`). Pour relire une branche entière, passez la base en second argument : `bash relire.sh ../../helpdesk-jours2-3 origin/main`.
 - **`releve.csv` et `dernier.json` ne sont pas commités** : ils sont dans `.gitignore`.
 - **Le coût affiché est une estimation**, calculée par Claude Code. Sur abonnement, il ne correspond pas à une facture.
 - **Jeudi**, on écrit un agent avec l'Agent SDK, dans votre propre code.

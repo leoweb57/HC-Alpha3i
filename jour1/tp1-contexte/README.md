@@ -1,4 +1,4 @@
-# Jour 1 · TP 1 · Alléger ses instructions : CLAUDE.md et règles (25 min)
+# Jour 1 · TP 1 · Optimiser nos instructions : CLAUDE.md, memory files et règles (25 min)
 
 ## Ce que vous allez faire
 
@@ -30,7 +30,7 @@ Dans Claude, tapez :
 
 ## Étape 2 · Auditer (10 min)
 
-L'audit prend une dizaine de minutes : lancez-le tout de suite.
+L'audit prend de une à dix minutes selon le modèle (une minute en Sonnet, mesuré le 12 décembre) : lancez-le tout de suite.
 
 ```text
 /doctor prompt-audit CLAUDE.md

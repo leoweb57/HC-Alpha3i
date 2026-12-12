@@ -140,7 +140,7 @@ Attention au champ `memory` : dès qu'il est activé, le sous-agent reçoit `Rea
 |---|---|---|
 | 1. Installer (5 min) | Vous copiez les agents et le skill dans HelpDesk | `/agents` montre les quatre agents |
 | 2. Les agents (10 min) | Vous remplissez deux trous par agent | Chaque agent a ses outils, sa borne, son interdit |
-| 3. Les portes (10 min) | Vous complétez trois passages de `/livrer` | Chaque échec a un retour, et un nombre de retours |
+| 3. Les contrôles (10 min) | Vous complétez trois passages de `/livrer` | Chaque échec a un retour, et un nombre de retours |
 | 4. Lancer (20 min) | La condition de fin, puis `/livrer 482` | Le ticket est livré sans vous |
 
 Le ticket : `helpdesk-jours2-3/tickets/482.md`, rouvrir un ticket clos. Sept critères d'acceptation, un point ouvert.
@@ -184,13 +184,13 @@ Ouvrez les quatre fichiers de `.claude/agents/`. Chaque trou est marqué `TROU 1
 
 Pour le relecteur, la première ligne doit permettre de trancher sans tout relire. La condition de fin de l'étape 4 attend : `Constats importants : 0`.
 
-### Étape 3 · Les portes (10 min)
+### Étape 3 · Les contrôles (10 min)
 
 Ouvrez `.claude/skills/livrer/SKILL.md`. Trois passages sont marqués `À COMPLÉTER`.
 
 | Passage | La question | Une piste |
 |---|---|---|
-| Étape 4, la porte | Quel script, quel seuil ? Que faire en cas d'échec, combien de fois ? | `npm test`, puis `node scripts/couverture.mjs --seuil 80 --modifies` |
+| Étape 4, le contrôle | Quel script, quel seuil ? Que faire en cas d'échec, combien de fois ? | `npm test`, puis `node scripts/couverture.mjs --seuil 80 --modifies` |
 | Étape 5, la revue | Que faire d'un constat important, combien de fois ? | Retour au `dev`, une fois |
 | Étape 6, le résumé | Qu'afficher pour que `/goal` puisse juger ? | Les sorties des scripts, le nombre de constats |
 
@@ -219,7 +219,7 @@ Laissez tourner. Ne répondez pas à sa place : s'il s'arrête, lisez pourquoi.
 1. `regles` écrit la spec. Le point ouvert du ticket (7 jours, ou 168 heures ?) y est tranché par défaut et marqué « À CONFIRMER ».
 2. `dev` modifie `src/routes/`, `src/services/`, `docs/API.md`.
 3. `testeur` écrit les tests et le rapport.
-4. Les deux scripts de la porte, et leurs sorties.
+4. Les deux scripts du contrôle, et leurs sorties.
 5. `relecteur` écrit la revue. Première ligne : `Constats importants : N`.
 6. Le résumé, puis `/goal` qui annonce la condition atteinte.
 
@@ -305,7 +305,7 @@ Quand la spec ne correspond plus au code, l'ancien comportement est la seule ré
 
 **C'est réussi quand** `comparer.mjs` répond CONFORME, le code suit les règles de l'équipe, et le temps passé est noté à côté des six jours estimés à la main.
 
-Le principe de la comparaison, sur un exemple jouet : `exemple/porte-portage/`.
+Le principe de la comparaison, sur un exemple jouet : `exemple/controle-portage/`.
 
 ### Cas 2 · Alpha 3i : le ticket #5589, page « liste des incidents »
 

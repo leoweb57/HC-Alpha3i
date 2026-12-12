@@ -14,7 +14,7 @@ Dans chaque délégation, donne le numéro du ticket et le chemin des fichiers �
    Si la spec commence par une contradiction du ticket, arrête-toi et affiche-la.
 2. Délègue à `dev` : implémenter `docs/pipeline/$0/SPEC.md`.
 3. Délègue à `testeur` : les tests de la spec et `docs/pipeline/$0/rapport-tests.md`.
-4. <!-- À COMPLÉTER : la porte. Quel script, quel seuil ? Que faire en cas d'échec, et combien de fois ? -->
+4. <!-- À COMPLÉTER : le contrôle. Quel script, quel seuil ? Que faire en cas d'échec, et combien de fois ? -->
 5. Lance `git status --short`, puis délègue à `relecteur` : la revue de ces fichiers, dans `docs/pipeline/$0/revue.md`.
    <!-- À COMPLÉTER : que faire d'un constat important, et combien de fois ? -->
 6. <!-- À COMPLÉTER : le résumé final. Que doit-il afficher pour que /goal puisse juger ? -->

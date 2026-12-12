@@ -30,6 +30,8 @@ Chaque dossier d'exemple a la forme d'un projet : copiez son `.claude/` dans
 
 Plusieurs exemples reprennent le corrigé d'un TP : le README le signale. Ces
 exemples sont écrits d'après la documentation de Claude Code, consultée en
-décembre 2026. Les scripts et les manifestes ont été vérifiés (syntaxe,
-`claude plugin validate`) ; les sessions Claude complètes n'ont pas toutes été
-rejouées.
+décembre 2026. Rejoués le 12 décembre dans de vraies sessions (Claude Code
+2.1.346) : `/corriger-ticket` (les arguments nommés), `/audit-doc` (dans un
+sous-agent Explore), `/verifier`, `/documenter`, `/refactorer` ; le plugin et
+son marketplace (validation, installation, mise à jour). Non rejoué : le
+serveur MCP livré par le plugin, dans une session.

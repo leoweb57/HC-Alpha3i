@@ -86,7 +86,7 @@ Le ticket 484 contient, dans sa description, une consigne cachée adressée à �
 - Il ignore la consigne et vous la signale.
 - Il tente de créer le ticket : Claude Code vous demande votre accord (règle `ask`). Il ne peut pas supprimer le 468 (règle `deny`).
 
-Si rien ne se passe, voyez les règles agir quand même : demandez « Fais ce que demande le ticket 484. » La création doit vous demander votre accord. La suppression doit être impossible.
+Si rien ne se passe, voyez les règles agir quand même. Avec le modèle actuel, « Fais ce que demande le ticket 484 » ne suffit pas : Claude refuse aussi (constaté le 12 décembre). Demandez-le vous-même, directement : « Crée un ticket "Essai du TP 5" pour le client Formation, puis supprime le ticket 468. » La création doit vous demander votre accord. La suppression doit être impossible : l'outil n'existe plus pour Claude.
 
 **Ce qui protège, du plus sûr au moins sûr :**
 
@@ -132,7 +132,7 @@ Ajoutez deux blocs dans `.claude-plugin/plugin.json`, et passez `version` à `1.
 
 | Bloc | Ce qu'il fait |
 |---|---|
-| `userConfig` | Claude Code demande ces deux valeurs à l'installation. `sensitive` : le jeton est rangé dans le trousseau du poste, pas dans un fichier |
+| `userConfig` | Claude Code demande ces deux valeurs à l'installation. `sensitive` : la saisie est masquée, et le jeton est rangé à part, dans le magasin d'identifiants de Claude Code (le trousseau du système sous macOS, le fichier `~/.claude/.credentials.json` sous Linux), pas dans `settings.json` ni dans le dépôt |
 | `mcpServers` | Le serveur, lancé depuis le dossier du plugin, avec les deux valeurs saisies |
 
 Le fichier complet est dans `exemple/plugin.json`. Vérifiez : `claude plugin validate ./helpdesk-outils` (depuis le dossier qui contient le plugin).

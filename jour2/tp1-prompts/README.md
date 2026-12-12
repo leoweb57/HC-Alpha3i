@@ -102,7 +102,7 @@ git status --short
 
 Supprimez les nouveaux fichiers de test que `git status` affiche en `??`.
 
-Session 2, `/clear` puis : collez le bloc de `consignes.md` (les huit lignes entre les balises markdown), et la même demande en dessous.
+Session 2, `/clear` puis : collez le bloc de `consignes.md` (les huit consignes, entre les balises markdown), et la même demande en dessous.
 
 Comparez les deux sessions sur trois points :
 

@@ -20,8 +20,9 @@ contient des espaces.
 
 La slide montre l'autre forme, sans shell : `"command": "node"` et
 `"args": ["…/garde.mjs"]`. Chaque argument est passé tel quel, sans souci de
-guillemets. C'est la forme conseillée dans un plugin, avec
-`${CLAUDE_PLUGIN_ROOT}` (mardi).
+guillemets. Elle marche aussi dans un `settings.json` de projet, avec
+`"${CLAUDE_PROJECT_DIR}/.claude/hooks/garde.mjs"` : c'est la forme du TP 6. Et
+c'est la forme conseillée dans un plugin, avec `${CLAUDE_PLUGIN_ROOT}` (mardi).
 
 Autres clés possibles sur un hook `command` : `"if"` (slide 67), `"async"` et
 `"asyncRewake"` (slide 70), `"shell"` (`"bash"` ou `"powershell"`),

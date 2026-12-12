@@ -2,7 +2,8 @@
 
 Deux sortes de dossiers :
 
-- **`tpN-…/`** et **`atelier/`** : les travaux pratiques, chacun avec son `README.md` ;
+- **`tpN-…/`** : les travaux pratiques, chacun avec son `README.md` ;
+- **`atelier/`** : la fiche de la discussion du module 6, « Quel workflow pour votre équipe ? » ;
 - **`moduleN-…/`** : les exemples complets des slides. Chaque dossier porte le
   numéro et le titre de la slide, et contient du vrai code, commenté, plus
   complet que la slide.
@@ -29,5 +30,7 @@ fichier de CI) dans `helpdesk-jours2-3/`, puis suivez « À essayer » dans son
 `README.md`.
 
 Ces exemples sont écrits d'après la documentation de Claude Code, consultée en
-décembre 2026. Les scripts ont été vérifiés (syntaxe JSON, YAML, JavaScript et
-Bash) ; les jobs de CI et le workflow n'ont pas été exécutés.
+décembre 2026. Rejoués le 12 décembre dans de vraies sessions (Claude Code
+2.1.346) : le pipeline `/livrer` avec ses quatre agents, et la revue en
+headless. Non exécutés : le script de workflow, les équipes d'agents et les
+jobs de CI.
