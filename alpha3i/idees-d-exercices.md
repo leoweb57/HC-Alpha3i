@@ -10,7 +10,7 @@ Liste du 4 décembre (dossier `autres-idees/` de votre dépôt d’exercices). P
 | `plugin-equipe` | Mardi, TP 4 | Un plugin et son marketplace validés, les pièges de la conversion | La skill de portage, un dépôt sur votre GitLab, un poste neuf |
 | `cahier-des-charges-depuis-demande` | Mardi, TP 1 et TP 3 | La structure d'un prompt, un skill à arguments, les huit questions | La demande d'origine de l'issue #5015, sans nom de client ; quelqu'un pour jouer le demandeur |
 | `du-cahier-des-charges-a-la-mr` | Mercredi, TP 2 (pipeline) | `/livrer` : des agents, des contrôles, des retours comptés, une condition de fin | Vos skills par étape, le dépôt sur le commit de départ |
-| `portage-delphi-sans-pilotage` | Mercredi, TP 3 (SDK) | Un script borné (outils, tours, budget) avec son relevé de coût | `UFonctionsPures.pas` et ses tests DUnitX |
+| `portage-delphi-sans-pilotage` | Mercredi, TP 3 (headless) | Un script borné (outils, tours, budget) avec son relevé de coût | `UFonctionsPures.pas` et ses tests DUnitX |
 | `pre-analyse-issues-la-nuit` | Mercredi, TP 3 et module 4 | Le même script, en lecture seule ; les précautions d'un lancement sans écran | Cinq issues déjà analysées, deux issues vagues |
 | `agent-ia-mcp` | Mardi, module 4 (pour le serveur) ; jeudi | Un serveur MCP d'exemple, ses annotations, ses permissions | À voir jeudi, journée Agents IA |
 | `agent-ia-maquette-confirmation` | Jeudi | Rien dans ces trois jours | À voir jeudi, journée Agents IA |
