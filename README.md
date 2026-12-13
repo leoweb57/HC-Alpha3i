@@ -8,7 +8,7 @@ Dépôt de la formation Claude Code du 14 au 17 décembre 2026 (Human Coders, Ra
 |---|---|
 | `helpdesk/` | L'appli d'exemple pour lundi : des tickets de support, en TypeScript, avec des défauts volontaires |
 | `helpdesk-jours2-3/` | La même appli dans l'état de fin de lundi, pour mardi et mercredi : tests verts, dossier `.claude/` équipé |
-| `jour1/` | Lundi, utiliser : `tp1-contexte` à `tp7-claude-p`, et les exemples des slides par module |
+| `jour1/` | Lundi, utiliser : `tp1-contexte` à `tp8-claude-p`, et les exemples des slides par module |
 | `jour2/` | Mardi, outiller : prompts, skills, plugin, MCP, et les exemples des slides par module |
 | `jour3/` | Mercredi, orchestrer : modèles, pipeline, headless, CI, plan de test, la fiche de discussion, et les exemples des slides par module |
 | `alpha3i/` | Les exemples adaptés à vos cas, rangés par jour, module et TP |

@@ -1,4 +1,4 @@
-# Jour 1 · TP 7 · Un script de revue automatique (15 min)
+# Jour 1 · TP 8 · Un script de revue automatique (15 min)
 
 ## Ce que vous allez faire
 
@@ -55,7 +55,7 @@ Ouvrez `revue_diff.mjs`. Il fait déjà : lire le diff, écrire la consigne, lan
 Essayez, depuis `helpdesk/`, avec le changement du TP 4 appliqué :
 
 ```bash
-node ../jour1/tp7-claude-p/revue_diff.mjs
+node ../jour1/tp8-claude-p/revue_diff.mjs
 echo "code de sortie : $?"
 ```
 
