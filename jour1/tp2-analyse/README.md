@@ -19,6 +19,20 @@ Vous ne connaissez pas ce code. Vous allez le comprendre avec une méthode, en t
 
   Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
+## Option, avant l'étape 1 · Installer un plugin LSP
+
+Le plugin LSP dépend du langage analysé. HelpDesk est en TypeScript. Dans un terminal :
+
+```bash
+npm install -g typescript-language-server typescript
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install typescript-lsp@claude-plugins-official --scope user
+```
+
+Le plugin n'installe pas le serveur : sans la première ligne, Claude signale que le serveur est introuvable. Relancez ensuite `claude`.
+
+Autres langages : `pyright-lsp` (Python), `jdtls-lsp` (Java), `csharp-lsp` (C#), `php-lsp` (PHP), `clangd-lsp` (C/C++).
+
 ## Étape 1 · La méthode (10 min)
 
 Passez en mode plan : **Maj+Tab** jusqu'à voir « plan mode ». Claude lit, mais ne modifie rien.
