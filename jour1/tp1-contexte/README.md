@@ -8,7 +8,7 @@ Le `CLAUDE.md` est lu à chaque session : chaque ligne inutile coûte de l'atten
 |---|---|---|
 | 1. Mesurer (3 min) | `/context all` | Ce que pèsent vos fichiers de consignes |
 | 2. Auditer (10 min) | `/doctor prompt-audit` | La liste de ce qu'il faut supprimer ou corriger |
-| 3. Alléger (10 min) | Vous réécrivez le `CLAUDE.md` et créez des règles | Moins de 60 lignes, plus rien de faux |
+| 3. Alléger (10 min) | Vous réécrivez le `CLAUDE.md` et créez des règles | Plus court, plus rien de faux, les règles de tests et de SQL sorties |
 | 4. Vérifier (2 min) | `/context all` à nouveau | Le poids a baissé |
 
 ## Point de départ : au choix
@@ -70,6 +70,8 @@ Vos préférences personnelles vont dans `CLAUDE.local.md`, qui n'est pas commit
 
 ## Étape 4 · Vérifier (2 min)
 
+`CLAUDE.md` est lu au lancement de la session : une modification n'y entre pas toute seule. Deux façons de le recharger : `/compact` (il relit `CLAUDE.md` depuis le disque), ou quitter Claude (`/exit`) et relancer `claude`. Puis :
+
 ```text
 /context all
 ```
@@ -78,7 +80,7 @@ Vos préférences personnelles vont dans `CLAUDE.local.md`, qui n'est pas commit
 
 ## C'est réussi quand
 
-- Le `CLAUDE.md` est plus court et ne contient plus rien de faux. Sur HelpDesk : moins de 60 lignes.
+- Le `CLAUDE.md` est plus court et ne contient plus rien de faux. Les consignes de tests et de SQL sont dans des règles : c'est vous qui les déplacez, l'audit ne le fait pas forcément. Repère : la documentation vise moins de 200 lignes par `CLAUDE.md` ; le corrigé (`exemple/`) en fait 30.
 - Vous savez ce que pesaient vos consignes avant, et ce qu'elles pèsent après.
 - La règle de tests ne se charge qu'après l'ouverture d'un fichier de `tests/`.
 
