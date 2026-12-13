@@ -2,7 +2,9 @@
 
 ## Ce que vous allez faire
 
-Essayer chaque méthode et chaque outil du module, et voir ce qu'il apporte. On n'installe rien de durable : les skills et les pipelines viennent mardi et mercredi.
+On ne va pas déboguer, tester et refactoriser un projet jusqu'au bout : ce serait presque une journée de travail, propre aux contraintes de chaque projet. Ce chantier se fait à côté de la formation.
+
+Ici, on essaie chaque outil du module sur un cas court, pour voir ce qu'il apporte. On n'installe rien de durable : les skills et les pipelines viennent mardi et mercredi.
 
 | Étape | Ce que vous faites | Ce que vous vérifiez |
 |---|---|---|
