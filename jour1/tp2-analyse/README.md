@@ -58,20 +58,19 @@ le modèle de données, les endpoints, les zones à risque. Une page au plus.
 
 ## Étape 2 · Un outil (7 min)
 
-Choisissez **un** outil. Les plugins officiels s'installent dans un terminal :
+Choisissez **un** outil et installez-le dans un terminal. Pour les deux plugins officiels, ajoutez d'abord la marketplace (une seule fois) :
 
 ```bash
 claude plugin marketplace add anthropics/claude-plugins-official
-claude plugin install feature-dev@claude-plugins-official --scope user
 ```
 
-| Outil | Ce que vous tapez dans Claude | Où est le résultat |
-|---|---|---|
-| `feature-dev` (plugin officiel) | « Launch code-explorer to trace how GET /tickets works » | Dans la conversation |
-| `code-modernization` (plugin officiel) | `/code-modernization:modernize-map` | Dans `analysis/` |
-| Archify (skill communautaire, [archify.si](https://archify.si)) | « Analyze this repository, then use archify to create a high-level runtime architecture diagram » | Un schéma |
+| Outil | Installation (terminal) | Ce que vous tapez dans Claude | Où est le résultat |
+|---|---|---|---|
+| `feature-dev` (plugin officiel) | `claude plugin install feature-dev@claude-plugins-official --scope user` | « Launch code-explorer to trace how GET /tickets works » | Dans la conversation |
+| `code-modernization` (plugin officiel) | `claude plugin install code-modernization@claude-plugins-official --scope user` | `/code-modernization:modernize-preflight`, puis `/code-modernization:modernize-map` | Dans `analysis/` |
+| Archify (skill communautaire, [archify.si](https://archify.si)) | `npx -y skills@latest add https://archify.si --skill archify --agent claude-code` | « Analyze this repository, then use archify to create a high-level runtime architecture diagram » | Un schéma |
 
-Pour `code-modernization`, remplacez `feature-dev` par `code-modernization` dans la commande d'installation. Il demande des étapes de préparation avant la première analyse : prenez-le seulement si vous avez du temps.
+Relancez `claude` après l'installation. `code-modernization` demande une préparation (`modernize-preflight`) avant la première analyse : prenez-le seulement si vous avez du temps.
 
 ## Étape 3 · Comparer (3 min)
 
