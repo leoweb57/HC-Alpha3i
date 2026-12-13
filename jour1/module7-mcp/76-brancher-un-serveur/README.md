@@ -32,10 +32,37 @@ Ils s'appellent `mcp__<serveur>__<outil>`, par exemple
 `mcp__playwright__browser_navigate`. C'est ce nom qu'on met dans les
 permissions (mardi, module 4).
 
+## Bonus : Playwright sans fenêtre (headless)
+
+Par défaut, le serveur Playwright ouvre une fenêtre de navigateur. L'option
+`--headless` le fait tourner sans fenêtre. Elle se règle dans la déclaration
+du serveur, pas dans `settings.json` :
+
+```bash
+claude mcp add playwright -- npx -y @playwright/mcp@latest --headless
+```
+
+ou, dans `.mcp.json` :
+
+```json
+"args": ["-y", "@playwright/mcp@latest", "--headless"]
+```
+
+Sans fenêtre, on peut demander des vérifications fonctionnelles en mode non
+interactif (module 8), dans un script ou dans la CI (mercredi). Les outils du
+serveur s'autorisent à l'avance, puisque personne ne répond aux demandes :
+
+```bash
+claude -p "Ouvre http://localhost:3000, crée un ticket critique, vérifie son badge" \
+  --allowedTools "mcp__playwright"
+```
+
+Non testé en salle.
+
 ## À essayer
 
 1. Copiez `.mcp.json` dans `helpdesk/` (retirez `gitlab` si vous n'avez pas de jeton).
 2. Lancez `claude`, acceptez le serveur, puis `/mcp`.
 3. « Ouvre http://localhost:3000 et liste les tickets affichés. »
 
-Source : [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp).
+Sources : [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp), [Playwright MCP](https://github.com/microsoft/playwright-mcp).
