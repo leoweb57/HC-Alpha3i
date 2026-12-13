@@ -1,4 +1,4 @@
-# Slide 66 · Trois hooks qui servent tous les jours
+# Slide 67 · Trois hooks qui servent tous les jours
 
 Module 6 · Hooks. Les trois hooks de la slide, en deux versions :
 
@@ -19,7 +19,7 @@ Module 6 · Hooks. Les trois hooks de la slide, en deux versions :
 
 Un hook `Stop` qui bloque à chaque fois fait tourner Claude en boucle. Le champ
 `stop_hook_active` de l'entrée vaut `true` quand Claude continue déjà à cause
-d'un hook `Stop` : on laisse alors passer. Voir aussi la slide 72.
+d'un hook `Stop` : on laisse alors passer. Voir aussi la slide 73.
 
 Un hook Stop peut aussi répondre en JSON, avec un code 0 :
 

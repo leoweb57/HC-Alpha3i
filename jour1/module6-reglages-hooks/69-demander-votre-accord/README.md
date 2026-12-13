@@ -1,4 +1,4 @@
-# Slide 68 · Demander votre accord
+# Slide 69 · Demander votre accord
 
 Module 6 · Aller plus loin avec les hooks. Un hook n'est pas obligé de choisir
 entre « passe » et « bloqué ». En répondant en JSON (code 0), il peut :

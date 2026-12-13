@@ -1,4 +1,4 @@
-# Slide 71 · Faire juger un modèle
+# Slide 72 · Faire juger un modèle
 
 Module 6 · Aller plus loin avec les hooks. Un hook `prompt` ne lance pas de
 script : il envoie l'appel à un modèle, qui décide. Utile quand la règle est
@@ -36,7 +36,7 @@ un usage durable.
 ## Coût et limites
 
 Chaque appel Bash coûte un appel au modèle juge, et quelques secondes. Un
-modèle peut se tromper : gardez les règles `deny` de la slide 62 pour ce qui
+modèle peut se tromper : gardez les règles `deny` de la slide 63 pour ce qui
 est certain, et le modèle pour ce qui demande du jugement.
 
 ## À essayer

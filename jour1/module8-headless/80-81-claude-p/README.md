@@ -1,6 +1,6 @@
-# Slides 79 et 80 · Claude Code sans interaction
+# Slides 80 et 81 · Claude Code sans interaction
 
-Module 8 · `claude -p`. Le script de la slide 80, complet : il relit le diff de
+Module 8 · `claude -p`. Le script de la slide 81, complet : il relit le diff de
 la branche, enregistre la réponse en JSON, affiche la revue et ce qu'elle a
 coûté, et sort en erreur si Claude n'a pas fini normalement.
 

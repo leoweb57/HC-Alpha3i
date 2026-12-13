@@ -1,4 +1,4 @@
-# Slide 69 · Rappeler l'essentiel après `/compact`
+# Slide 70 · Rappeler l'essentiel après `/compact`
 
 Module 6 · Aller plus loin avec les hooks. Après un `/compact`, la conversation
 est remplacée par un résumé, et une consigne donnée en cours de route peut s'y

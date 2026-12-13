@@ -1,4 +1,4 @@
-# Slide 70 · Une vérification longue, en arrière-plan
+# Slide 71 · Une vérification longue, en arrière-plan
 
 Module 6 · Aller plus loin avec les hooks. Une suite de tests de plusieurs
 minutes ne peut pas bloquer chaque modification. Avec `"asyncRewake": true`,

@@ -1,4 +1,4 @@
-# Slide 72 · Trois précautions
+# Slide 73 · Trois précautions
 
 Module 6 · Hooks. Les deux lignes de la slide dans un hook `Stop` complet.
 

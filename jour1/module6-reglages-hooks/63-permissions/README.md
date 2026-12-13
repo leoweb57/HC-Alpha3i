@@ -1,4 +1,4 @@
-# Slide 62 · Permissions : autoriser, demander, interdire
+# Slide 63 · Permissions : autoriser, demander, interdire
 
 Module 6 · Réglages. Un `.claude/settings.json` de projet, commité, avec les
 trois listes. Le JSON n'accepte pas les commentaires : les explications sont ici.

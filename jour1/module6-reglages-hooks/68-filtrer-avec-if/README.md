@@ -1,4 +1,4 @@
-# Slide 67 · Filtrer sur la commande avec `if`
+# Slide 68 · Filtrer sur la commande avec `if`
 
 Module 6 · Aller plus loin avec les hooks. `matcher` filtre sur le nom de
 l'outil (`Bash`). `if` filtre sur l'appel lui-même, avec la syntaxe des

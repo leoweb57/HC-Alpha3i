@@ -24,6 +24,6 @@ les hooks se déclarent aussi dans l'en-tête d'un agent (`hooks:`). Voir le
 module 6 de lundi.
 
 Tous les champs d'en-tête d'un agent sont listés dans
-`jour1/module5-sous-agents/50-relecteur/`.
+`jour1/module5-sous-agents/51-relecteur/`.
 
 Le pipeline complet est dans `tp2-pipeline/exemple/`.

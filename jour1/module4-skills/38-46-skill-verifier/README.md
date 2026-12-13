@@ -1,8 +1,8 @@
-# Slides 38, 41 et 44 · Le skill /verifier
+# Slides 38, 41, 45 et 46 · Le skill /verifier
 
 Module 4 · Les skills. Le skill complet que les slides montrent par morceaux :
 l'en-tête (slide 38), le diff injecté avant la lecture (slide 41), puis les
-quatre étapes (slide 44). Tous les champs d'en-tête existants sont listés dans
+quatre étapes (slides 45 et 46). Tous les champs d'en-tête existants sont listés dans
 le fichier, en commentaire.
 
 ## Où le mettre

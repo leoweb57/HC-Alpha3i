@@ -1,4 +1,4 @@
-# Slide 75 · Brancher un serveur
+# Slide 76 · Brancher un serveur
 
 Module 7 · Les serveurs MCP. Deux façons d'ajouter un serveur : la commande
 `claude mcp add` (dans `commandes.sh`), ou le fichier `.mcp.json` à la racine

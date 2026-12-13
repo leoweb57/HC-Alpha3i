@@ -1,4 +1,4 @@
-# Slide 50 · Anatomie d'un sous-agent
+# Slide 51 · Anatomie d'un sous-agent
 
 Module 5 · Les sous-agents. Le relecteur de la slide, avec tous les champs
 d'en-tête existants listés en commentaire dans le fichier.
