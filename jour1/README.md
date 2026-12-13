@@ -23,8 +23,8 @@ Deux sortes de dossiers :
 | 71 · Une vérification longue | `module6-reglages-hooks/71-verification-en-arriere-plan/` | `asyncRewake` |
 | 72 · Faire juger un modèle | `module6-reglages-hooks/72-faire-juger-un-modele/` | Un hook `prompt` |
 | 73 · Trois précautions | `module6-reglages-hooks/73-trois-precautions/` | Un hook `Stop` avec ses garde-fous |
-| 76 · Brancher un serveur | `module7-mcp/76-brancher-un-serveur/` | `claude mcp add` et `.mcp.json` |
-| 80, 81 · claude -p | `module8-headless/80-81-claude-p/` | Un script de relecture, chaque option commentée |
+| 77, 78 · Ajouter le serveur MCP Playwright | `module7-mcp/77-ajouter-playwright/` | `claude mcp add` et `.mcp.json` |
+| 82, 83 · claude -p | `module8-headless/82-83-claude-p/` | Un script de relecture, chaque option commentée |
 
 ## Comment s'en servir
 

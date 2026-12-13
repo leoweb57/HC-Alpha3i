@@ -1,4 +1,4 @@
-# Slide 76 · Brancher un serveur
+# Slides 77 et 78 · Ajouter le serveur MCP local Playwright
 
 Module 7 · Les serveurs MCP. Deux façons d'ajouter un serveur : la commande
 `claude mcp add` (dans `commandes.sh`), ou le fichier `.mcp.json` à la racine

@@ -69,4 +69,4 @@ Puis tapez `/context` dans Claude : les pages et les captures renvoyées par le 
 ## Pour aller plus loin
 
 - Le serveur reste installé : il sert mardi, à l'étape `--ui` du TP 2.
-- Pour le partager avec l'équipe : `claude mcp add -s project …` l'écrit dans `.mcp.json`, à commiter. Voir [`module7-mcp/76-brancher-un-serveur/`](../module7-mcp/76-brancher-un-serveur/).
+- Pour le partager avec l'équipe : `claude mcp add -s project …` l'écrit dans `.mcp.json`, à commiter. Voir [`module7-mcp/77-ajouter-playwright/`](../module7-mcp/77-ajouter-playwright/).
