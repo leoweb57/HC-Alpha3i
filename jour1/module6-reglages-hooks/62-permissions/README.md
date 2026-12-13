@@ -52,10 +52,65 @@ Deux détails de la doc :
 Une règle utilise le nom de l'outil, pas le libellé affiché à l'écran : « Stop Task » s'écrit `TaskStop`.
 La liste complète est dans la [référence des outils](https://code.claude.com/docs/en/tools-reference).
 
-Ceux qui demandent une permission par défaut : `Bash`, `PowerShell`, `Monitor`, `Edit`, `Write`,
-`NotebookEdit`, `WebFetch`, `WebSearch`, `ExitPlanMode`, `Workflow`, `Artifact`, certains
-`Skill` et certains `EnterWorktree`. Les outils MCP prennent la forme `mcp__<serveur>__<outil>` :
-`/mcp` affiche leurs noms exacts.
+Les outils intégrés, d'après la référence (relevé du 13 décembre 2026 ; la liste évolue avec les versions) :
+
+| Outil | Ce qu'il fait | Permission demandée |
+|---|---|---|
+| `Agent` | Lance un sous-agent avec son propre contexte | Non |
+| `Artifact` | Publie un fichier HTML ou Markdown sur claude.ai | Oui |
+| `AskUserQuestion` | Pose des questions à choix multiples | Non |
+| `Bash` | Exécute des commandes shell | Oui |
+| `CronCreate` | Programme un prompt, récurrent ou unique, dans la session | Non |
+| `CronDelete` | Annule une tâche programmée de la session | Non |
+| `CronList` | Liste les tâches programmées de la session | Non |
+| `Edit` | Modifie un fichier par endroits | Oui |
+| `EndConversation` | Met fin à la session, dans de rares cas | Non |
+| `EnterPlanMode` | Passe en mode plan | Non |
+| `EnterWorktree` | Crée ou ouvre un worktree git | Pour certains worktrees |
+| `ExitPlanMode` | Présente un plan à valider et sort du mode plan | Oui |
+| `ExitWorktree` | Sort d'un worktree | Dans certains cas |
+| `Glob` | Trouve des fichiers par motif | Non |
+| `Grep` | Cherche dans le contenu des fichiers | Non |
+| `ListAgents` | Liste les agents joignables par SendMessage | Non |
+| `ListMcpResourcesTool` | Liste les ressources des serveurs MCP | Non |
+| `ListPlugins` | Liste les plugins activés sur votre compte claude.ai | Non |
+| `ListSkills` | Liste les skills activés sur votre compte claude.ai | Non |
+| `LSP` | Intelligence de code par un serveur de langage | Non |
+| `Monitor` | Lance une commande en arrière-plan et renvoie sa sortie | Oui |
+| `NotebookEdit` | Modifie les cellules d'un notebook Jupyter | Oui |
+| `PowerShell` | Exécute des commandes PowerShell | Oui |
+| `propose_skills` | Affiche une carte de skills proposés | Non |
+| `PushNotification` | Envoie une notification sur l'ordinateur ou le téléphone | Non |
+| `Read` | Lit un fichier | Non |
+| `ReadMcpResourceTool` | Lit une ressource MCP par son URI | Non |
+| `RemoteTrigger` | Gère les tâches programmées dans le cloud | Pour certaines actions |
+| `REPL` | Exécute du JavaScript en Code Mode | Non |
+| `ReportFindings` | Rend les remarques d'une relecture sous forme de liste | Non |
+| `ScheduleWakeup` | Reprogramme l'itération suivante d'un /loop | Non |
+| `SearchPlugins` | Cherche dans le catalogue de plugins claude.ai | Non |
+| `SearchSkills` | Cherche des skills claude.ai | Non |
+| `SendFeedback` | Prépare un retour à relire avant envoi | Non |
+| `SendMessage` | Envoie un message à un autre agent ou une autre session | Non |
+| `SendUserFile` | Vous envoie des fichiers de la session | Non |
+| `ShareOnboardingGuide` | Publie ONBOARDING.md et renvoie un lien | Non |
+| `Skill` | Exécute un skill dans la conversation | Pour certains skills |
+| `SubagentHandback` | Rend le rapport final d'un sous-agent | Non |
+| `SuggestPluginInstall` | Affiche une carte de plugins suggérés | Non |
+| `SuggestSkills` | Affiche une carte de skills à ajouter | Non |
+| `TaskCreate` | Crée une tâche dans la liste de tâches | Non |
+| `TaskGet` | Donne le détail d'une tâche | Non |
+| `TaskList` | Liste les tâches et leur état | Non |
+| `TaskStop` | Arrête une tâche d'arrière-plan | Non |
+| `TaskUpdate` | Met à jour une tâche | Non |
+| `TodoWrite` | Gère la liste de contrôle de la session | Non |
+| `ToolSearch` | Cherche et charge des outils différés | Non |
+| `WaitForMcpServers` | Attend les serveurs MCP encore en connexion | Non |
+| `WebFetch` | Récupère le contenu d'une URL | Oui |
+| `WebSearch` | Fait une recherche web | Oui |
+| `Workflow` | Lance un workflow dynamique de sous-agents | Oui |
+| `Write` | Crée ou écrase un fichier | Oui |
+
+Les outils MCP s'ajoutent à cette liste, sous la forme `mcp__<serveur>__<outil>` : `/mcp` affiche leurs noms exacts.
 
 ## Les autres champs de ce fichier
 
