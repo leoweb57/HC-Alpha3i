@@ -2,29 +2,22 @@
 
 ## Ce que vous allez faire
 
-Reprendre le `/verifier` de lundi, lui ajouter les tests et la couverture, lui donner un argument, et l'alléger.
+Reprendre le `/verifier` de lundi et en faire un skill complet : il lance les tests, mesure la couverture par un script, accepte un dossier en argument, et range son format de retours dans une annexe.
 
-| Étape | Ce que vous faites | Ce que vous vérifiez |
-|---|---|---|
-| 1. Ajouter (10 min) | Deux étapes : les tests, la couverture par un script | `/verifier` signale un fichier sous 80 % |
-| 2. Paramétrer (5 min) | Un argument : le dossier à vérifier | `/verifier src/services` ne regarde que ce dossier |
-| 3. Alléger (5 min) | Le format des retours sort dans un fichier annexe | Le `SKILL.md` tient sur une page |
-| 4. Essayer (5 min) | Vous lancez `/verifier` sur un changement préparé | Une ligne `ECHEC` sur `penalite.ts` |
-
-Le script de couverture est fourni : vous ne l'écrivez pas. Il est dans `helpdesk-jours2-3/scripts/couverture.mjs`.
-
-## Avant de commencer
+Pour chaque étape : le besoin, pourquoi, le piège. À vous d'écrire le skill, seul ou avec Claude. À la fin, une grille à cocher, puis la solution pour comparer.
 
 Tout se passe dans `helpdesk-jours2-3/`. Le skill de lundi est dans `.claude/skills/verifier/SKILL.md`.
 
-Vérifiez que le script marche :
+## Avant de commencer
+
+Le script de couverture est fourni : `scripts/couverture.mjs`. Vérifiez qu'il marche :
 
 ```bash
 cd helpdesk-jours2-3
 node scripts/couverture.mjs --seuil 80 --dossier src/services
 ```
 
-**Vous devez voir** : une ligne par fichier sous le seuil, dont `ECHEC src/services/penalite.ts 78 %`, puis une ligne de bilan.
+**Vous devez voir** : `ECHEC src/services/penalite.ts 78 %`, puis une ligne de bilan.
 
 | Option du script | Ce qu'elle fait |
 |---|---|
@@ -34,98 +27,52 @@ node scripts/couverture.mjs --seuil 80 --dossier src/services
 
 Code de sortie : 0 tout passe, 1 un fichier est sous le seuil, 2 pas de rapport.
 
-## Étape 1 · Ajouter les tests et la couverture (10 min)
+## Étape 1 · Les tests et la couverture (10 min)
 
-### 1.1 Copier le script à côté du skill
+**Le besoin.** `/verifier` doit lancer les tests et dire si un fichier modifié est mal couvert.
 
-```bash
-mkdir -p .claude/skills/verifier/scripts
-cp scripts/couverture.mjs .claude/skills/verifier/scripts/
-```
+**Pourquoi un script pour la couverture.** Sans script, Claude lit le rapport complet : des centaines de lignes dans le contexte, et une estimation qui change d'une fois à l'autre. Le script fait le calcul et rend quatre lignes. Ce qui est déterministe va dans un script.
 
-Le skill emporte son script : il marchera aussi dans le plugin du TP 4.
+**À vous.** Ajoutez au skill :
 
-### 1.2 Ajouter deux étapes dans `SKILL.md`
+- une étape « les tests » : lancer `npx vitest run` ; un test rouge est un retour bloquant ;
+- une étape « la couverture » : lancer le script avec `--seuil 80 --modifies` ; une ligne `ECHEC` est un retour bloquant ;
+- le script, rangé dans le dossier du skill (`.claude/skills/verifier/scripts/`) ;
+- les deux commandes dans `allowed-tools`, pour qu'elles passent sans demande d'accord.
 
-Ouvrez `.claude/skills/verifier/SKILL.md`. Avant l'étape des retours, ajoutez :
+**Les pièges.**
 
-```markdown
-## Les tests
+- **Le chemin du script.** `node scripts/couverture.mjs` dépend du dossier où Claude se trouve, et casse quand le skill part dans un plugin (TP 4). Utilisez `${CLAUDE_SKILL_DIR}` : Claude Code le remplace par le dossier du skill avant de le lire.
+- **Un `allowed-tools` mal visé.** `Bash(node *)` autorise n'importe quel script Node : visez le script. Et attention aux guillemets : le chemin arrive entre guillemets (`couverture.mjs" --seuil`), donc `Bash(node *couverture.mjs *)` ne correspond pas. Écrivez `Bash(node *couverture.mjs*)`.
+- **Le test « réparé ».** Sans consigne, Claude peut modifier un test rouge pour le faire passer. Interdisez-le.
+- **Le rapport complet.** Si Claude ouvre `coverage/`, le script ne sert plus à rien. Dites-lui de recopier la ligne `ECHEC` et de ne pas ouvrir le rapport.
 
-Lance `npx vitest run`. Un test rouge est un retour « bloquant ». Ne modifie aucun test.
+## Étape 2 · Un argument (5 min)
 
-## La couverture
+**Le besoin.** `/verifier src/services` ne vérifie que ce dossier.
 
-Lance : `node "${CLAUDE_SKILL_DIR}/scripts/couverture.mjs" --seuil 80 --modifies`
-Une ligne ECHEC est un retour « bloquant » : recopie-la telle quelle. N'ouvre pas le rapport complet.
-```
+**Pourquoi.** Sur un gros changement, on veut vérifier une partie à la fois. Le même skill sert alors dans plusieurs cas, sans le recopier.
 
-`${CLAUDE_SKILL_DIR}` : le dossier du skill. Claude Code le remplace avant de lire le fichier.
+**À vous.** Utilisez `$ARGUMENTS` dans le corps du skill, et `argument-hint` dans l'en-tête. Avec un chemin, la couverture passe à `--dossier <chemin>`.
 
-### 1.3 Autoriser les deux commandes
+**Les pièges.**
 
-Dans l'en-tête, complétez `allowed-tools` :
+- **Pas d'argument.** `$ARGUMENTS` est alors vide. Dites ce que fait le skill dans ce cas : tout ce qui a changé.
+- **`argument-hint` ne fait rien.** C'est l'aide affichée quand on tape `/verifier`. Le traitement de l'argument est dans le corps.
 
-```yaml
-allowed-tools: Bash(git status *) Bash(git diff *) Bash(npx eslint *) Bash(npx vitest *) Bash(node *couverture.mjs *)
-```
+## Étape 3 · Une annexe (5 min)
 
-## Étape 2 · Paramétrer (5 min)
+**Le besoin.** Le `SKILL.md` tient sur une page.
 
-Ajoutez dans l'en-tête :
+**Pourquoi.** Le `SKILL.md` est lu à chaque appel. Le format des retours et les exemples ne servent qu'à la dernière étape : dans un fichier à part, Claude ne les lit qu'à ce moment.
 
-```yaml
-argument-hint: "[dossier]"
-```
+**À vous.** Sortez les gravités et le format d'une ligne de retour dans `format-retours.md`, à côté du `SKILL.md`. Terminez le skill par : « N bloquants, M à corriger, P remarques. Je corrige, ou vous corrigez ? »
 
-Et en haut du corps du skill :
-
-```markdown
-Arguments reçus : « $ARGUMENTS ». Un chemin limite la vérification à ce dossier. Sans argument : tout ce qui a changé.
-```
-
-À l'étape de la couverture, ajoutez la variante avec un chemin :
-
-```markdown
-Avec un chemin : `node "${CLAUDE_SKILL_DIR}/scripts/couverture.mjs" --seuil 80 --dossier <chemin>`
-```
-
-| Élément | Ce qu'il fait |
-|---|---|
-| `argument-hint` | L'aide affichée quand on tape `/verifier`. Aucun effet sur l'exécution |
-| `$ARGUMENTS` | Remplacé par ce que vous tapez après `/verifier` |
-
-**Pour aller plus loin**, un binôme sur deux : une option `--ui`, qui ouvre l'interface avec le serveur MCP Playwright, crée un ticket et vérifie qu'il apparaît. Voyez l'étape 6 de l'exemple.
-
-## Étape 3 · Alléger (5 min)
-
-Créez `.claude/skills/verifier/format-retours.md`. Déplacez-y la définition des gravités et le format d'une ligne de retour.
-
-Dans `SKILL.md`, à leur place :
-
-```markdown
-Suis le format de [format-retours.md](format-retours.md).
-```
-
-Claude ne lit ce fichier que quand il arrive à cette étape. Faites de même avec vos exemples, dans `exemples.md`.
-
-Terminez le skill par la question, avec les trois gravités :
-
-```markdown
-Termine par : « N bloquants, M à corriger, P remarques. Je corrige, ou vous corrigez ? »
-```
+**Le piège.** Une annexe que le `SKILL.md` ne cite pas n'est jamais lue. Écrivez où elle est et quand l'ouvrir : `Suis le format de [format-retours.md](format-retours.md).`
 
 ## Étape 4 · Essayer (5 min)
 
-Il faut un changement sur un fichier mal couvert. Le patch `jour2/tp1-prompts/changement.patch` ne touche que `src/routes/tickets.ts`, couvert à 86 % : il ne donne aucune ligne `ECHEC`. Modifiez aussi `penalite.ts`, couvert à 78 %.
-
-Depuis la racine du dépôt, si le patch n'est pas déjà appliqué :
-
-```bash
-git apply jour2/tp1-prompts/changement.patch
-```
-
-Puis, dans `helpdesk-jours2-3/` :
+Il faut un changement sur un fichier mal couvert. Dans `helpdesk-jours2-3/` :
 
 ```bash
 echo "// essai du TP 2" >> src/services/penalite.ts
@@ -137,51 +84,40 @@ PowerShell :
 Add-Content src/services/penalite.ts "// essai du TP 2"
 ```
 
-Lancez `claude`, puis :
+Lancez `claude`, puis `/verifier`, puis `/verifier src/routes`.
 
-```text
-/verifier
-```
+À la fin : `git restore src/services/penalite.ts`.
 
-**Vous devez voir** : un retour « bloquant » sur `src/services/penalite.ts`, sous le seuil de 80 %. Puis la question « N bloquants, M à corriger, P remarques ».
+## La grille
 
-Essayez ensuite l'argument :
+Cochez ce que fait votre skill :
 
-```text
-/verifier src/routes
-```
+- [ ] `/verifier` lance les tests, et un test rouge est un retour bloquant.
+- [ ] Le skill interdit de modifier un test.
+- [ ] `/verifier` signale `src/services/penalite.ts` sous 80 %, en recopiant la ligne `ECHEC`.
+- [ ] Claude n'a pas ouvert le rapport de couverture.
+- [ ] Le script est dans le dossier du skill, appelé avec `${CLAUDE_SKILL_DIR}`.
+- [ ] Les tests et le script sont passés sans demande d'accord.
+- [ ] `allowed-tools` vise le script, pas `node` en entier.
+- [ ] `/verifier src/routes` ne parle pas de `penalite.ts`.
+- [ ] Sans argument, le skill vérifie tout ce qui a changé.
+- [ ] Le format des retours est dans `format-retours.md`, cité par le `SKILL.md`.
+- [ ] Le `SKILL.md` tient sur une page.
+- [ ] La réponse finit par « N bloquants, M à corriger, P remarques ».
 
-**Vous devez voir** : la vérification ne porte que sur `src/routes/tickets.ts`. Pas de ligne sur `penalite.ts`.
+Une case vide : corrigez, relancez.
 
-À la fin, retirez la ligne d'essai :
+## La solution
 
-```bash
-git restore src/services/penalite.ts
-```
+Tout est coché ? Comparez avec `exemple/.claude/skills/verifier/` : le `SKILL.md`, `format-retours.md`, `exemples.md` et le script. Pour l'essayer tel quel, copiez le dossier à la place du vôtre.
 
-## C'est réussi quand
-
-- `/verifier` signale `penalite.ts` sous le seuil, sans ouvrir le rapport de couverture.
-- `/verifier src/routes` ne regarde que ce dossier.
-- Le `SKILL.md` tient sur une page.
-
-## Exemple
-
-`exemple/.claude/skills/verifier/` : le `SKILL.md`, deux annexes, le script. Pour l'essayer tel quel, copiez le dossier à la place du vôtre.
+**Pour aller plus loin** : une option `--ui`, qui ouvre l'interface avec le serveur MCP Playwright, crée un ticket et vérifie qu'il apparaît. Voyez l'étape 6 de la solution.
 
 ## Bon à savoir
 
-- **Une demande d'accord.** Si Claude enchaîne deux commandes dans un seul appel (`npx eslint …; npx vitest …`), aucune règle de `allowed-tools` ne correspond : Claude Code vous demande votre accord. Acceptez.
-- **Les tests tournent deux fois.** Une fois à l'étape des tests, une fois dans le script de couverture. C'est le prix de la simplicité : le script reste autonome.
+- **Une demande d'accord quand même.** Si Claude enchaîne deux commandes dans un seul appel (`npx eslint …; npx vitest …`), aucune règle de `allowed-tools` ne correspond. Acceptez.
+- **Les tests tournent deux fois.** À l'étape des tests, puis dans le script de couverture. Le script reste autonome.
 - **Le seuil informe, il n'impose pas.** Claude peut passer outre. Pour l'imposer : un hook `Stop`, ou la CI (mercredi).
-
-## Pourquoi un script
-
-| Sans script | Avec le script |
-|---|---|
-| Claude lit le rapport complet : des centaines de lignes dans le contexte | Quatre lignes |
-| Une estimation, qui change d'une fois à l'autre | Un calcul, toujours le même |
-| « La couverture semble correcte » | Un code de sortie |
 
 ## Sur votre projet
 

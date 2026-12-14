@@ -2,7 +2,7 @@
 name: verifier
 description: Vérifie le code modifié avant un commit — linter, règles de GUIDELINES.md, tests, couverture, retours classés par gravité. À utiliser quand on demande de vérifier ou de relire ses changements, ou « est-ce que c'est bon ? » avant un commit.
 argument-hint: "[dossier] [--ui]"
-allowed-tools: Bash(git status *) Bash(git diff *) Bash(npx eslint *) Bash(npx vitest *) Bash(node *couverture.mjs *)
+allowed-tools: Bash(git status *) Bash(git diff *) Bash(npx eslint *) Bash(npx vitest *) Bash(node *couverture.mjs*)
 ---
 
 # Vérifier le code modifié
