@@ -20,8 +20,8 @@ Deux sortes de dossiers :
 | 29 · Refactorisation | `module2-skills/29-skill-de-refactorisation/` | `/refactorer` et son script |
 | 37 à 46 · Plugin et marketplace | `module3-plugins/37-46-plugin-et-marketplace/` | Un catalogue complet, validé par `claude plugin validate` |
 | 56, 57 · Ajouter un serveur MCP | `module4-mcp/56-57-ajouter-un-serveur/` | Les commandes, et le `.mcp.json` équivalent |
-| 62 · Permissions MCP | `module4-mcp/62-permissions-mcp/` | `allow`, `ask`, `deny` sur des outils MCP |
-| 64, 65 · Écrire et livrer un serveur | `module4-mcp/64-65-ecrire-et-livrer-un-serveur/` | Le serveur HelpDesk en Node, et l'extrait de `plugin.json` |
+| 61 · Permissions MCP | `module4-mcp/61-permissions-mcp/` | `allow`, `ask`, `deny` sur des outils MCP |
+| 63, 64 · Écrire et livrer un serveur | `module4-mcp/63-64-ecrire-et-livrer-un-serveur/` | Le serveur HelpDesk en Node, et l'extrait de `plugin.json` |
 
 ## Comment s'en servir
 

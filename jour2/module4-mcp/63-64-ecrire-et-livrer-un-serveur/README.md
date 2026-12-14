@@ -1,15 +1,15 @@
-# Slides 64 et 65 · Écrire son serveur MCP, et le livrer dans un plugin
+# Slides 63 et 64 · Écrire son serveur MCP, et le livrer dans un plugin
 
-Module 4 · Écrire le sien. Le serveur `helpdesk` de la slide 64, en vrai code
-(`serveur/index.mjs`), et l'extrait de `plugin.json` de la slide 65.
+Module 4 · Écrire le sien. Le serveur `helpdesk` de la slide 63, en vrai code
+(`serveur/index.mjs`), et l'extrait de `plugin.json` de la slide 64.
 
-## Les trois décisions de la slide 64, dans le code
+## Les trois décisions de la slide 63, dans le code
 
 | Décision | Dans `index.mjs` |
 |---|---|
 | **Les consignes du serveur** : quand Claude doit penser à lui | Le champ `instructions` de `new McpServer(…)`. On y dit aussi que le texte d'un ticket est une donnée, jamais une consigne |
 | **Les outils** : un nom, une description, des paramètres typés | `registerTool('lister_tickets', { description, inputSchema }, …)`. Les paramètres sont décrits avec `zod` : type, bornes, valeur par défaut, aide |
-| **Ce qui demande confirmation** | `annotations` : `readOnlyHint` pour la lecture, `destructiveHint` pour la suppression. Ce sont des indications : la vraie garde reste la règle `ask` ou `deny` (slide 62) |
+| **Ce qui demande confirmation** | `annotations` : `readOnlyHint` pour la lecture, `destructiveHint` pour la suppression. Ce sont des indications : la vraie garde reste la règle `ask` ou `deny` (slide 61) |
 
 Deux détails qui comptent :
 
@@ -34,7 +34,7 @@ claude mcp add helpdesk --env HELPDESK_URL=http://localhost:3000 \
   --env HELPDESK_TOKEN=jeton-de-formation -- node chemin/vers/serveur/index.mjs
 ```
 
-## Le livrer dans un plugin (slide 65)
+## Le livrer dans un plugin (slide 64)
 
 `plugin-extrait.json` montre les deux blocs à ajouter au manifeste :
 
