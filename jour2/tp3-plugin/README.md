@@ -6,17 +6,17 @@ Faire un plugin avec les outils écrits ce matin, le publier dans un marketplace
 
 | Étape | Ce que vous faites |
 |---|---|
-| 1. Le dossier du plugin (7 min) | Le manifeste, les skills, l'agent |
-| 2. Les hooks (6 min) | `hooks.json` et ses chemins |
-| 3. L'essai (5 min) | Le plugin chargé pour une session |
-| 4. Le marketplace (5 min) | Un marketplace dans un dossier, puis l'installation |
-| 5. Les paramètres (7 min) | Une équipe et un jeton, saisis par chacun |
-| 6. Un skill qui lit les paramètres (4 min) | Ce que le texte d'un skill reçoit |
-| 7. Un hook qui reçoit le jeton (7 min) | Ce qu'un hook reçoit, et où il écrit |
-| 8. Une modification (3 min) | Un plugin lu en place |
-| 9. Une forge sur votre poste (8 min) | Le plugin servi par un dépôt Git |
-| 10. Une nouvelle version (5 min) | Ce qui arrive, et ce qui n'arrive pas |
-| 11. Ranger (3 min) | Désinstaller, remettre `.claude/` |
+| 1. Le dossier du plugin | Le manifeste, les skills, l'agent |
+| 2. Les hooks | `hooks.json` et ses chemins |
+| 3. L'essai | Le plugin chargé pour une session |
+| 4. Le marketplace | Un marketplace dans un dossier, puis l'installation |
+| 5. Les paramètres | Une équipe et un jeton, saisis par chacun |
+| 6. Un skill qui lit les paramètres | Ce que le texte d'un skill reçoit |
+| 7. Un hook qui reçoit le jeton | Ce qu'un hook reçoit, et où il écrit |
+| 8. Une modification | Un plugin lu en place |
+| 9. Une forge sur votre poste | Le plugin servi par un dépôt Git |
+| 10. Une nouvelle version | Ce qui arrive, et ce qui n'arrive pas |
+| 11. Ranger | Désinstaller, remettre `.claude/` |
 
 Pour chaque étape : le besoin, pourquoi, les pièges. Les commandes et les formats sont dans les slides du module 3. À la fin, une grille à cocher, puis la solution.
 
@@ -38,7 +38,7 @@ outils-equipe/                        le marketplace, à la racine du dépôt
 
 Tout vient de `helpdesk-jours2-3/.claude/`. Un TP de ce matin n'est pas fini ? Prenez sa solution : `jour2/tp2-verifier-complet/exemple/` et `jour2/tp2bis-skills-doc-refacto/exemple/`.
 
-## Étape 1 · Le dossier du plugin (7 min)
+## Étape 1 · Le dossier du plugin
 
 **Le besoin.** Les skills de ce matin ne servent qu'à ceux qui ont cloné HelpDesk. Un deuxième projet les veut aussi.
 
@@ -56,7 +56,7 @@ Tout vient de `helpdesk-jours2-3/.claude/`. Un TP de ce matin n'est pas fini ? P
 - **Le nom.** En minuscules, avec des tirets. Il devient le préfixe : `/helpdesk-outils:verifier`.
 - **Une croix rouge sur `LICENSE` ou `README`.** Ce sont les règles de l'annuaire public des plugins : ignorez-les. Seule compte la ligne `Validation passed`.
 
-## Étape 2 · Les hooks (6 min)
+## Étape 2 · Les hooks
 
 **Le besoin.** Les hooks de lundi (formatage, commandes dangereuses, tests avant la fin) doivent suivre le plugin.
 
@@ -76,7 +76,7 @@ Tout vient de `helpdesk-jours2-3/.claude/`. Un TP de ce matin n'est pas fini ? P
 - **Le hook de `/refactorer`.** Lui aussi pointe vers `${CLAUDE_PROJECT_DIR}/.claude/skills/…`. Laissé tel quel, il ne trouve pas son script, et un test existant se modifie **sans aucun message**. Écrivez `${CLAUDE_PLUGIN_ROOT}/skills/refactorer/scripts/proteger-tests.mjs`.
 - **`${CLAUDE_SKILL_DIR}` dans le corps des skills.** Il marche aussi dans un plugin : ne le changez pas.
 
-## Étape 3 · L'essai (5 min)
+## Étape 3 · L'essai
 
 **Le besoin.** Voir le plugin marcher avant de le publier.
 
@@ -97,7 +97,7 @@ Tout vient de `helpdesk-jours2-3/.claude/`. Un TP de ce matin n'est pas fini ? P
 
 Gardez `.claude/` de côté jusqu'à l'étape 11.
 
-## Étape 4 · Le marketplace (5 min)
+## Étape 4 · Le marketplace
 
 **Le besoin.** Que votre voisin installe le plugin en deux commandes.
 
@@ -116,7 +116,7 @@ Gardez `.claude/` de côté jusqu'à l'étape 11.
 - **`source`.** Le chemin du plugin depuis la racine du marketplace : `./plugins/helpdesk-outils`.
 - **`--plugin-dir` et le plugin installé en même temps.** Le premier remplace le second, sans prévenir.
 
-## Étape 5 · Les paramètres (7 min)
+## Étape 5 · Les paramètres
 
 **Le besoin.** Chaque collègue a son équipe et son jeton pour l'API HelpDesk. Le plugin doit les connaître, sans que le jeton soit écrit dans le dépôt.
 
@@ -140,7 +140,7 @@ Gardez `.claude/` de côté jusqu'à l'étape 11.
 - **Les clés.** Des lettres, des chiffres et `_`. Pas de tiret.
 - **Une valeur saisie se lit au démarrage.** Relancez Claude après `configure`.
 
-## Étape 6 · Un skill qui lit les paramètres (4 min)
+## Étape 6 · Un skill qui lit les paramètres
 
 **Le besoin.** Vérifier ce que le plugin reçoit.
 
@@ -153,7 +153,7 @@ Gardez `.claude/` de côté jusqu'à l'étape 11.
 - **Un jeton n'entre jamais dans le texte d'un skill.** Ce texte part dans le contexte de Claude. Seuls les hooks, les serveurs MCP et les serveurs de langage reçoivent un jeton.
 - **Notez les deux dossiers.** Vous les comparerez à l'étape 10.
 
-## Étape 7 · Un hook qui reçoit le jeton (7 min)
+## Étape 7 · Un hook qui reçoit le jeton
 
 **Le besoin.** Prouver que le jeton arrive au plugin, sans jamais l'afficher.
 
@@ -175,7 +175,7 @@ Gardez `.claude/` de côté jusqu'à l'étape 11.
 - **Où écrire.** Dans le dossier de données (`CLAUDE_PLUGIN_DATA`), jamais dans le dossier du plugin.
 - **`${user_config.…}` dans un hook.** Refusé dans une commande qui passe par le shell. Lisez la variable d'environnement.
 
-## Étape 8 · Une modification (3 min)
+## Étape 8 · Une modification
 
 **Le besoin.** Corriger une phrase du plugin.
 
@@ -185,7 +185,7 @@ Gardez `.claude/` de côté jusqu'à l'étape 11.
 
 **Pourquoi.** Un plugin d'un marketplace ajouté par un dossier est lu **en place**. Pratique pour la mise au point. Mais vos collègues, eux, installent depuis un dépôt Git : ça ne se passe pas comme ça. Les étapes 9 et 10 le montrent.
 
-## Étape 9 · Une forge sur votre poste (8 min)
+## Étape 9 · Une forge sur votre poste
 
 **Le besoin.** Voir ce que vit un collègue qui installe depuis la forge, sans compte Git.
 
@@ -228,7 +228,7 @@ Gardez `.claude/` de côté jusqu'à l'étape 11.
 - **`file://` suivi d'un chemin complet.** Trois barres obliques sous Windows (`file:///C:/…`). Un chemin relatif ne marche pas.
 - **`forge/` hors du plugin.** Un dépôt nu dans le dossier du plugin serait copié avec lui.
 
-## Étape 10 · Une nouvelle version (5 min)
+## Étape 10 · Une nouvelle version
 
 **Le besoin.** Livrer une correction à toute l'équipe.
 
@@ -252,7 +252,7 @@ Gardez `.claude/` de côté jusqu'à l'étape 11.
 - **Écrire dans le dossier du plugin.** Il change à chaque version : tout ce qu'on y écrit est perdu. C'est le rôle du dossier de données.
 - **Une session déjà ouverte.** Elle garde l'ancienne version : `/reload-plugins`, ou relancer Claude.
 
-## Étape 11 · Ranger (3 min)
+## Étape 11 · Ranger
 
 **À vous.** Depuis `helpdesk-jours2-3/` :
 
