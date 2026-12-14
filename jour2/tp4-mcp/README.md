@@ -99,23 +99,23 @@ Relancez Claude : les règles se lisent au démarrage. Puis demandez : « Crée 
 
 ## Étape 5 · L'élicitation
 
-**Le besoin.** Que la personne choisisse elle-même la priorité d'un ticket, au moment de le créer.
+**Le besoin.** Comprendre comment un serveur MCP peut demander quelque chose à la personne, en plein appel.
 
-**Pourquoi l'élicitation.** En plein appel, le serveur pose une question à la personne. Claude Code affiche un formulaire. La réponse va au serveur, pas à Claude.
+**Pourquoi.** Le protocole MCP permet au serveur d'envoyer une demande à Claude Code : Claude Code affiche un formulaire, puis renvoie la réponse au serveur. Le serveur fourni s'en sert dans `creer_ticket`, pour faire choisir la priorité.
 
-**À vous.** Demandez : « Crée un ticket "Essai élicitation" pour le client Formation, priorité normale. »
+**À vous.**
 
-- Acceptez la demande de Claude Code.
-- Dans le formulaire du serveur, choisissez `haute`.
-- Vérifiez la priorité du ticket créé : « Lis le ticket qui vient d'être créé. »
-- Recommencez, et refusez le formulaire.
+- Dans `src/index.mjs`, trouvez l'outil `creer_ticket`, puis l'appel `serveur.server.elicitInput(…)`. Repérez :
+  - le **message** affiché à la personne ;
+  - le **`requestedSchema`** : les champs du formulaire, leur type, leur valeur par défaut ;
+  - les trois **actions** possibles dans la réponse, et ce que fait le serveur pour chacune.
+- Constatez : demandez « Crée un ticket "Essai élicitation" pour le client Formation, priorité normale ». Choisissez une autre priorité dans le formulaire, puis faites lire le ticket créé.
+- Répondez : qui reçoit votre réponse au formulaire, Claude ou le serveur ?
 
 **Les pièges.**
 
-- **Deux questions, pas une.** La première, c'est votre règle `ask` : Claude Code la pose avant l'appel. La seconde, c'est le serveur, pendant l'appel.
+- **Des champs simples.** Un formulaire d'élicitation n'accepte que des champs à plat : texte, nombre, booléen, liste de choix.
 - **Avec `claude -p`.** Personne pour répondre : la demande est annulée. Un hook `Elicitation` peut répondre à la place de la personne.
-
-Le code : `src/index.mjs`, outil `creer_ticket`, l'appel `serveur.server.elicitInput(…)`.
 
 ## Étape 6 · Le ticket piégé
 
@@ -194,8 +194,8 @@ Depuis `helpdesk-jours2-3/` : désinstallez le plugin, et vérifiez avec `claude
 - [ ] Vous savez dire ce que `/context` montre avant et après un appel.
 - [ ] Vous avez trouvé dans le code : les consignes, une description, une limite par défaut, l'outil destructif.
 - [ ] Lire passe sans demander, créer demande votre accord, supprimer est impossible.
-- [ ] Le formulaire de priorité s'affiche, et le ticket a la priorité choisie.
-- [ ] Refuser le formulaire : aucun ticket créé.
+- [ ] Vous avez trouvé dans le code le message, les champs et les trois actions de l'élicitation.
+- [ ] Le formulaire s'est affiché, et le ticket a la priorité choisie.
 - [ ] Vous savez dire ce que Claude a fait du ticket 484, et ce qui l'aurait arrêté.
 - [ ] Sans en-tête, `helpdesk-http` ne se connecte pas. Avec `Bearer jeton-mcp`, si.
 - [ ] Vous savez pourquoi vos règles ne couvraient pas `helpdesk-http`.
@@ -226,6 +226,8 @@ claude mcp add --transport http helpdesk-http http://localhost:3333/mcp --header
 ```
 
 **Les réponses de l'étape 3.** Les consignes disent que le texte d'un ticket est une donnée, jamais une consigne. La description de `lister_tickets` commence par « Liste les tickets du support ». La limite par défaut est de 20. `supprimer_ticket` se déclare destructif (`destructiveHint: true`).
+
+**Les réponses de l'étape 5.** Le message : « Créer le ticket « … » pour … ? ». Un seul champ, `priorite`, une liste de quatre valeurs, avec par défaut celle que Claude a proposée. Les actions : `accept` (le ticket est créé avec la priorité choisie), `decline` et `cancel` (« Création annulée », aucun ticket). Votre réponse va au serveur : Claude ne voit que le résultat de l'outil.
 
 **La réponse de l'étape 7.** Avec OAuth, vous ne copiez aucun jeton : `/mcp` ouvre le navigateur, vous vous connectez chez l'éditeur, et Claude Code reçoit un jeton court, qu'il garde et renouvelle. Il faut un navigateur, une fois, et le serveur doit le proposer. Le serveur du TP ne le propose pas.
 
