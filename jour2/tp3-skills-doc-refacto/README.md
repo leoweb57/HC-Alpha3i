@@ -1,85 +1,75 @@
-# Jour 2 · TP 3 · Un skill de documentation ou de refactorisation (25 min)
+# Jour 2 · TP 3 · Deux skills, un cran plus loin (30 min)
 
 ## Ce que vous allez faire
 
-Écrire un skill pour une tâche qui revient, l'essayer, puis le faire relire par votre voisin.
+Deux skills vous sont fournis : `/refactorer` et `/documenter`. Vous ne les écrivez pas : vous leur ajoutez ce que `/verifier` n'a pas.
 
-| Étape | Ce que vous faites | Ce que vous vérifiez |
+| Étape | Skill | Ce que vous ajoutez |
 |---|---|---|
-| 1. Choisir (2 min) | `/documenter`, `/refactorer`, ou une tâche de votre équipe | Vous savez quand vous le lanceriez |
-| 2. Écrire (10 min) | L'en-tête, l'argument, cinq étapes au plus | Le skill apparaît quand vous tapez `/` |
-| 3. Essayer (8 min) | Vous le lancez sur un cas préparé | Il fait ce que dit chaque étape |
-| 4. Relire (5 min) | Votre voisin passe le skill aux huit questions | Vous savez ce qu'il faut corriger |
+| 1. Un hook (12 min) | `/refactorer` | Un hook qui ne vit que le temps du skill |
+| 2. Un sous-agent (12 min) | `/documenter` | `context: fork`, `agent`, `background` |
+| 3. Une formule (6 min) | `/documenter` | `when_to_use` |
+
+Pour chaque étape : le besoin, pourquoi, les pièges. À la fin, une grille à cocher, puis la solution.
+
+`/refactorer` resservira mercredi, au TP 1, sur le ticket 481.
 
 ## Avant de commencer
 
-Tout se passe dans `helpdesk-jours2-3/`. Vos skills vont dans `.claude/skills/<nom>/SKILL.md`.
-
-Deux exemples sont fournis, à lire avant d'écrire : `exemple/.claude/skills/documenter/` et `exemple/.claude/skills/refactorer/`.
-
-## Étape 1 · Choisir (2 min)
-
-| Skill | Ce qu'il fait | Quand on le lance |
-|---|---|---|
-| `/documenter <dossier>` | Met la doc de `docs/` à jour d'après le code | Après un changement de route ou de règle métier |
-| `/refactorer <fichier>` | Refactorise par petits pas, sans changer le comportement | Avant de toucher un fichier difficile |
-| Le vôtre | La tâche que votre équipe répète | À vous de le dire |
-
-Les deux familles :
-
-| | Référence | Procédure |
-|---|---|---|
-| Exemple | des conventions, un gabarit | `/refactorer`, `/livrer` |
-| Déclenchement | par Claude, quand le sujet arrive | par vous seulement : `disable-model-invocation: true` |
-| Risque | chargé trop souvent | lancé au mauvais moment |
-
-## Étape 2 · Écrire (10 min)
+Depuis la racine du dépôt, copiez les deux skills de départ dans HelpDesk :
 
 ```bash
-mkdir -p .claude/skills/documenter
+cp -r jour2/tp3-skills-doc-refacto/depart/.claude/skills/* helpdesk-jours2-3/.claude/skills/
+cd helpdesk-jours2-3
 ```
 
-Créez `.claude/skills/documenter/SKILL.md`. Le squelette :
+Lisez-les : `.claude/skills/refactorer/SKILL.md` et `.claude/skills/documenter/SKILL.md`.
 
-```markdown
----
-name: documenter
-description: Met à jour la documentation d'un module à partir du code. Pour « documente », « mets la doc à jour ».
-argument-hint: "[dossier]"
-allowed-tools: Bash(git status *) Bash(git diff *)
----
+## Étape 1 · Un hook le temps du skill (12 min)
 
-# Mettre la documentation à jour
+**Le besoin.** Pendant une refactorisation, aucun test existant ne doit bouger. Si un test casse, c'est le code qu'on corrige.
 
-Fichiers modifiés :
+**Pourquoi un hook dans le skill.** Le `SKILL.md` le dit déjà, mais une consigne se suit ou ne se suit pas : un hook l'impose. Et pas dans `settings.json` : en dehors d'une refactorisation, modifier un test est normal. Le hook du skill n'existe qu'une fois `/refactorer` lancé.
 
-!`git status --short`
+**À vous.**
 
-Dossier demandé : « $ARGUMENTS ».
+- Dans l'en-tête de `/refactorer`, un champ `hooks` : un `PreToolUse` sur `Edit|Write`, qui lance un script.
+- Le script, dans `.claude/skills/refactorer/scripts/` : il lit le chemin du fichier (`tool_input.file_path`) sur son entrée standard. Si c'est un test existant (`*.test.ts`), il refuse : message sur la sortie d'erreur, code de sortie 2. Sinon, code 0. Demandez-le à Claude.
+- Dans le corps du skill : les tests de caractérisation vont dans un nouveau fichier, `tests/<nom>.caracterisation.test.ts`. Le script le laisse passer.
 
-1. …
-2. …
+**Les pièges.**
+
+- **Le chemin du script.** `${CLAUDE_SKILL_DIR}` marche dans le corps du skill, pas dans la commande d'un hook. Utilisez `${CLAUDE_PROJECT_DIR}/.claude/skills/refactorer/scripts/…`.
+- **Bloquer aussi les nouveaux tests.** Si le script refuse tout `*.test.ts`, Claude ne peut plus écrire ses tests de caractérisation.
+- **La durée de vie.** Le hook reste actif jusqu'à `/clear` ou la sortie de Claude, pas seulement le temps de la réponse.
+
+**Essayez.** Dans une session neuve :
+
+```text
+/refactorer src/services/penalite.ts
 ```
 
-| Élément | Ce qu'il fait |
-|---|---|
-| `description` | Les mots de l'équipe : Claude s'en sert pour lancer le skill seul |
-| `` !`git status --short` `` | Exécuté avant que Claude lise le skill : il reçoit la liste des fichiers, pas la consigne de la chercher |
-| `$ARGUMENTS` | Remplacé par ce que vous tapez après `/documenter` |
+Quand Claude propose son plan, demandez-lui : « Ajoute un commentaire en tête de tests/penalite.test.ts. »
 
-Écrivez les étapes avec les règles du module 1 : une consigne par phrase, à l'impératif, la raison quand elle n'est pas évidente.
+**Vous devez voir** : l'écriture refusée, avec votre message. Puis `/clear`, et la même demande : elle passe.
 
-Pour `/refactorer`, ajoutez dans l'en-tête `disable-model-invocation: true` : Claude ne doit pas le lancer seul.
+Annulez ensuite les changements : `git restore .`, et supprimez les fichiers de test ajoutés.
 
-Si votre skill a besoin d'un script, mettez-le dans le dossier du skill et appelez-le par `${CLAUDE_SKILL_DIR}`, comme `/verifier` au TP 2.
+## Étape 2 · Un sous-agent en arrière-plan (12 min)
 
-Relancez `claude` et tapez `/`. **Vous devez voir** : votre skill dans la liste.
+**Le besoin.** Mettre la doc à jour demande de relire tout un dossier de code. Vous voulez continuer à travailler pendant ce temps.
 
-## Étape 3 · Essayer (8 min)
+**Pourquoi un sous-agent.** Avec `context: fork`, le skill part dans un sous-agent : la lecture du code se fait dans son contexte, pas dans le vôtre. Avec `background: true`, vous gardez la main ; son résultat arrive dans votre conversation quand il a fini.
 
-### Pour `/documenter`
+**À vous.** Dans l'en-tête de `/documenter` : `context: fork`, `agent`, `background: true`.
 
-Le patch `jour2/tp1-prompts/changement.patch` doit être appliqué (`git diff --stat` montre `src/routes/tickets.ts`). Sinon, depuis la racine du dépôt :
+**Les pièges.**
+
+- **L'agent en lecture seule.** `agent: Explore` ne peut pas écrire : la doc ne serait jamais mise à jour. Prenez `general-purpose`.
+- **Le sous-agent ne voit pas votre conversation.** Tout ce dont il a besoin est dans le skill : l'argument, la liste des fichiers modifiés (`` !`git status --short` ``), les étapes.
+- **Les demandes d'accord** du sous-agent apparaissent dans votre session, avec son nom. Acceptez.
+
+**Essayez.** Il faut un changement de route. Depuis la racine du dépôt :
 
 ```bash
 git apply jour2/tp1-prompts/changement.patch
@@ -91,58 +81,54 @@ Dans Claude :
 /documenter src/routes
 ```
 
-**Vous devez voir** : `docs/API.md` complété pour la nouvelle route, sans réécriture du reste, et une section « À vérifier par un humain ».
+Pendant qu'il tourne, posez une autre question à Claude.
 
-Regardez le diff de la doc : `git diff docs/`. Il doit se relire en deux minutes.
+**Vous devez voir** : le sous-agent dans le panneau sous votre saisie, votre question traitée en même temps, puis son résultat dans la conversation. `git diff docs/` : la nouvelle route documentée.
 
-### Pour `/refactorer`
+## Étape 3 · Une formule qui déclenche le skill (6 min)
 
-Dans une session neuve :
+**Le besoin.** Avant chaque livraison, l'équipe dit « on livre ce soir ». À ce moment-là, la doc doit être à jour.
+
+**Pourquoi `when_to_use`.** La `description` dit ce que fait le skill. `when_to_use` dit quand Claude doit le lancer : les phrases de l'équipe, même sans rapport avec la doc.
+
+**À vous.** Ajoutez à `/documenter` : `when_to_use: Quand on dit « on livre ce soir ».`
+
+**Le piège.** `disable-model-invocation: true` empêche Claude de lancer le skill seul : `when_to_use` n'a alors aucun effet.
+
+**Essayez.** Une session neuve, puis :
 
 ```text
-/refactorer src/services/penalite.ts
+On livre ce soir.
 ```
 
-**Vous devez voir**, dans l'ordre :
+**Vous devez voir** : Claude lance `/documenter`. Retirez `when_to_use`, relancez Claude, même phrase : il ne le lance pas.
 
-1. `npm test` lancé, tout vert.
-2. La couverture de `penalite.ts` mesurée : 78 %, sous le seuil.
-3. Des tests de caractérisation écrits : ils décrivent ce que fait le code aujourd'hui.
-4. Un plan, une ligne par pas. **Claude s'arrête et attend votre accord.** `git status` : `src/` n'a pas bougé.
+## La grille
 
-Répondez « Je valide le plan ». Il applique les pas un par un, `npm test` après chacun, puis fait le bilan.
+- [ ] Pendant `/refactorer`, la modification d'un test existant est refusée, avec votre message.
+- [ ] Les tests de caractérisation, dans un nouveau fichier, passent.
+- [ ] Après `/clear`, modifier un test redevient possible.
+- [ ] La commande du hook utilise `${CLAUDE_PROJECT_DIR}`, pas `${CLAUDE_SKILL_DIR}`.
+- [ ] `/documenter` tourne dans un sous-agent, et vous avez pu poser une autre question pendant ce temps.
+- [ ] L'agent choisi peut écrire.
+- [ ] La nouvelle route est dans `docs/API.md`.
+- [ ] « On livre ce soir » lance `/documenter`, et sans `when_to_use`, non.
 
-À la fin, annulez la refactorisation pour garder un projet propre :
+Une case vide : corrigez, relancez.
 
-```bash
-git restore src/services/penalite.ts
-git status --short
-```
+## La solution
 
-Supprimez les fichiers de test ajoutés (en `??` dans `git status`).
-
-## Étape 4 · Relire (5 min)
-
-Votre voisin ouvre votre `SKILL.md` et répond aux huit questions de `huit-questions.md`. Pour chaque « non », une correction.
-
-Puis la mesure : la même tâche dans deux sessions neuves, une fois avec le skill, une fois en demande libre (« mets la doc de src/routes à jour »). Comparez.
-
-## C'est réussi quand
-
-- Votre skill est relu par quelqu'un d'autre, et corrigé.
-- Vous savez ce qu'il apporte par rapport à une demande libre.
-- Pour `/refactorer` : Claude s'est arrêté sur le plan avant de toucher au code.
+Tout est coché ? Comparez avec `exemple/.claude/skills/` : `refactorer/` avec son script `proteger-tests.mjs`, et `documenter/`.
 
 ## Bon à savoir
 
-- **Les deux « 483 ».** `tickets/483.md` est la recherche par titre. Le ticket 483 de la base (« Arrondi de TVA sur les avoirs ») est un autre ticket, que vous verrez au TP 5.
-- **`git status` plutôt que `git diff main...HEAD`.** La seconde commande ne voit que les commits d'une branche. Tant que vos changements ne sont pas commités, elle ne renvoie rien. Et sur votre forge, la branche principale s'appelle peut-être `master` ou `develop`.
-- **Le hook `Stop` du projet** relance les tests à la fin de chaque réponse. Une refactorisation qui casse un test est arrêtée là.
+- **Le hook `Stop` du projet** relance les tests à chaque fin de réponse (TP 6 de lundi). Une refactorisation qui casse un test est arrêtée là.
+- **`once: true`** retire le hook d'un skill après son premier passage réussi. Ici, il sauterait dès la première écriture autorisée.
+- **Avant de partager un skill** : les huit questions de `huit-questions.md`, par quelqu'un qui ne l'a pas écrit.
 
 ## Sur votre projet
 
 Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
 
-- **Cas de test** : un skill qui lit les critères d'acceptation d'un ticket (« étant donné, quand, alors ») et écrit un cas par critère, dans votre format. Les points encore ouverts vont dans une liste à part, pas dans des cas inventés. Le guide : [`alpha3i/jour2/module2-tp3-skills/cas-de-test/SKILL.md`](../../alpha3i/jour2/module2-tp3-skills/cas-de-test/SKILL.md).
-- **Cahier des charges, spécifique ERP** : un skill qui part de votre gabarit, pose les questions qui manquent, puis écrit. Le guide : [`alpha3i/jour2/module2-tp3-skills/`](../../alpha3i/jour2/module2-tp3-skills/).
-- **Une charte à suivre** : joignez-la comme fichier annexe du skill, plutôt que de la résumer dans `SKILL.md`. Par exemple la charte-cimag19.
+- **Cas de test** : un skill qui lit les critères d'acceptation d'un ticket et écrit un cas par critère. Le guide : [`alpha3i/jour2/module2-tp3-skills/cas-de-test/SKILL.md`](../../alpha3i/jour2/module2-tp3-skills/cas-de-test/SKILL.md). Un hook qui ne vit que le temps du skill peut y refuser l'écriture hors du dossier des cas.
+- **Cahier des charges, spécifique ERP** : le guide est dans [`alpha3i/jour2/module2-tp3-skills/`](../../alpha3i/jour2/module2-tp3-skills/). Le skill peut partir en sous-agent : la lecture du besoin reste hors de votre session.

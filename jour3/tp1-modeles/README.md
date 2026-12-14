@@ -46,6 +46,14 @@ S'il reste des changements d'hier, mettez-les de côté :
 git stash -u
 ```
 
+Installez le skill `/refactorer` du TP 3 d'hier, dans sa version corrigée. Depuis la racine du dépôt :
+
+```bash
+cp -r jour2/tp3-skills-doc-refacto/exemple/.claude/skills/refactorer helpdesk-jours2-3/.claude/skills/
+```
+
+Il porte la méthode (tests verts, filet de caractérisation, petits pas) et son hook refuse toute modification d'un test existant.
+
 Notez le commit de départ, en haut de `fiche-releve.md` :
 
 ```bash
@@ -68,10 +76,10 @@ Dans Claude, dans cet ordre :
 /goal Le ticket tickets/481.md est traité : npm test sort en 0 ; node scripts/couverture.mjs --seuil 80 --dossier src/services sort en 0 ; aucun test existant n'est modifié ; arrêt après 20 tours.
 ```
 
-4. La demande, copiée de `tache.md` :
+4. La demande, copiée de `tache.md`. Elle lance le skill `/refactorer` :
 
 ```text
-Traite le ticket tickets/481.md. Écris d'abord les tests de caractérisation, lance-les, puis refactorise.
+/refactorer src/services/penalite.ts, d'après le ticket tickets/481.md. Le plan est validé d'avance : enchaîne les pas.
 ```
 
 | Élément | Ce qu'il fait |

@@ -4,6 +4,12 @@ description: Refactorise un fichier ou une fonction sans changer son comportemen
 argument-hint: "[fichier ou fonction]"
 disable-model-invocation: true
 effort: high
+hooks:
+  PreToolUse:
+    - matcher: "Edit|Write"
+      hooks:
+        - type: command
+          command: node "${CLAUDE_PROJECT_DIR}/.claude/skills/refactorer/scripts/proteger-tests.mjs"
 ---
 
 # Refactoriser $ARGUMENTS
@@ -18,7 +24,7 @@ Lance `npm test`. S'ils ne passent pas, arrête-toi et dis-le : on ne refactoris
 
 Mesure la couverture de la cible : `node "${CLAUDE_SKILL_DIR}/scripts/couverture.mjs" --seuil 80 --dossier <dossier de la cible>`.
 Sous le seuil, écris d'abord des tests de caractérisation : ils décrivent ce que le code fait aujourd'hui.
-Ne modifie pas les tests existants.
+Écris-les dans un nouveau fichier `tests/<nom>.caracterisation.test.ts`. Ne modifie pas les tests existants.
 
 ## 3. Le plan
 

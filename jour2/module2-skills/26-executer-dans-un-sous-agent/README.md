@@ -1,4 +1,4 @@
-# Slide 23 · Exécuter le skill dans un sous-agent
+# Slide 26 · Exécuter le skill dans un sous-agent
 
 Module 2 · Isoler. Le skill `audit-doc` de la slide, complet.
 

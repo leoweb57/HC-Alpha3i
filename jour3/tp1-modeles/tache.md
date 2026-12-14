@@ -9,5 +9,5 @@
 Puis :
 
 ```text
-Traite le ticket tickets/481.md. Écris d'abord les tests de caractérisation, lance-les, puis refactorise.
+/refactorer src/services/penalite.ts, d'après le ticket tickets/481.md. Le plan est validé d'avance : enchaîne les pas.
 ```

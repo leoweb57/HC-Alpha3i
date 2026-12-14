@@ -12,12 +12,12 @@ Deux sortes de dossiers :
 | Slide | Dossier | Contenu |
 |---|---|---|
 | 9 · Un prompt réutilisable | `module1-prompts/09-prompt-reutilisable/` | Le prompt en fichier, et le script qui le remplit avec le diff |
-| 12 · Baliser | `module1-prompts/12-baliser/` | Contexte, règles, données et exemples en balises |
-| 20 · Des arguments | `module2-skills/20-arguments/` | `/corriger-ticket` avec `arguments` et `disable-model-invocation` |
-| 23 · Dans un sous-agent | `module2-skills/23-executer-dans-un-sous-agent/` | `/audit-doc` avec `context: fork` |
-| 24 à 27 · Fichiers annexes et script | `module2-skills/24-27-fichiers-annexes-et-script/` | `/verifier` complet, avec `couverture.mjs` |
-| 29 · Documentation | `module2-skills/29-skill-de-documentation/` | `/documenter` et son gabarit |
-| 30 · Refactorisation | `module2-skills/30-skill-de-refactorisation/` | `/refactorer` et son script |
+| 13 · Baliser | `module1-prompts/13-baliser/` | Contexte, règles, données et exemples en balises |
+| 19 · Des arguments | `module2-skills/19-arguments/` | `/corriger-ticket` avec `arguments` et `disable-model-invocation` |
+| 26 · Dans un sous-agent | `module2-skills/26-executer-dans-un-sous-agent/` | `/audit-doc` avec `context: fork` |
+| 21 à 23 · Fichiers annexes et script | `module2-skills/21-23-fichiers-annexes-et-script/` | `/verifier` complet, avec `couverture.mjs` |
+| 28 · Documentation | `module2-skills/28-skill-de-documentation/` | `/documenter` et son gabarit |
+| 29 · Refactorisation | `module2-skills/29-skill-de-refactorisation/` | `/refactorer` et son script |
 | 37 à 45 · Plugin et marketplace | `module3-plugins/37-45-plugin-et-marketplace/` | Un catalogue complet, validé par `claude plugin validate` |
 | 53, 54 · Ajouter un serveur MCP | `module4-mcp/53-54-ajouter-un-serveur/` | Les commandes, et le `.mcp.json` équivalent |
 | 59 · Permissions MCP | `module4-mcp/59-permissions-mcp/` | `allow`, `ask`, `deny` sur des outils MCP |

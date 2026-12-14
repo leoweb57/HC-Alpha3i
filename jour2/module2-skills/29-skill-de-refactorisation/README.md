@@ -1,4 +1,4 @@
-# Slide 30 · Un skill de refactorisation
+# Slide 29 · Un skill de refactorisation
 
 Module 2 · Refactorisation. Le skill `/refactorer` du TP 3 de mardi, complet,
 avec le script de couverture qu'il utilise.
