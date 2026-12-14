@@ -1,4 +1,4 @@
-# Slide 60 · Les permissions s'appliquent aussi aux outils MCP
+# Slide 59 · Les permissions s'appliquent aussi aux outils MCP
 
 Module 4 · Encadrer. Les règles du TP 4 : lire passe, créer demande, supprimer
 est impossible.
