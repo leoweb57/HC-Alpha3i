@@ -79,7 +79,7 @@ Relancez `claude` et tapez `/`. **Vous devez voir** : votre skill dans la liste.
 
 ### Pour `/documenter`
 
-Le patch du TP 1 doit être appliqué (`git diff --stat` montre `src/routes/tickets.ts`). Sinon, depuis la racine du dépôt :
+Le patch `jour2/tp1-prompts/changement.patch` doit être appliqué (`git diff --stat` montre `src/routes/tickets.ts`). Sinon, depuis la racine du dépôt :
 
 ```bash
 git apply jour2/tp1-prompts/changement.patch

@@ -117,7 +117,7 @@ Termine par : « N bloquants, M à corriger, P remarques. Je corrige, ou vous co
 
 ## Étape 4 · Essayer (5 min)
 
-Il faut un changement sur un fichier mal couvert. Le patch du TP 1 ne touche que `src/routes/tickets.ts`, couvert à 86 % : il ne donne aucune ligne `ECHEC`. Modifiez aussi `penalite.ts`, couvert à 78 %.
+Il faut un changement sur un fichier mal couvert. Le patch `jour2/tp1-prompts/changement.patch` ne touche que `src/routes/tickets.ts`, couvert à 86 % : il ne donne aucune ligne `ECHEC`. Modifiez aussi `penalite.ts`, couvert à 78 %.
 
 Depuis la racine du dépôt, si le patch n'est pas déjà appliqué :
 

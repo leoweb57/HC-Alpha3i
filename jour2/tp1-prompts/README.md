@@ -1,186 +1,163 @@
-# Jour 2 · TP 1 · Écrire un prompt réutilisable (30 min)
+# Jour 2 · TP 1 · Écrire un bon prompt (30 min)
 
 ## Ce que vous allez faire
 
-Lancer un mauvais prompt, voir ce qu'il donne, le réécrire, et comparer les deux réponses.
+Trois exercices de 10 minutes, sur HelpDesk (`helpdesk-jours2-3/`).
 
-Deux parcours. Choisissez-en un : les étapes ne sont pas les mêmes.
-
-| | Parcours A · Sur HelpDesk | Parcours B · Sur votre projet |
+| Exercice | Ce que vous faites | Ce que vous repérez |
 |---|---|---|
-| Vous partez de | Un prompt de revue fourni, mauvais | Une demande que vous faites vraiment à Claude |
-| Vous apprenez | À diagnostiquer et à réécrire un prompt | À écrire le prompt de votre cas |
-| Vous repartez avec | Deux réponses à comparer, sur un cas dont on connaît les défauts | Un prompt qui devient votre skill au TP 2 |
+| 1. Réécrire un prompt | Vous améliorez un mauvais prompt, puis vous cochez la grille | Ce que chaque règle du module change dans la réponse |
+| 2. Le plugin Karpathy | Vous l'installez, puis vous comparez avec et sans | Comment activer et désactiver un plugin |
+| 3. Un style ASD-STE100 | Vous écrivez un style de réponse, puis vous l'activez | Ce que la norme change dans les réponses |
 
-## Parcours A · Sur HelpDesk
-
-| Étape | Ce que vous faites | Ce que vous vérifiez |
-|---|---|---|
-| 1. Diagnostiquer (5 min) | Vous lancez le prompt de départ sur un diff | Vous notez trois défauts |
-| 2. Réécrire (10 min) | Vous écrivez votre version du prompt | Elle a les six parties de l'anatomie |
-| 3. Comparer (5 min) | Vous lancez votre prompt sur le même diff | Vous listez ce qui a changé |
-| 4. Essayer les consignes (10 min) | Même refactorisation, sans puis avec `consignes.md` | Vous voyez ce que les consignes changent |
-
-### Avant de commencer
-
-Depuis la racine du dépôt :
-
-```bash
-git apply jour2/tp1-prompts/changement.patch
-git diff --stat
-```
-
-**Vous devez voir** : un fichier modifié, `helpdesk-jours2-3/src/routes/tickets.ts`. C'est le changement à relire.
-
-### Étape 1 · Diagnostiquer (5 min)
-
-Ouvrez Claude dans `helpdesk-jours2-3/` :
+Ouvrez Claude dans HelpDesk :
 
 ```bash
 cd helpdesk-jours2-3
 claude
 ```
 
-Collez le prompt de `prompt-de-depart.md`, tel quel :
+## Exercice 1 · Réécrire un prompt (10 min)
+
+### Le besoin
+
+Un commercial prépare le renouvellement d'un contrat premium. Il veut savoir ce que coûte un retard au client, sans lire le code. Le calcul est dans `src/services/penalite.ts`.
+
+### Le prompt de départ
+
+Collez-le tel quel :
 
 ```text
-TU ES UN EXPERT MONDIAL EN REVUE DE CODE !!! Regarde le code et dis-moi si c'est bien.
-IMPORTANT : NE RATE AUCUN BUG. Vérifie ABSOLUMENT TOUT : la sécurité, la performance,
-la lisibilité, les tests, le style, l'architecture. Sois exhaustif mais concis.
-NE JAMAIS inventer de problème. Réponds vite.
+EXPLIQUE-MOI LES PÉNALITÉS !!! Peux-tu essayer de faire quelque chose de complet ? Pense à tout.
 ```
 
 Gardez la réponse : copiez-la dans un fichier, `reponse-1.md` par exemple.
 
-Notez trois défauts du prompt, et ce qu'ils donnent dans la réponse. La grille est en bas de cette page.
+### Réécrivez-le
 
-### Étape 2 · Réécrire (10 min)
+Écrivez votre prompt dans un fichier. Visez une réponse que le commercial peut lire telle quelle. Puis `/clear`, et lancez-le.
 
-Écrivez votre prompt dans un fichier. Six parties, dans cet ordre :
+Recommencez tant que la réponse ne vous convient pas.
 
-| Partie | Ce qu'elle dit |
-|---|---|
-| Le pourquoi | Ce que vous allez faire du résultat : préparer la revue de l'équipe |
-| Le périmètre | Les lignes modifiées seulement. Les règles sont dans `GUIDELINES.md` |
-| Les gravités | Ce qui est bloquant, à corriger, une simple remarque |
-| Trois exemples | Un bon constat, un constat à ne pas faire, un cas limite |
-| Le format | Une ligne par constat : `gravité — fichier:ligne — problème — règle` |
-| Le diff, puis la question | Le diff entre balises `<diff>`, la question en dernier |
+### Cochez la grille
 
-Pour obtenir le diff à coller :
+Une fois la réponse satisfaisante, vérifiez votre prompt :
 
-```bash
-git diff
-```
+- [ ] **Le pourquoi** : à quoi sert la réponse, et pour qui.
+- [ ] **La tâche** : un verbe d'action, un seul objet.
+- [ ] **La matière** : jointe (`@src/services/penalite.ts`), entre balises.
+- [ ] **Le périmètre** : ce qu'il ne doit pas faire, ce qu'il ne doit pas inventer.
+- [ ] **Le format** : ce que vous voulez recevoir, dans quel ordre.
+- [ ] **La fin** : quand la réponse est terminée.
+- [ ] **Des consignes directes** : « Explique », pas « Peux-tu essayer de ».
+- [ ] **Une raison pour chaque règle** : pourquoi il ne doit pas modifier, pourquoi ce format.
+- [ ] **Pas de majuscules ni de « !!! »**.
 
-### Étape 3 · Comparer (5 min)
+Une case vide : ajoutez-la, relancez, comparez.
 
-Dans Claude, tapez `/clear` : la session repart de zéro. Collez votre prompt.
+Une version possible : `exemple/prompt-reecrit.md`.
 
-Mettez les deux réponses côte à côte.
+**Sur votre projet** : prenez à la place une demande que vous faites vraiment à Claude, avec sa matière. Un exemple : [`alpha3i/jour2/module1-tp1-prompts/analyse-ecarts.md`](../../alpha3i/jour2/module1-tp1-prompts/analyse-ecarts.md). Gardez votre prompt : au TP 2, il devient un skill.
 
-**Vous devez voir** : moins de constats, chacun avec un fichier et une ligne, le plus grave d'abord, et une conclusion « commitable ou non ».
+## Exercice 2 · Le plugin Karpathy (10 min)
 
-Si votre prompt ne donne pas ça, comparez-le à `exemple/prompt-reecrit.md`.
+Le plugin [`andrej-karpathy-skills`](https://github.com/forrestchang/andrej-karpathy-skills) contient un skill : les quatre principes de la slide 15.
 
-### Étape 4 · Essayer les consignes (10 min)
+### Installer
 
-Deux sessions neuves. Dans chacune, la même demande sur un autre fichier, `penalite.ts`.
-
-Session 1, `/clear` puis :
+Dans Claude :
 
 ```text
-Refactorise src/services/penalite.ts pour le rendre lisible.
+/plugin marketplace add forrestchang/andrej-karpathy-skills
+/plugin install andrej-karpathy-skills@karpathy-skills
 ```
 
-Notez ce qu'il fait. Puis annulez ses changements, depuis un autre terminal, dans `helpdesk-jours2-3/` :
+**Vous devez voir** : `/andrej-karpathy-skills:karpathy-guidelines` quand vous tapez `/`.
+
+### Comparer, sans puis avec
+
+Session 1, `/clear`, puis :
+
+```text
+Améliore la gestion des erreurs de l'API.
+```
+
+Notez ce qu'il fait. Puis, depuis un autre terminal, dans `helpdesk-jours2-3/` :
 
 ```bash
-git restore src/services/penalite.ts
+git diff --stat
+git restore .
 git status --short
 ```
 
-Supprimez les nouveaux fichiers de test que `git status` affiche en `??`.
+Supprimez les nouveaux fichiers que `git status` affiche en `??`.
 
-Session 2, `/clear` puis : collez le bloc de `consignes.md` (les huit consignes, entre les balises markdown), et la même demande en dessous.
+Session 2, `/clear`, puis la même demande, précédée du skill :
 
-Comparez les deux sessions sur trois points :
+```text
+/andrej-karpathy-skills:karpathy-guidelines Améliore la gestion des erreurs de l'API.
+```
 
-| Point | Ce que vous regardez |
-|---|---|
-| Les fichiers touchés | Combien, et lesquels |
-| Les tests | Écrits avant de modifier le code, ou pas du tout |
-| Le comportement | La priorité normale n'a pas le supplément de 10 %. Claude l'a-t-il corrigé en douce, ou signalé ? |
+Comparez les deux sessions : les hypothèses qu'il énonce, les questions qu'il pose, le nombre de fichiers et de lignes touchés.
 
-Annulez à nouveau ses changements (mêmes commandes). Gardez le patch appliqué : le TP 2 s'en sert.
+Annulez à nouveau ses changements (mêmes commandes).
 
-### C'est réussi quand
+### Désactiver, réactiver
 
-- Vous avez deux réponses de revue côte à côte.
-- Vous savez dire ce que la réécriture a changé : moins de constats inventés, un ordre, des lignes citées.
-- Vous savez dire si les consignes ont changé la refactorisation.
+Dans Claude, `/plugin`, onglet **Installed** : **Espace** active ou désactive le plugin. Ou, depuis le terminal :
 
-## Parcours B · Sur votre projet
+```bash
+claude plugin disable andrej-karpathy-skills@karpathy-skills
+claude plugin enable andrej-karpathy-skills@karpathy-skills
+```
 
-| Étape | Ce que vous faites | Ce que vous vérifiez |
-|---|---|---|
-| 1. Demander comme d'habitude (5 min) | Vous tapez votre demande en deux lignes | Vous gardez la réponse |
-| 2. Écrire le prompt (15 min) | Vous reprenez la demande avec l'anatomie | Il a les cinq parties |
-| 3. Comparer (10 min) | Vous lancez le prompt sur la même matière | Celui qui connaît le dossier juge les deux réponses |
+**Vous devez voir** : plugin désactivé, la commande `/andrej-karpathy-skills:karpathy-guidelines` disparaît.
 
-### Avant de commencer
+## Exercice 3 · Un style ASD-STE100 (10 min)
 
-Choisissez une demande réelle, et sa matière : le document, l'issue, le code. Elle est dans votre dépôt d'exercices, pas dans ce dépôt public. Par exemple :
+Karpathy propose de demander au modèle de répondre en ASD-STE100. Un style de réponse le fait à chaque réponse.
 
-- **Analyse d'écarts** : du besoin d'un client au paramétrage.
-- **Cahier des charges** : à partir d'une demande brute (l'issue #5015, sans nom de client).
-- **AutoTest** : vous avez déjà des prompts. Prenez-en un, `analyse_cdc` par exemple, sur la seule phase d'analyse.
+### Écrire le style
 
-### Étape 1 · Demander comme d'habitude (5 min)
+Créez `.claude/output-styles/asd-ste100.md`, ou demandez à Claude de l'écrire :
 
-Dans une session neuve, tapez la demande en deux lignes, sans réfléchir à la forme. Joignez la matière : `@chemin/du/fichier` dans le prompt.
+```text
+Écris un style de réponse dans .claude/output-styles/asd-ste100.md.
+Il applique au français les règles de rédaction de l'ASD-STE100 : une information par phrase,
+20 mots au plus par phrase de procédure, l'impératif, un mot pour un sens, des étapes numérotées.
+Garde les consignes de développement de Claude Code : keep-coding-instructions: true.
+```
 
-Gardez la réponse.
+Relisez le fichier. Une version possible : `exemple/asd-ste100.md`.
 
-### Étape 2 · Écrire le prompt (15 min)
+### L'activer
 
-Reprenez la même demande. Cinq parties :
+Claude lit les styles au démarrage : quittez (`/exit`), relancez `claude`, puis :
 
-| Partie | Ce qu'elle dit |
-|---|---|
-| Le pourquoi | Ce qui est en jeu : un chiffrage, un devis, une livraison |
-| La tâche | Un verbe d'action, un seul objet |
-| La matière | Jointe et balisée (`<besoin>`, `<parametrage>`), pas décrite |
-| Le périmètre | Ce qu'il ne doit pas faire, ce qu'il ne doit pas inventer |
-| Le format et la fin | Ce que vous voulez recevoir, et quand c'est terminé |
+```text
+/output-style asd-ste100
+```
 
-### Étape 3 · Comparer (10 min)
+### Comparer
 
-`/clear`, même matière, votre prompt. Mettez les deux réponses côte à côte. Si vous avez déjà fait ce travail à la main, comparez aussi avec votre résultat.
+Posez la même question avec le style, puis avec le style par défaut (`/output-style default`) :
 
-### C'est réussi quand
+```text
+Explique comment sont calculées les pénalités de retard.
+```
 
-- Celui qui connaît le dossier a jugé la seconde réponse : ce qui est juste, ce qui est inventé, ce qui manque.
-- Vous savez quelle partie du prompt a fait la différence.
+**Vous devez voir** : avec le style, des étapes numérotées à l'impératif, des phrases courtes, pas de « il semblerait ».
 
-Un exemple, à lire une fois votre prompt écrit : [`alpha3i/jour2/module1-tp1-prompts/analyse-ecarts.md`](../../alpha3i/jour2/module1-tp1-prompts/analyse-ecarts.md).
+Revenez au style par défaut à la fin : `/output-style default`.
 
-Gardez votre prompt : au TP 2, il devient un skill.
+## C'est réussi quand
 
-L'essai des consignes (étape 4 du parcours A) ne se fait pas sur votre projet : il faut un cas dont on connaît le résultat attendu. Vous le verrez à la mise en commun.
-
-## Grille de diagnostic
-
-| Symptôme dans la réponse | Cause probable dans le prompt |
-|---|---|
-| Des généralités (« pensez à tester ») | Pas de périmètre, pas de donnée jointe |
-| Des constats qu'on ne peut pas vérifier | Pas d'exigence de preuve : fichier, ligne, source |
-| Tout est « important » | Pas de définition des gravités |
-| Une forme différente à chaque fois | Pas de format de sortie |
-| Du zèle : il réécrit tout | Des majuscules, des « JAMAIS », des « TOUT » |
+- Votre prompt coche toutes les cases de la grille, et la réponse sert au commercial telle quelle.
+- Vous savez installer, activer et désactiver un plugin.
+- Votre style ASD-STE100 change la forme des réponses.
 
 ## Bon à savoir
 
-- **Le prompt de départ peut donner une bonne réponse.** Le modèle est bon : il trouve souvent les vrais problèmes. La différence est ailleurs : la forme change d'une fois à l'autre, et rien ne dit ce qui est grave.
-- **Les numéros de ligne.** Avec le diff collé, Claude peut compter les lignes depuis l'en-tête du diff et se tromper d'une. Pour des numéros justes : « ouvre le fichier pour citer la ligne ».
-- **L'exemple n'est pas un modèle.** `exemple/prompt-reecrit.md` utilise les gravités et les règles de HelpDesk. Les vôtres seront autres.
+- **Le plugin Karpathy change peu de choses sur HelpDesk.** Son `CLAUDE.md` et ses `GUIDELINES.md` demandent déjà la même discipline. Lors de l'essai du 14 décembre : 4 fichiers touchés dans les deux cas, 40 lignes avec le skill contre 58 sans. La différence est plus nette sur un projet sans consignes.
+- **Le skill ne se charge pas toujours seul.** Claude le charge quand sa description correspond à la tâche. Pour la comparaison, appelez-le explicitement.
+- **Le style ne remplace pas le prompt.** Il fixe la forme de toutes les réponses ; le prompt fixe ce que vous demandez.

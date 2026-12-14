@@ -1,10 +1,9 @@
 # Le prompt de départ
 
-À lancer tel quel, dans une session neuve, après avoir appliqué `changement.patch`.
+À lancer tel quel, dans une session neuve, dans `helpdesk-jours2-3/`.
 
 ```text
-TU ES UN EXPERT MONDIAL EN REVUE DE CODE !!! Regarde le code et dis-moi si c'est bien.
-IMPORTANT : NE RATE AUCUN BUG. Vérifie ABSOLUMENT TOUT : la sécurité, la performance,
-la lisibilité, les tests, le style, l'architecture. Sois exhaustif mais concis.
-NE JAMAIS inventer de problème. Réponds vite.
+EXPLIQUE-MOI LES PÉNALITÉS !!! Peux-tu essayer de faire quelque chose de complet ? Pense à tout.
 ```
+
+Le besoin réel derrière : un commercial prépare le renouvellement d'un contrat premium. Il veut savoir ce que coûte un retard au client, sans lire le code.

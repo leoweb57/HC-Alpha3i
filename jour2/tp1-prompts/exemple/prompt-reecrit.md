@@ -1,55 +1,33 @@
 # Le prompt réécrit
 
+Une version possible. La vôtre peut être différente : vérifiez-la avec la grille du README.
+
 ```text
-Je vais commiter le changement ci-dessous sur HelpDesk. Relis-le avant, pour que la revue
-de l'équipe ne porte que sur le fond : je veux les vrais problèmes, pas une liste de préférences.
+<contexte>
+Notre commercial prépare le renouvellement d'un contrat premium. Il doit savoir ce que coûte
+un retard au client, sans lire le code.
+</contexte>
 
-<perimetre>
-Relis uniquement les lignes modifiées du diff. Ouvre un autre fichier seulement pour comprendre
-une ligne modifiée. Les règles de l'équipe sont dans GUIDELINES.md.
-</perimetre>
+<code>
+@src/services/penalite.ts
+</code>
 
-<gravites>
-- bloquant : un bug, une faille, une règle d'architecture violée (G1 à G4)
-- à corriger : une autre règle de la guideline, une erreur du linter
-- remarque : une amélioration possible. Deux au plus.
-</gravites>
+Explique le calcul des pénalités de retard de ce fichier.
 
-<exemples>
-<exemple>
-Bon constat :
-bloquant — src/routes/agents.ts:14 — le SQL est dans la route — G1
-</exemple>
-<exemple>
-Constat à ne pas faire (préférence, aucune règle) :
-remarque — src/services/tickets.ts:40 — je préférerais un switch
-</exemple>
-<exemple>
-Cas limite : un nom de variable en anglais dans du code technique n'est pas un écart à G9,
-qui ne vise que le vocabulaire du métier.
-</exemple>
-</exemples>
+Décris ce que fait le code aujourd'hui, pas ce qu'il devrait faire : le commercial doit savoir
+ce que le client paiera. Ne modifie aucun fichier.
+Si une règle te semble incohérente, signale-la à la fin, sans la corriger.
 
-<format>
-Une ligne par constat, le plus grave d'abord :
-gravité — fichier:ligne — le problème — la règle
-Si tu n'as rien trouvé dans une gravité, ne l'invente pas. Termine par une phrase : commitable ou non.
-</format>
+Réponds dans cet ordre :
+1. Un tableau : priorité, délai sans pénalité, montant par heure de retard, plafond par ticket.
+2. Les majorations, une ligne chacune.
+3. Le plafond global.
+4. Les incohérences, une ligne chacune.
 
-<diff>
-[coller ici la sortie de git diff]
-</diff>
-
-Quels sont les problèmes de ce diff ?
+Pas d'introduction, pas de conseil, pas de résumé.
 ```
 
-## Ce qui a changé
+## Ce que donnent les deux prompts (essai du 14 décembre)
 
-| Avant | Après |
-|---|---|
-| « Dis-moi si c'est bien » | La raison : préparer la revue de l'équipe |
-| « Vérifie TOUT » | Un périmètre : les lignes modifiées |
-| « NE RATE AUCUN BUG » | Des gravités définies, sans majuscules |
-| Aucun exemple | Trois exemples variés, dont un à ne pas suivre |
-| Aucune forme | Un format, et le droit de ne rien trouver |
-| Le code « regardé » | Le diff joint, la question à la fin |
+- **Le prompt de départ** : une explication longue, écrite pour un développeur (noms de fonctions, numéros de ticket, tests à écrire), qui finit par proposer une refactorisation.
+- **Le prompt réécrit** : un tableau par priorité, les majorations, le plafond global, puis six incohérences. Le commercial peut le lire tel quel.
