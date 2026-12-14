@@ -21,7 +21,7 @@ Deux sortes de dossiers :
 | 35 à 44 · Plugin et marketplace | `module3-plugins/35-44-plugin-et-marketplace/` | Un catalogue complet, validé par `claude plugin validate` |
 | 55, 56 · Ajouter un serveur MCP | `module4-mcp/55-56-ajouter-un-serveur/` | Les commandes, et le `.mcp.json` équivalent |
 | 60 · Permissions MCP | `module4-mcp/60-permissions-mcp/` | `allow`, `ask`, `deny` sur des outils MCP |
-| 62, 63 · Écrire et livrer un serveur | `module4-mcp/62-63-ecrire-et-livrer-un-serveur/` | Le serveur HelpDesk en Node, et l'extrait de `plugin.json` |
+| 62 à 64 · Écrire et livrer un serveur | `module4-mcp/62-64-ecrire-et-livrer-un-serveur/` | Le serveur HelpDesk en Node, son élicitation, et l'extrait de `plugin.json` |
 
 ## Comment s'en servir
 

@@ -138,6 +138,30 @@ serveur.registerTool(
   },
   async (saisie) => {
     try {
+      // L'élicitation : en plein appel, le serveur pose une question à la personne.
+      // Claude Code affiche un formulaire dans le terminal, construit à partir de requestedSchema,
+      // et renvoie la réponse au serveur. Claude ne répond pas à la place de la personne.
+      // À ne pas confondre avec une règle ask : celle-ci, Claude Code la pose avant l'appel ;
+      // l'élicitation, c'est le serveur qui la pose, pendant l'appel, avec ses propres champs.
+      const reponse = await serveur.server.elicitInput({
+        message: `Créer le ticket « ${saisie.titre} » pour ${saisie.client} ?`,
+        requestedSchema: {
+          type: 'object',
+          properties: {
+            priorite: {
+              type: 'string',
+              title: 'Priorité',
+              enum: ['basse', 'normale', 'haute', 'critique'],
+              default: saisie.priorite,
+            },
+          },
+          required: ['priorite'],
+        },
+      });
+      // action : 'accept' (formulaire envoyé), 'decline' (refusé) ou 'cancel' (fermé).
+      if (reponse.action !== 'accept') return texte('Création annulée par la personne. Aucun ticket créé.');
+      saisie = { ...saisie, priorite: reponse.content.priorite };
+
       const t = await api('/tickets', { method: 'POST', body: JSON.stringify(saisie) });
       return texte(`Ticket ${t.id} créé.`);
     } catch (e) {

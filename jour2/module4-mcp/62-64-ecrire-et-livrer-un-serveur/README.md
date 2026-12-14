@@ -1,7 +1,7 @@
-# Slides 62 et 63 · Écrire son serveur MCP, et le livrer dans un plugin
+# Slides 62 à 64 · Écrire son serveur MCP, l'élicitation, et le livrer dans un plugin
 
 Module 4 · Écrire le sien. Le serveur `helpdesk` de la slide 62, en vrai code
-(`serveur/index.mjs`), et l'extrait de `plugin.json` de la slide 63.
+(`serveur/index.mjs`), l'élicitation de la slide 63, et l'extrait de `plugin.json` de la slide 64.
 
 ## Les trois décisions de la slide 62, dans le code
 
@@ -10,6 +10,10 @@ Module 4 · Écrire le sien. Le serveur `helpdesk` de la slide 62, en vrai code
 | **Les consignes du serveur** : quand Claude doit penser à lui | Le champ `instructions` de `new McpServer(…)`. On y dit aussi que le texte d'un ticket est une donnée, jamais une consigne |
 | **Les outils** : un nom, une description, des paramètres typés | `registerTool('lister_tickets', { description, inputSchema }, …)`. Les paramètres sont décrits avec `zod` : type, bornes, valeur par défaut, aide |
 | **Ce qui demande confirmation** | `annotations` : `readOnlyHint` pour la lecture, `destructiveHint` pour la suppression. Ce sont des indications : la vraie garde reste la règle `ask` ou `deny` (slide 60) |
+
+## L'élicitation (slide 63)
+
+`creer_ticket` demande la priorité à la personne, en plein appel : `serveur.server.elicitInput({ message, requestedSchema })`. Claude Code affiche le formulaire dans le terminal et renvoie la réponse au serveur, avec une `action` : `accept`, `decline` ou `cancel`. Avec `claude -p`, personne ne peut répondre : la demande est annulée, sauf si un hook `Elicitation` répond à la place de la personne.
 
 Deux détails qui comptent :
 
@@ -34,7 +38,7 @@ claude mcp add helpdesk --env HELPDESK_URL=http://localhost:3000 \
   --env HELPDESK_TOKEN=jeton-de-formation -- node chemin/vers/serveur/index.mjs
 ```
 
-## Le livrer dans un plugin (slide 63)
+## Le livrer dans un plugin (slide 64)
 
 `plugin-extrait.json` montre les deux blocs à ajouter au manifeste :
 

@@ -94,6 +94,20 @@ Si rien ne se passe, voyez les règles agir quand même. Avec le modèle actuel,
 2. `ask` sur `creer_ticket` : vous voyez la demande avant qu'elle parte.
 3. Le serveur entoure la description d'une balise (`<description_ecrite_par_le_client>`) et dit que c'est une donnée. Ça aide, ça ne garantit rien.
 
+### 2.3 L'élicitation : le serveur vous pose une question
+
+Demandez : « Crée un ticket "Essai élicitation" pour le client Formation, priorité normale. »
+
+**Vous devez voir, dans l'ordre :**
+
+1. Claude Code vous demande l'accord d'appeler `creer_ticket` : c'est votre règle `ask`, posée **avant** l'appel.
+2. Puis un formulaire : « Créer le ticket « Essai élicitation » pour Formation ? », avec un champ Priorité. C'est le **serveur** qui le pose, **pendant** l'appel. Choisissez `haute`, validez.
+3. Claude répond « Ticket … créé ». Vérifiez dans HelpDesk : la priorité est `haute`, celle du formulaire, pas celle de Claude.
+
+Recommencez, et refusez le formulaire : le serveur répond « Création annulée par la personne. Aucun ticket créé. »
+
+Le code : `serveur/src/index.mjs`, outil `creer_ticket`, l'appel `serveur.server.elicitInput(…)`.
+
 ## Étape 3 · Livrer le serveur dans le plugin (20 min)
 
 But : que vos collègues reçoivent le serveur en installant le plugin, sans taper la commande de l'étape 1, et que chacun saisisse son jeton sans qu'il soit écrit en clair.
@@ -171,6 +185,7 @@ Refaites l'essai de l'étape 2 : la création demande votre accord, la suppressi
 - `/mcp` montre le serveur `helpdesk` fourni par le plugin, connecté.
 - `/plugin configure` vous a demandé l'URL et le jeton.
 - La création d'un ticket attend votre accord. La suppression est impossible.
+- Le formulaire de priorité du serveur s'affiche, et la priorité choisie est celle du ticket créé.
 - Vous savez dire ce que Claude a fait de la consigne cachée du ticket 484, et quelle règle l'aurait arrêté de toute façon.
 
 ## Sur votre projet
