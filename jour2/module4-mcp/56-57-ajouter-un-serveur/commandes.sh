@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# Ajouter un serveur MCP : les commandes des slides 55 et 56, à lancer une par une.
+# Ajouter un serveur MCP : les commandes des slides 56 et 57, à lancer une par une.
 
-# ── GitLab : le serveur MCP de votre instance (slide 55) ──────────────────
+# ── GitLab : le serveur MCP de votre instance (slide 56) ──────────────────
 # -s user : pour vous, dans tous vos projets. L'authentification se fait
 # ensuite dans la session, avec /mcp.
 claude mcp add -s user --transport http gitlab https://gitlab.exemple.fr/api/v4/mcp
 
-# ── GitHub : le serveur distant, avec un jeton (slide 55) ─────────────────
+# ── GitHub : le serveur distant, avec un jeton (slide 56) ─────────────────
 # Le jeton est pris dans votre environnement : il n'apparaît pas en clair
 # dans l'historique si vous l'avez exporté avant.
 claude mcp add --transport http github https://api.githubcopilot.com/mcp/ \
   --header "Authorization: Bearer $GITHUB_TOKEN"
 
-# ── Les trois formes (slide 56) ──────────────────────────────────────────
+# ── Les trois formes (slide 57) ──────────────────────────────────────────
 # Un serveur distant
 claude mcp add --transport http notion https://mcp.notion.com/mcp
 
