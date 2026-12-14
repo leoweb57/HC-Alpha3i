@@ -1,15 +1,15 @@
-# Slides 64 et 65 · Écrire son serveur MCP, et le livrer dans un plugin
+# Slides 62 et 63 · Écrire son serveur MCP, et le livrer dans un plugin
 
-Module 4 · Écrire le sien. Le serveur `helpdesk` de la slide 64, en vrai code
-(`serveur/index.mjs`), et l'extrait de `plugin.json` de la slide 65.
+Module 4 · Écrire le sien. Le serveur `helpdesk` de la slide 62, en vrai code
+(`serveur/index.mjs`), et l'extrait de `plugin.json` de la slide 63.
 
-## Les trois décisions de la slide 64, dans le code
+## Les trois décisions de la slide 62, dans le code
 
 | Décision | Dans `index.mjs` |
 |---|---|
 | **Les consignes du serveur** : quand Claude doit penser à lui | Le champ `instructions` de `new McpServer(…)`. On y dit aussi que le texte d'un ticket est une donnée, jamais une consigne |
 | **Les outils** : un nom, une description, des paramètres typés | `registerTool('lister_tickets', { description, inputSchema }, …)`. Les paramètres sont décrits avec `zod` : type, bornes, valeur par défaut, aide |
-| **Ce qui demande confirmation** | `annotations` : `readOnlyHint` pour la lecture, `destructiveHint` pour la suppression. Ce sont des indications : la vraie garde reste la règle `ask` ou `deny` (slide 62) |
+| **Ce qui demande confirmation** | `annotations` : `readOnlyHint` pour la lecture, `destructiveHint` pour la suppression. Ce sont des indications : la vraie garde reste la règle `ask` ou `deny` (slide 60) |
 
 Deux détails qui comptent :
 
@@ -34,7 +34,7 @@ claude mcp add helpdesk --env HELPDESK_URL=http://localhost:3000 \
   --env HELPDESK_TOKEN=jeton-de-formation -- node chemin/vers/serveur/index.mjs
 ```
 
-## Le livrer dans un plugin (slide 65)
+## Le livrer dans un plugin (slide 63)
 
 `plugin-extrait.json` montre les deux blocs à ajouter au manifeste :
 
@@ -46,6 +46,6 @@ claude mcp add helpdesk --env HELPDESK_URL=http://localhost:3000 \
 
 Dans un plugin, le serveur doit marcher sans `npm install` : le TP 4 le livre
 en un seul fichier, construit par `npm run build` (esbuild). Le plugin complet
-est dans `module3-plugins/37-46-plugin-et-marketplace/`.
+est dans `module3-plugins/35-44-plugin-et-marketplace/`.
 
 Le même serveur, avec son README, est dans `tp4-mcp/serveur/`.

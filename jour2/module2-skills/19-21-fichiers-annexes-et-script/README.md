@@ -1,4 +1,4 @@
-# Slides 21 à 23 · Des fichiers annexes et un script
+# Slides 19 à 21 · Des fichiers annexes et un script
 
 Module 2 · Structurer. Le skill `/verifier` complet du TP 2 de mardi, avec ses
 fichiers annexes et son script de couverture.
@@ -20,7 +20,7 @@ fichiers annexes et son script de couverture.
 | Dans un fichier annexe, lié depuis `SKILL.md` | Seulement si Claude l'ouvre |
 | Dans un script | Jamais pour le code : seule la sortie compte |
 
-## Le script de couverture (slide 23)
+## Le script de couverture (slide 21)
 
 `couverture.mjs` lance les tests avec la couverture, puis rend une ligne par
 fichier, au lieu du rapport complet :

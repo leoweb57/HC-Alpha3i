@@ -1,4 +1,4 @@
-# Slides 37 à 46 · Le plugin et son marketplace
+# Slides 35 à 44 · Le plugin et son marketplace
 
 Module 3 · Les plugins. Un dépôt de marketplace complet, prêt à être poussé sur
 votre forge : le catalogue `marketplace.json`, et un plugin qui réunit tout ce
@@ -7,9 +7,9 @@ qu'on a construit lundi et mardi (skills, agent, hooks, serveur MCP).
 Les deux manifestes passent `claude plugin validate` (Claude Code 2.1.345).
 
 ```text
-.claude-plugin/marketplace.json          le catalogue (slide 45)
+.claude-plugin/marketplace.json          le catalogue (slide 43)
 plugins/helpdesk-outils/
-├─ .claude-plugin/plugin.json            le manifeste (slides 38, 44, 65)
+├─ .claude-plugin/plugin.json            le manifeste (slides 36, 42, 63)
 ├─ skills/verifier/ documenter/ refactorer/
 ├─ agents/relecteur.md
 ├─ hooks/hooks.json                      les hooks de lundi, chemins en ${CLAUDE_PLUGIN_ROOT}
@@ -28,8 +28,8 @@ qu'il trouve dans les dossiers standard.
 | `displayName` | Le nom affiché |
 | `version` | Fige la version installée : changez-la pour livrer une mise à jour |
 | `description`, `author`, `keywords` | Pour le catalogue |
-| `userConfig` | Ce que Claude Code demande à l'activation (slide 44) |
-| `mcpServers` | Les serveurs MCP du plugin (slide 65). On peut aussi les mettre dans un `.mcp.json` à la racine du plugin |
+| `userConfig` | Ce que Claude Code demande à l'activation (slide 42) |
+| `mcpServers` | Les serveurs MCP du plugin (slide 63). On peut aussi les mettre dans un `.mcp.json` à la racine du plugin |
 
 Autres champs utiles : `homepage`, `repository`, `license`, `dependencies`
 (plugins requis), `defaultEnabled`, et des chemins (`skills`, `agents`,
@@ -79,7 +79,7 @@ claude plugin marketplace add ./
 claude plugin install helpdesk-outils@alpha3i-outils
 claude plugin list
 
-# Pour l'équipe, une fois le dépôt poussé (slides 45 et 46)
+# Pour l'équipe, une fois le dépôt poussé (slides 43 et 44)
 claude plugin marketplace add https://forge.exemple.fr/outils/plugins.git
 claude plugin install helpdesk-outils@alpha3i-outils
 ```

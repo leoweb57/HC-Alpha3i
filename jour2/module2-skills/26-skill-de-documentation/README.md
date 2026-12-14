@@ -1,4 +1,4 @@
-# Slide 28 · Un skill de documentation
+# Slide 26 · Un skill de documentation
 
 Module 2 · Documentation. Le skill `/documenter` du TP 2 bis de mardi, complet,
 avec son gabarit.

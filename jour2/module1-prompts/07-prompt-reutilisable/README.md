@@ -1,4 +1,4 @@
-# Slide 9 · Anatomie d'un prompt réutilisable
+# Slide 7 · Anatomie d'un prompt réutilisable
 
 Module 1 · Les prompts. Le prompt de la slide, rangé dans un fichier, et un
 script qui le remplit avec le vrai diff.
@@ -23,4 +23,4 @@ script qui le remplit avec le vrai diff.
 ## À essayer
 
 Dans `helpdesk-jours2-3/`, sur une branche qui modifie `penalite.ts` :
-`bash ../jour2/module1-prompts/09-prompt-reutilisable/lancer.sh main`.
+`bash ../jour2/module1-prompts/07-prompt-reutilisable/lancer.sh main`.

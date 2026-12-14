@@ -1,6 +1,6 @@
-# Slide 13 · Baliser : le contexte, les données, les exemples
+# Slide 11 · Baliser : le contexte, les données, les exemples
 
-Module 1 · La structure. Le même besoin que la slide 9, structuré en balises.
+Module 1 · La structure. Le même besoin que la slide 7, structuré en balises.
 
 ## Pourquoi des balises
 
@@ -18,5 +18,5 @@ tout prix.
 
 ## À essayer
 
-Remplacez `{{DIFF}}` par un diff réel (le script de la slide 9 le fait, en
+Remplacez `{{DIFF}}` par un diff réel (le script de la slide 7 le fait, en
 changeant le nom du fichier), et comparez les deux réponses.
