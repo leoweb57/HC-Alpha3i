@@ -1,4 +1,4 @@
-# Jour 2 · TP 3 · Le plugin de l'équipe (60 min)
+# Jour 2 · TP 3 · Le premier plugin, de bout en bout (60 min)
 
 ## Ce que vous allez faire
 
