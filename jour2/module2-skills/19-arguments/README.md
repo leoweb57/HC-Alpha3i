@@ -1,4 +1,4 @@
-# Slide 19 · Avec des arguments, le skill devient un gabarit
+# Slide 19 · Passer des arguments à un skill
 
 Module 2 · Les skills. Le skill `corriger-ticket` de la slide, complet.
 
