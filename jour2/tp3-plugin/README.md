@@ -252,6 +252,8 @@ Gardez `.claude/` de côté jusqu'à l'étape 11.
 - **Écrire dans le dossier du plugin.** Il change à chaque version : tout ce qu'on y écrit est perdu. C'est le rôle du dossier de données.
 - **Une session déjà ouverte.** Elle garde l'ancienne version : `/reload-plugins`, ou relancer Claude.
 
+**À vous de réfléchir.** Vous livrez la 1.0.1 à toute l'équipe. Comment vérifieriez-vous, avant, qu'elle aide toujours Claude, et qu'elle ne fait pas moins bien que la 1.0.0 ? Notez votre idée : la réponse est dans la solution.
+
 ## Étape 11 · Ranger
 
 **À vous.** Depuis `helpdesk-jours2-3/` :
@@ -294,6 +296,15 @@ Tout est coché ? Comparez avec `exemple/`, un marketplace complet : `.claude-pl
 - `plugins/helpdesk-outils/hooks/hooks.json` : les quatre hooks ;
 - `plugins/helpdesk-outils/skills/refactorer/SKILL.md` : le chemin de son hook ;
 - `plugins/helpdesk-outils/skills/parametres/SKILL.md` et `scripts/bonjour.mjs`.
+
+### Évaluer le plugin (étape 10)
+
+Claude Code a une commande pour ça : `claude plugin eval`.
+
+- **Des cas écrits à l'avance**, dans le dossier `evals/` du plugin. Un cas, c'est une demande (`prompt.md`) et ce qu'on attend de la réponse (`graders/`).
+- **Joués deux fois** : avec le plugin, puis sans. Le rapport donne un score pour chaque version, et l'écart entre les deux. Un plugin qui n'aide pas se voit tout de suite.
+- **Pour démarrer** : `claude plugin eval init` pose des questions et écrit les premiers cas avec vous.
+- **À relancer** à chaque nouvelle version, avant de la pousser.
 
 Le marketplace de la solution pointe vers le dossier du plugin, comme à l'étape 4.
 
