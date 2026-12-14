@@ -27,7 +27,7 @@ node scripts/couverture.mjs --seuil 80 --dossier src/services
 
 Code de sortie : 0 tout passe, 1 un fichier est sous le seuil, 2 pas de rapport.
 
-## Étape 1 · Les tests et la couverture (10 min)
+## Étape 1 · Les tests et la couverture
 
 **Le besoin.** `/verifier` doit lancer les tests et dire si un fichier modifié est mal couvert.
 
@@ -47,7 +47,7 @@ Code de sortie : 0 tout passe, 1 un fichier est sous le seuil, 2 pas de rapport.
 - **Le test « réparé ».** Sans consigne, Claude peut modifier un test rouge pour le faire passer. Interdisez-le.
 - **Le rapport complet.** Si Claude ouvre `coverage/`, le script ne sert plus à rien. Dites-lui de recopier la ligne `ECHEC` et de ne pas ouvrir le rapport.
 
-## Étape 2 · Un argument (5 min)
+## Étape 2 · Un argument
 
 **Le besoin.** `/verifier src/services` ne vérifie que ce dossier.
 
@@ -60,7 +60,7 @@ Code de sortie : 0 tout passe, 1 un fichier est sous le seuil, 2 pas de rapport.
 - **Pas d'argument.** `$ARGUMENTS` est alors vide. Dites ce que fait le skill dans ce cas : tout ce qui a changé.
 - **`argument-hint` ne fait rien.** C'est l'aide affichée quand on tape `/verifier`. Le traitement de l'argument est dans le corps.
 
-## Étape 3 · Une annexe (5 min)
+## Étape 3 · Une annexe
 
 **Le besoin.** Le `SKILL.md` tient sur une page.
 
@@ -70,7 +70,7 @@ Code de sortie : 0 tout passe, 1 un fichier est sous le seuil, 2 pas de rapport.
 
 **Le piège.** Une annexe que le `SKILL.md` ne cite pas n'est jamais lue. Écrivez où elle est et quand l'ouvrir : `Suis le format de [format-retours.md](format-retours.md).`
 
-## Étape 4 · Essayer (5 min)
+## Étape 4 · Essayer
 
 Il faut un changement sur un fichier mal couvert. Dans `helpdesk-jours2-3/` :
 

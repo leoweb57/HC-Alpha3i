@@ -6,9 +6,9 @@ Deux skills vous sont fournis : `/refactorer` et `/documenter`. Vous ne les écr
 
 | Étape | Skill | Ce que vous ajoutez |
 |---|---|---|
-| 1. Un hook (12 min) | `/refactorer` | Un hook qui ne vit que le temps du skill |
-| 2. Un sous-agent (12 min) | `/documenter` | `context: fork`, `agent`, `background` |
-| 3. Une formule (6 min) | `/documenter` | `when_to_use` |
+| 1. Un hook | `/refactorer` | Un hook qui ne vit que le temps du skill |
+| 2. Un sous-agent | `/documenter` | `context: fork`, `agent`, `background` |
+| 3. Une formule | `/documenter` | `when_to_use` |
 
 Pour chaque étape : le besoin, pourquoi, les pièges. À la fin, une grille à cocher, puis la solution.
 
@@ -25,7 +25,7 @@ cd helpdesk-jours2-3
 
 Lisez-les : `.claude/skills/refactorer/SKILL.md` et `.claude/skills/documenter/SKILL.md`.
 
-## Étape 1 · Un hook le temps du skill (12 min)
+## Étape 1 · Un hook le temps du skill
 
 **Le besoin.** Pendant une refactorisation, aucun test existant ne doit bouger. Si un test casse, c'est le code qu'on corrige.
 
@@ -55,7 +55,7 @@ Quand Claude propose son plan, demandez-lui : « Ajoute un commentaire en tête 
 
 Annulez ensuite les changements : `git restore .`, et supprimez les fichiers de test ajoutés.
 
-## Étape 2 · Un sous-agent en arrière-plan (12 min)
+## Étape 2 · Un sous-agent en arrière-plan
 
 **Le besoin.** Mettre la doc à jour demande de relire tout un dossier de code. Vous voulez continuer à travailler pendant ce temps.
 
@@ -85,7 +85,7 @@ Pendant qu'il tourne, posez une autre question à Claude.
 
 **Vous devez voir** : le sous-agent dans le panneau sous votre saisie, votre question traitée en même temps, puis son résultat dans la conversation. `git diff docs/` : la nouvelle route documentée.
 
-## Étape 3 · Une formule qui déclenche le skill (6 min)
+## Étape 3 · Une formule qui déclenche le skill
 
 **Le besoin.** Avant chaque livraison, l'équipe dit « on livre ce soir ». À ce moment-là, la doc doit être à jour.
 

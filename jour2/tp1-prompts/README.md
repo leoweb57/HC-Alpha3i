@@ -2,7 +2,7 @@
 
 ## Ce que vous allez faire
 
-Trois exercices de 10 minutes, sur HelpDesk (`helpdesk-jours2-3/`).
+Trois exercices, sur HelpDesk (`helpdesk-jours2-3/`).
 
 | Exercice | Ce que vous faites | Ce que vous repérez |
 |---|---|---|
@@ -17,7 +17,7 @@ cd helpdesk-jours2-3
 claude
 ```
 
-## Exercice 1 · Réécrire un prompt (10 min)
+## Exercice 1 · Réécrire un prompt
 
 ### Le besoin
 
@@ -59,7 +59,7 @@ Une version possible : `exemple/prompt-reecrit.md`.
 
 **Sur votre projet** : prenez à la place une demande que vous faites vraiment à Claude, avec sa matière. Un exemple : [`alpha3i/jour2/module1-tp1-prompts/analyse-ecarts.md`](../../alpha3i/jour2/module1-tp1-prompts/analyse-ecarts.md). Gardez votre prompt : au TP 2, il devient un skill.
 
-## Exercice 2 · Le plugin Karpathy (10 min)
+## Exercice 2 · Le plugin Karpathy
 
 Le plugin [`andrej-karpathy-skills`](https://github.com/forrestchang/andrej-karpathy-skills) contient un skill : les quatre principes de la slide 15.
 
@@ -98,7 +98,7 @@ Améliore la gestion des erreurs de l'API.
 
 Comparez avec la première réponse. Puis annulez ses modifications.
 
-## Exercice 3 · Un style ASD-STE100 (10 min)
+## Exercice 3 · Un style ASD-STE100
 
 Karpathy propose de demander au modèle de répondre en ASD-STE100. Un style de réponse le fait à chaque réponse.
 
