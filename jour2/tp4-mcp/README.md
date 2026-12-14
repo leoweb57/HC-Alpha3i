@@ -146,7 +146,9 @@ claude mcp remove helpdesk
 
 Sinon vous auriez deux serveurs `helpdesk`.
 
-### 3.4 Réinstaller le plugin et saisir les valeurs
+### 3.4 Livrer la version 1.1.0 et saisir les valeurs
+
+Depuis le TP 3, votre marketplace va chercher le plugin dans votre forge. Un changement n'arrive qu'avec une nouvelle version. Dans `outils-equipe/plugins/helpdesk-outils/` : passez `version` à `1.1.0`, puis `git add -A && git commit -m "1.1.0" && git push origin HEAD`.
 
 Au TP 3, vous avez désinstallé le plugin. Depuis `helpdesk-jours2-3/` :
 
@@ -156,7 +158,7 @@ claude plugin install helpdesk-outils@outils-equipe
 
 Puis, dans Claude : `/plugin configure helpdesk-outils@outils-equipe`. L'URL : `http://localhost:3000`. Le jeton : `jeton-de-formation`. Relancez Claude.
 
-Le plugin vient de votre marketplace local : il est lu en place, pas besoin de changer sa version. Le temps de ce TP, `.claude/` reste en place : ses hooks et les mêmes hooks du plugin tournent deux fois. C'est attendu. Désinstallez le plugin à la fin du TP.
+Le temps de ce TP, `.claude/` reste en place : ses hooks et les mêmes hooks du plugin tournent deux fois. C'est attendu. Désinstallez le plugin à la fin du TP.
 
 ### 3.5 Réécrire les trois règles
 
