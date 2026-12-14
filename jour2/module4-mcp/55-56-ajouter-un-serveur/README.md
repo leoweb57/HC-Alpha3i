@@ -1,4 +1,4 @@
-# Slides 54 et 55 · Ajouter et configurer un serveur MCP
+# Slides 55 et 56 · Ajouter et configurer un serveur MCP
 
 Module 4 · Les serveurs MCP. Les commandes des slides (`commandes.sh`), et le
 fichier `.mcp.json` équivalent, à commiter pour l'équipe.

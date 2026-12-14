@@ -9,7 +9,7 @@ Les deux manifestes passent `claude plugin validate` (Claude Code 2.1.345).
 ```text
 .claude-plugin/marketplace.json          le catalogue (slide 45)
 plugins/helpdesk-outils/
-├─ .claude-plugin/plugin.json            le manifeste (slides 38, 44, 63)
+├─ .claude-plugin/plugin.json            le manifeste (slides 38, 44, 64)
 ├─ skills/verifier/ documenter/ refactorer/
 ├─ agents/relecteur.md
 ├─ hooks/hooks.json                      les hooks de lundi, chemins en ${CLAUDE_PLUGIN_ROOT}
@@ -29,7 +29,7 @@ qu'il trouve dans les dossiers standard.
 | `version` | Fige la version installée : changez-la pour livrer une mise à jour |
 | `description`, `author`, `keywords` | Pour le catalogue |
 | `userConfig` | Ce que Claude Code demande à l'activation (slide 44) |
-| `mcpServers` | Les serveurs MCP du plugin (slide 63). On peut aussi les mettre dans un `.mcp.json` à la racine du plugin |
+| `mcpServers` | Les serveurs MCP du plugin (slide 64). On peut aussi les mettre dans un `.mcp.json` à la racine du plugin |
 
 Autres champs utiles : `homepage`, `repository`, `license`, `dependencies`
 (plugins requis), `defaultEnabled`, et des chemins (`skills`, `agents`,
