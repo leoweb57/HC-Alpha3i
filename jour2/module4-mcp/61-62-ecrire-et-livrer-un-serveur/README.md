@@ -44,8 +44,8 @@ claude mcp add helpdesk --env HELPDESK_URL=http://localhost:3000 \
 - `mcpServers` : la commande qui lance le serveur, avec
   `${CLAUDE_PLUGIN_ROOT}` pour le chemin et `${user_config.…}` pour les valeurs.
 
-Dans un plugin, le serveur doit marcher sans `npm install` : le TP 5 le livre
+Dans un plugin, le serveur doit marcher sans `npm install` : le TP 4 le livre
 en un seul fichier, construit par `npm run build` (esbuild). Le plugin complet
 est dans `module3-plugins/37-45-plugin-et-marketplace/`.
 
-Le même serveur, avec son README, est dans `tp5-mcp/serveur/`.
+Le même serveur, avec son README, est dans `tp4-mcp/serveur/`.

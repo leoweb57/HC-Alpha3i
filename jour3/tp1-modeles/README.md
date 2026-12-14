@@ -46,10 +46,10 @@ S'il reste des changements d'hier, mettez-les de côté :
 git stash -u
 ```
 
-Installez le skill `/refactorer` du TP 3 d'hier, dans sa version corrigée. Depuis la racine du dépôt :
+Installez le skill `/refactorer` du TP 2 bis d'hier, dans sa version corrigée. Depuis la racine du dépôt :
 
 ```bash
-cp -r jour2/tp3-skills-doc-refacto/exemple/.claude/skills/refactorer helpdesk-jours2-3/.claude/skills/
+cp -r jour2/tp2bis-skills-doc-refacto/exemple/.claude/skills/refactorer helpdesk-jours2-3/.claude/skills/
 ```
 
 Il porte la méthode (tests verts, filet de caractérisation, petits pas) et son hook refuse toute modification d'un test existant.

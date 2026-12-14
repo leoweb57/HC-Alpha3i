@@ -1,6 +1,6 @@
 # Slide 28 · Un skill de documentation
 
-Module 2 · Documentation. Le skill `/documenter` du TP 3 de mardi, complet,
+Module 2 · Documentation. Le skill `/documenter` du TP 2 bis de mardi, complet,
 avec son gabarit.
 
 | Fichier | Rôle |
@@ -25,4 +25,4 @@ avec son gabarit.
 
 Dans `helpdesk-jours2-3/`, modifiez une route, puis `/documenter src/routes`.
 
-Le même skill se trouve dans `tp3-skills-doc-refacto/exemple/`.
+Le même skill se trouve dans `tp2bis-skills-doc-refacto/exemple/`.

@@ -1,0 +1,20 @@
+{
+  "name": "helpdesk-outils",
+  "description": "Vérification, documentation, refactorisation et relecture pour HelpDesk",
+  "version": "1.0.0",
+  "author": { "name": "Équipe support" },
+  "userConfig": {
+    "equipe": {
+      "type": "string",
+      "title": "Équipe",
+      "description": "Le nom de votre équipe",
+      "default": "Support"
+    },
+    "api_token": {
+      "type": "string",
+      "title": "Jeton de l'API HelpDesk",
+      "description": "Votre jeton personnel",
+      "sensitive": true
+    }
+  }
+}

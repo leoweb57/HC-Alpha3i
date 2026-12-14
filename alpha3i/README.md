@@ -22,9 +22,9 @@ Les mêmes outils que dans les TP sur HelpDesk, tels qu'on les écrirait pour vo
 | Module · TP | Sur HelpDesk | Ici |
 |---|---|---|
 | 1 · TP 1 | Réécrire un prompt | `jour2/module1-tp1-prompts/analyse-ecarts.md` : du besoin d'un client au paramétrage |
-| 2 · TP 2 et 3 | Skills à arguments | `jour2/module2-tp3-skills/` : cas de test depuis des critères d'acceptation, cahier des charges depuis une demande, spécifique ERP |
-| 3 · TP 4 | Le plugin de l'équipe | `jour2/module3-tp4-plugin/plugin-equipe.md` : une skill, deux hooks, votre GitLab, un poste neuf |
-| 4 · TP 5 | Serveur MCP, permissions | `jour2/module4-tp5-mcp/requete-lente/` : un hook qui tient les règles de l'énoncé sur `sqlcmd` (testé sur des commandes simulées) ; `base-de-demonstration.md` |
+| 2 · TP 2 et 2 bis | Skills à arguments | `jour2/module2-tp2bis-skills/` : cas de test depuis des critères d'acceptation, cahier des charges depuis une demande, spécifique ERP |
+| 3 · TP 3 | Le plugin de l'équipe | `jour2/module3-tp3-plugin/plugin-equipe.md` : une skill, deux hooks, votre GitLab, un poste neuf |
+| 4 · TP 4 | Serveur MCP, permissions | `jour2/module4-tp4-mcp/requete-lente/` : un hook qui tient les règles de l'énoncé sur `sqlcmd` (testé sur des commandes simulées) ; `base-de-demonstration.md` |
 
 ### Mercredi
 

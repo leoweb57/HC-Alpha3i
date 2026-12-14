@@ -1,6 +1,6 @@
 # Slide 29 · Un skill de refactorisation
 
-Module 2 · Refactorisation. Le skill `/refactorer` du TP 3 de mardi, complet,
+Module 2 · Refactorisation. Le skill `/refactorer` du TP 2 bis de mardi, complet,
 avec le script de couverture qu'il utilise.
 
 ## L'en-tête de la slide
@@ -25,5 +25,5 @@ avec le script de couverture qu'il utilise.
 
 Dans `helpdesk-jours2-3/`, `/refactorer src/services/penalite.ts`.
 
-Le même skill se trouve dans `tp3-skills-doc-refacto/exemple/` et dans le
-plugin du TP 4.
+Le même skill se trouve dans `tp2bis-skills-doc-refacto/exemple/` et dans le
+plugin du TP 3.

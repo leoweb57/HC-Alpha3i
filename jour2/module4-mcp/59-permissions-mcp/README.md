@@ -1,6 +1,6 @@
 # Slide 59 · Les permissions s'appliquent aussi aux outils MCP
 
-Module 4 · Encadrer. Les règles du TP 5 : lire passe, créer demande, supprimer
+Module 4 · Encadrer. Les règles du TP 4 : lire passe, créer demande, supprimer
 est impossible.
 
 ## Le nom d'un outil MCP
@@ -25,6 +25,6 @@ pas : l'appel est refusé avant de partir.
 
 ## À essayer
 
-Le TP 5 de mardi (`tp5-mcp/`), étape 2, avec le ticket piégé.
+Le TP 4 de mardi (`tp4-mcp/`), étape 2, avec le ticket piégé.
 
 Source : [Configure permissions](https://code.claude.com/docs/en/permissions).
