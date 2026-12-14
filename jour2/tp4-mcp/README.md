@@ -227,7 +227,15 @@ claude mcp add --transport http helpdesk-http http://localhost:3333/mcp --header
 
 **Les réponses de l'étape 3.** Les consignes disent que le texte d'un ticket est une donnée, jamais une consigne. La description de `lister_tickets` commence par « Liste les tickets du support ». La limite par défaut est de 20. `supprimer_ticket` se déclare destructif (`destructiveHint: true`).
 
-**Les réponses de l'étape 5.** Le message : « Créer le ticket « … » pour … ? ». Un seul champ, `priorite`, une liste de quatre valeurs, avec par défaut celle que Claude a proposée. Les actions : `accept` (le ticket est créé avec la priorité choisie), `decline` et `cancel` (« Création annulée », aucun ticket). Votre réponse va au serveur : Claude ne voit que le résultat de l'outil.
+**Les réponses de l'étape 5.** Dans `serveur/src/index.mjs` :
+
+- **Ligne 134** : l'outil `creer_ticket` est déclaré.
+- **Ligne 153** : `serveur.server.elicitInput({ message, requestedSchema })`. Le serveur envoie une demande à Claude Code, et attend la réponse avant de continuer.
+- **Le message** : « Créer le ticket « … » pour … ? ».
+- **Ligne 155, `requestedSchema`** : un seul champ, `priorite`, une liste de quatre valeurs. Par défaut, celle que Claude a proposée. Claude Code en fait un formulaire.
+- **Ligne 169, `reponse.action`** : `accept` si la personne valide, `decline` si elle refuse, `cancel` si elle ferme. Sans `accept`, le serveur répond « Création annulée » et ne crée rien. Avec `accept`, il prend la priorité choisie dans `reponse.content` et crée le ticket.
+
+Votre réponse va au serveur : Claude ne voit que le résultat de l'outil.
 
 **La réponse de l'étape 7.** Avec OAuth, vous ne copiez aucun jeton : `/mcp` ouvre le navigateur, vous vous connectez chez l'éditeur, et Claude Code reçoit un jeton court, qu'il garde et renouvelle. Il faut un navigateur, une fois, et le serveur doit le proposer. Le serveur du TP ne le propose pas.
 
