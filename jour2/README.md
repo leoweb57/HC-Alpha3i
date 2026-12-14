@@ -18,10 +18,10 @@ Deux sortes de dossiers :
 | 21 à 23 · Fichiers annexes et script | `module2-skills/21-23-fichiers-annexes-et-script/` | `/verifier` complet, avec `couverture.mjs` |
 | 28 · Documentation | `module2-skills/28-skill-de-documentation/` | `/documenter` et son gabarit |
 | 29 · Refactorisation | `module2-skills/29-skill-de-refactorisation/` | `/refactorer` et son script |
-| 37 à 45 · Plugin et marketplace | `module3-plugins/37-45-plugin-et-marketplace/` | Un catalogue complet, validé par `claude plugin validate` |
-| 53, 54 · Ajouter un serveur MCP | `module4-mcp/53-54-ajouter-un-serveur/` | Les commandes, et le `.mcp.json` équivalent |
-| 59 · Permissions MCP | `module4-mcp/59-permissions-mcp/` | `allow`, `ask`, `deny` sur des outils MCP |
-| 61, 62 · Écrire et livrer un serveur | `module4-mcp/61-62-ecrire-et-livrer-un-serveur/` | Le serveur HelpDesk en Node, et l'extrait de `plugin.json` |
+| 37 à 46 · Plugin et marketplace | `module3-plugins/37-46-plugin-et-marketplace/` | Un catalogue complet, validé par `claude plugin validate` |
+| 54, 55 · Ajouter un serveur MCP | `module4-mcp/54-55-ajouter-un-serveur/` | Les commandes, et le `.mcp.json` équivalent |
+| 60 · Permissions MCP | `module4-mcp/60-permissions-mcp/` | `allow`, `ask`, `deny` sur des outils MCP |
+| 62, 63 · Écrire et livrer un serveur | `module4-mcp/62-63-ecrire-et-livrer-un-serveur/` | Le serveur HelpDesk en Node, et l'extrait de `plugin.json` |
 
 ## Comment s'en servir
 
