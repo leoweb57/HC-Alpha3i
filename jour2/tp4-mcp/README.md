@@ -175,15 +175,13 @@ Refaites l'essai de l'étape 2 : la création demande votre accord, la suppressi
 
 ## Sur votre projet
 
-La requête lente de myScore, avec la base de démonstration : le guide est dans [`alpha3i/jour2/module4-tp4-mcp/requete-lente/`](../../alpha3i/jour2/module4-tp4-mcp/requete-lente/). Votre code et votre base restent chez vous : ils ne sont pas dans ce dépôt public.
-
 Les mêmes règles s'appliquent à une base de données :
 
 - un compte SQL en lecture seule d'abord : la base refuse l'écriture, quoi que fasse Claude ;
 - une règle `ask` sur l'outil qui exécute le SQL ;
 - une base de démonstration, sans donnée client.
 
-Sans serveur MCP, la ligne de commande (`sqlcmd`) marche aussi, appelée depuis un skill.
+Sans serveur MCP, la ligne de commande (`sqlcmd`) marche aussi, avec le même compte en lecture seule. La règle `ask` de l'outil MCP ne la couvre pas.
 
 ## Pour aller plus loin : modifier le serveur
 
