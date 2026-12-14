@@ -7,7 +7,7 @@ Trois exercices de 10 minutes, sur HelpDesk (`helpdesk-jours2-3/`).
 | Exercice | Ce que vous faites | Ce que vous repérez |
 |---|---|---|
 | 1. Réécrire un prompt | Vous améliorez un mauvais prompt, puis vous cochez la grille | Ce que chaque règle du module change dans la réponse |
-| 2. Le plugin Karpathy | Vous l'installez, puis vous comparez avec et sans | Comment activer et désactiver un plugin |
+| 2. Le plugin Karpathy | Vous l'installez, la même tâche avec puis sans | Comment désactiver un plugin |
 | 3. Un style ASD-STE100 | Vous écrivez un style de réponse, puis vous l'activez | Ce que la norme change dans les réponses |
 
 Ouvrez Claude dans HelpDesk :
@@ -74,44 +74,29 @@ Dans Claude :
 
 **Vous devez voir** : `/andrej-karpathy-skills:karpathy-guidelines` quand vous tapez `/`.
 
-### Comparer, sans puis avec
+### Avec le plugin
 
-Session 1, `/clear`, puis :
+`/clear`, puis :
+
+```text
+Utilise les principes de Karpathy pour améliorer la gestion des erreurs de l'API.
+```
+
+**Vous devez voir** : Claude charge le skill `karpathy-guidelines`, puis travaille. Notez ce qu'il fait.
+
+Annulez ses modifications : `git restore .` dans `helpdesk-jours2-3/`.
+
+### Sans le plugin
+
+Désactivez le plugin : `/plugin`, onglet **Installed**, sélectionnez-le, **Espace**.
+
+`/clear`, puis la même tâche, sans parler de Karpathy :
 
 ```text
 Améliore la gestion des erreurs de l'API.
 ```
 
-Notez ce qu'il fait. Puis, depuis un autre terminal, dans `helpdesk-jours2-3/` :
-
-```bash
-git diff --stat
-git restore .
-git status --short
-```
-
-Supprimez les nouveaux fichiers que `git status` affiche en `??`.
-
-Session 2, `/clear`, puis la même demande, précédée du skill :
-
-```text
-/andrej-karpathy-skills:karpathy-guidelines Améliore la gestion des erreurs de l'API.
-```
-
-Comparez les deux sessions : les hypothèses qu'il énonce, les questions qu'il pose, le nombre de fichiers et de lignes touchés.
-
-Annulez à nouveau ses changements (mêmes commandes).
-
-### Désactiver, réactiver
-
-Dans Claude, `/plugin`, onglet **Installed** : **Espace** active ou désactive le plugin. Ou, depuis le terminal :
-
-```bash
-claude plugin disable andrej-karpathy-skills@karpathy-skills
-claude plugin enable andrej-karpathy-skills@karpathy-skills
-```
-
-**Vous devez voir** : plugin désactivé, la commande `/andrej-karpathy-skills:karpathy-guidelines` disparaît.
+Comparez avec la première réponse. Puis annulez ses modifications.
 
 ## Exercice 3 · Un style ASD-STE100 (10 min)
 
@@ -153,11 +138,10 @@ Revenez au style par défaut à la fin : `/output-style default`.
 ## C'est réussi quand
 
 - Votre prompt coche toutes les cases de la grille, et la réponse sert au commercial telle quelle.
-- Vous savez installer, activer et désactiver un plugin.
+- Vous savez installer et désactiver un plugin.
 - Votre style ASD-STE100 change la forme des réponses.
 
 ## Bon à savoir
 
 - **Le plugin Karpathy change peu de choses sur HelpDesk.** Son `CLAUDE.md` et ses `GUIDELINES.md` demandent déjà la même discipline. Lors de l'essai du 14 décembre : 4 fichiers touchés dans les deux cas, 40 lignes avec le skill contre 58 sans. La différence est plus nette sur un projet sans consignes.
-- **Le skill ne se charge pas toujours seul.** Claude le charge quand sa description correspond à la tâche. Pour la comparaison, appelez-le explicitement.
 - **Le style ne remplace pas le prompt.** Il fixe la forme de toutes les réponses ; le prompt fixe ce que vous demandez.
