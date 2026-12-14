@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "helpdesk-http": {
+      "type": "http",
+      "url": "http://localhost:3333/mcp",
+      "headers": { "Authorization": "Bearer ${MCP_JETON}" }
+    },
+    "helpdesk-http-helper": {
+      "type": "http",
+      "url": "http://localhost:3333/mcp",
+      "headersHelper": "echo '{\"Authorization\": \"Bearer jeton-mcp\"}'"
+    }
+  }
+}
