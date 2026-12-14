@@ -1,4 +1,4 @@
-# Jour 2 · TP 4 · Un serveur MCP de bout en bout (60 min)
+# Jour 2 · TP 4 · Un serveur MCP de bout en bout (90 min)
 
 ## Ce que vous allez faire
 
