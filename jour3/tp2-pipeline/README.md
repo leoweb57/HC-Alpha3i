@@ -121,7 +121,7 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 - Relancez Claude : les agents sont lus au démarrage.
 - Demandez à Claude d'utiliser l'agent `regles` pour le ticket 482.
 - Ouvrez `docs/pipeline/482/SPEC.md`. Le point ouvert est-il tranché et signalé ? Chaque critère a-t-il son cas de test ?
-- Pendant que l'agent travaille, ouvrez `/tasks`, puis Entrée : lisez la consigne que Claude lui a écrite.
+- Pendant que l'agent travaille, ouvrez `/tasks`, puis Entrée : sa transcription. Cherchez la consigne que Claude lui a écrite.
 
 **Les pièges.**
 
@@ -279,7 +279,7 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 - [ ] Le travail est sur une branche, partie d'un dépôt propre.
 - [ ] `regles` n'a pas `Edit`, et signale le point ouvert.
 - [ ] La spec a un cas de test par critère, et le point ouvert est marqué.
-- [ ] Vous avez lu la consigne que Claude a écrite pour un agent (`/tasks`).
+- [ ] Vous avez ouvert la transcription d'un agent (`/tasks`).
 - [ ] `dev` ne touche pas `tests/`, et ne fait rien du hors périmètre.
 - [ ] `conventions-tests` est préchargé par `testeur`, et absent du menu `/`.
 - [ ] `testeur` signale un test rouge sans corriger le code.
