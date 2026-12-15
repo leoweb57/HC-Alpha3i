@@ -121,7 +121,7 @@ Un seuil de couverture est un chiffre : c'est un script qui le lit, pas un modè
 - Sinon, `/goal` relance un tour tant que la condition n'est pas remplie, avec la raison du verdict.
 - L'évaluateur ne lit que la conversation : c'est le résumé affiché à la fin du skill qui rend la condition jugeable.
 
-### Six bornes
+### Cinq bornes
 
 | Borne | Où |
 |---|---|
@@ -129,7 +129,6 @@ Un seuil de couverture est un chiffre : c'est un script qui le lit, pas un modè
 | Des retours comptés | « deux fois au plus », puis arrêt et compte rendu |
 | Une limite de tours | Dans la condition de `/goal` : « arrêt après 25 tours » |
 | Peu d'outils | Le relecteur lit. Aucun agent ne pousse |
-| Un worktree | `claude -w ticket-482` : votre copie de travail reste propre |
 | Une personne | Elle lit la revue, pousse la branche, ouvre la merge request |
 
 ### Le relecteur

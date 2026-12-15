@@ -20,7 +20,7 @@ Claude, à chaque délégation. Vous influencez cette consigne à trois endroits
 
 - **votre demande** : « délègue les tests au testeur, périmètre tests/ seulement » ;
 - **la description de l'agent** (`.claude/agents/testeur.md`) : ce qu'il sait faire ;
-- **le skill qui orchestre** (`/livrer`, slide 44) : « dans chaque délégation,
+- **le skill qui orchestre** (`/livrer`, slide 47) : « dans chaque délégation,
   donne le numéro du ticket et le chemin des fichiers à lire ».
 
 Dans un workflow, le détail de chaque agent, dans `/workflows`, affiche la

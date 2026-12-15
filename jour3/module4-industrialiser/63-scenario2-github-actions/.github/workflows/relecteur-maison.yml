@@ -1,5 +1,5 @@
 # Variante : votre propre relecteur, avec vos consignes (REVIEW.md), en
-# claude -p, sans l'action. La même logique que le job GitLab de la slide 59.
+# claude -p, sans l'action. La même logique que le job GitLab de la slide 62.
 #
 # Secret à créer : ANTHROPIC_API_KEY.
 # Non exécuté : à essayer sur un dépôt de test.
