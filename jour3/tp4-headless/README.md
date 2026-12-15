@@ -142,7 +142,8 @@ Une option à la fois, puis comparez `total_cost_usd`, `duration_ms` et le résu
 | `--disallowedTools "Bash(git push *)"` | Interdire un outil, même s'il serait permis ailleurs |
 | `--permission-mode dontAsk` | Tout ce qui n'est pas autorisé d'avance est refusé, sans question |
 | `--mcp-config serveurs.json` | Les serveurs MCP de cette exécution seulement |
-| `--continue`, `--resume <id>` | Reprendre une exécution précédente, avec son contexte |
+| `claude -p -c "…"` | Répondre à la dernière exécution lancée dans ce dossier : Claude repart de son historique. Utile quand il finit sur une question |
+| `--resume <id>` | Reprendre une exécution précise, par son identifiant (`session_id` dans la sortie JSON) |
 | `--output-format stream-json --verbose` | Suivre l'exécution en direct, message par message |
 | `--no-session-persistence` | Ne pas garder la session sur le disque |
 | `-w essai` | Lancer l'exécution dans un worktree |
@@ -150,7 +151,7 @@ Une option à la fois, puis comparez `total_cost_usd`, `duration_ms` et le résu
 **Ce qui ne marche qu'en interactif.** En `claude -p`, personne ne répond :
 
 - une demande d'autorisation devient un refus ;
-- Claude ne peut pas vous poser de question : il décide, ou il s'arrête ;
+- Claude ne peut pas attendre votre réponse : s'il finit sur une question, la session est terminée. Répondez avec `claude -p -c "…"` ;
 - la publication d'un artefact est désactivée par défaut (voir le bonus suivant).
 
 ## Bonus : publier un artefact depuis claude -p
