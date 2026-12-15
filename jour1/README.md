@@ -1,6 +1,6 @@
 # Jour 1 · Utiliser Claude Code
 
-Le support de la journée : `Claude Code - Jour 1.pptx`.
+Le support de la journée : [`presentation/Claude Code - Jour 1.pptx`](../presentation/).
 
 Deux sortes de dossiers :
 
