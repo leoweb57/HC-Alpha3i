@@ -151,7 +151,25 @@ Une option à la fois, puis comparez `total_cost_usd`, `duration_ms` et le résu
 
 - une demande d'autorisation devient un refus ;
 - Claude ne peut pas vous poser de question : il décide, ou il s'arrête ;
-- la publication d'un artefact est désactivée.
+- la publication d'un artefact est désactivée par défaut (voir le bonus suivant).
+
+## Bonus : publier un artefact depuis claude -p
+
+Par défaut, `claude -p` n'a pas l'outil qui publie un artefact. Une variable d'environnement l'ajoute.
+
+**Il faut :** une connexion à un compte claude.ai (`/login`, abonnement Pro, Max, Team ou Enterprise). Pas une clé API.
+
+```bash
+CLAUDE_CODE_ARTIFACT=1 claude -p "Publie le fichier rapport.html comme artefact, puis donne-moi son lien." \
+  --allowedTools "Artifact Read" < /dev/null
+```
+
+Claude rend le lien `claude.ai/artifact/…`. L'artefact est privé : vous le partagez ensuite depuis claude.ai.
+
+Idée : à la fin du pipeline, publier `docs/pipeline/482/revue.md` en page HTML, pour la personne qui recette.
+
+- Testé le 15 décembre, sur un poste connecté à claude.ai : l'artefact est publié.
+- Non testé : dans une CI, sans `/login`. La piste : un jeton créé par `claude setup-token`, passé en variable de CI.
 
 ## Grille à cocher
 
