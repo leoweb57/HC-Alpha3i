@@ -1,6 +1,6 @@
-# Slide 52 · claude -p : le mode headless
+# Slides 52 et 53 · claude -p : les options
 
-Module 3 · Headless. La commande de la slide, poussée un cran plus loin : la
+Module 3 · Headless. Les options utilisées dans les deux cas concrets des slides 52 et 53, poussées un cran plus loin : la
 réponse est un JSON de forme imposée, et le script décide seul s'il y a un
 problème.
 
@@ -34,7 +34,7 @@ avant de s'en servir.
 ## À essayer
 
 Dans `helpdesk-jours2-3/`, modifiez un service, puis
-`bash ../jour3/module3-headless/52-claude-p-le-mode-headless/revue-structuree.sh`.
+`bash ../jour3/module3-headless/52-53-claude-p-les-options/revue-structuree.sh`.
 Le code de sortie (`echo $?`) dit s'il y a un constat important.
 
 Source : [Run Claude Code programmatically](https://code.claude.com/docs/en/headless).
