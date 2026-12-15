@@ -1,5 +1,7 @@
 # Jour 1 · Utiliser Claude Code
 
+Le support de la journée : `Claude Code - Jour 1.pptx`.
+
 Deux sortes de dossiers :
 
 - **`tpN-…/`** : les travaux pratiques, chacun avec son `README.md` ;
