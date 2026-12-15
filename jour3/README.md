@@ -1,12 +1,24 @@
-# Jour 3 · Orchestrer et industrialiser
+# Jour 3 · Orchestrer
 
-Deux sortes de dossiers :
+| Module | Durée | TP |
+|---|---|---|
+| Retour sur hier | 30 min | |
+| 1 · Le choix du modèle | 40 min | TP 1 · `tp1-modeles/` |
+| 2 · Plusieurs agents en parallèle | 60 min | pas de TP : des démos |
+| 3 · Un premier pipeline d'agents | 90 min, + 30 min après le déjeuner | TP 3 · `tp3-pipeline/` |
+| 4 · Le mode headless | 40 min | TP 4 · `tp4-headless/` |
+| 5 · Atelier : votre solution | 150 min | `atelier/` |
+
+Trois sortes de dossiers :
 
 - **`tpN-…/`** : les travaux pratiques, chacun avec son `README.md` ;
-- **`atelier/`** : la fiche de la discussion du module 6, « Quel workflow pour votre équipe ? » ;
+- **`atelier/`** : la fiche de l'atelier de fin de journée ;
 - **`moduleN-…/`** : les exemples complets des slides. Chaque dossier porte le
   numéro et le titre de la slide, et contient du vrai code, commenté, plus
   complet que la slide.
+
+Hors programme, pour aller plus loin : `annexe-revue-en-ci/` (la revue de code
+sur le poste et en CI).
 
 ## Les exemples, slide par slide
 
@@ -15,13 +27,9 @@ Deux sortes de dossiers :
 | 22 · La consigne d'un sous-agent | `module2-plusieurs-agents/22-consigne-pour-un-sous-agent/` | Les cinq rubriques, remplies |
 | 28 · Équipes d'agents | `module2-plusieurs-agents/28-equipes-d-agents/` | L'activation, et une demande complète |
 | 33 · Le script d'un workflow | `module2-plusieurs-agents/33-script-de-workflow/` | `audit-routes.js` : `agent`, `pipeline`, `phase`, `log`, `args`, avec contre-vérification |
-| 47 · L'agent testeur | `module2-plusieurs-agents/47-un-agent-le-testeur/` | `testeur.md` et le skill qu'il précharge |
-| 47 · /livrer et /goal | `module2-plusieurs-agents/47-livrer-et-condition-de-fin/` | Le chef d'orchestre et la condition de fin |
-| 51 · claude -p, entrées et sorties | `module3-headless/51-claude-p-entrees-et-sorties/` | Une revue en JSON imposé (`--json-schema`), qui décide seule |
-| 61 · Scénario 1 : sur votre poste | `module4-industrialiser/61-scenario1-code-review-sur-votre-poste/` | Toutes les formes de `/code-review` |
-| 63 · Scénario 2 : GitLab CI | `module4-industrialiser/63-scenario2-gitlab-ci/` | `.gitlab-ci.yml` complet, commenté |
-| 64 · Scénario 2 : GitHub Actions | `module4-industrialiser/64-scenario2-github-actions/` | Le plugin officiel, et un relecteur maison |
-| 66 · REVIEW.md | `module4-industrialiser/66-exemple-review-md/` | Les consignes de revue, rubrique par rubrique |
+| 48 · L'agent testeur | `module3-pipeline/48-un-agent-le-testeur/` | `testeur.md` et le skill qu'il précharge |
+| 48 · /livrer et /goal | `module3-pipeline/48-livrer-et-condition-de-fin/` | Le chef d'orchestre et la condition de fin |
+| 52 · claude -p, entrées et sorties | `module4-headless/52-claude-p-entrees-et-sorties/` | Une revue en JSON imposé (`--json-schema`), qui décide seule |
 
 ## Comment s'en servir
 
