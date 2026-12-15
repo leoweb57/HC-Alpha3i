@@ -1,4 +1,4 @@
-# Jour 3 · TP 2 · Un pipeline d'agents, du ticket au code relu (90 min)
+# Jour 3 · TP 2 · Un pipeline d'agents, du ticket au code relu
 
 ## Ce que vous allez faire
 
@@ -40,6 +40,36 @@ Pour chaque étape : le besoin, pourquoi, les pièges. Les formats sont dans les
 | 5 · `relecteur` | Relit le diff | `docs/pipeline/482/revue.md` |
 
 Et le skill `/livrer`, qui les lance dans l'ordre.
+
+```mermaid
+flowchart LR
+    L["/livrer 482<br/>votre session : délègue,<br/>lance le script, compte les retours"]
+
+    R["1 · regles<br/>opus<br/>écrit la spec"]
+    D["2 · dev<br/>sonnet<br/>code la spec"]
+    T["3 · testeur<br/>sonnet<br/>écrit les tests"]
+    C{"4 · script<br/>couverture ≥ 80 % ?"}
+    V["5 · relecteur<br/>opus<br/>relit sans modifier"]
+    F(["résumé affiché<br/>/goal le juge"])
+
+    L -.délègue.-> R & D & T & V
+    L -.lance.-> C
+
+    R -- SPEC.md --> D
+    D -- le diff --> T
+    T -- rapport-tests.md --> C
+    C -- oui --> V
+    C -- "non : 2 fois au plus" --> T
+    V -- "constat important : 1 fois" --> D
+    V -- revue.md --> F
+
+    DOC["agent doc<br/>en parallèle des tests"]:::option
+    D -. si besoin .-> DOC
+
+    classDef option stroke-dasharray: 4 4
+```
+
+Le skill tient le plan. Chaque agent ne connaît que son étape, et ne voit pas votre conversation : il lit les fichiers du précédent.
 
 Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de l'écrire. Dans les deux cas, relisez chaque ligne : c'est vous qui en répondez.
 
@@ -202,7 +232,6 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 - Effacez `docs/pipeline/482/` de l'étape 3 : le pipeline repart de zéro.
 - Relancez Claude, `/clear`, puis `/livrer 482`.
 - Laissez tourner. Ne répondez pas à sa place : s'il s'arrête, lisez pourquoi.
-- Comptez quelques minutes : notre essai a pris 4 minutes, pour environ 1 $ estimé.
 
 **Les pièges.**
 
