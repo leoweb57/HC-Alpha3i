@@ -1,4 +1,4 @@
-# Slide 29 · Workflows : le script que Claude écrit
+# Slide 32 · Workflows : le script que Claude écrit
 
 Module 2 · Plusieurs agents (4/5). Le script de la slide, complet, tel qu'il
 serait gardé dans `.claude/workflows/audit-routes.js`. On ne l'écrit pas : on

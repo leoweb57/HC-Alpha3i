@@ -1,4 +1,4 @@
-# Slide 63 · GitHub Actions : la revue à chaque PR
+# Slide 68 · GitHub Actions : la revue à chaque PR
 
 Module 4 · Scénario 2 · La CI. Deux workflows, à placer dans
 `.github/workflows/` :
@@ -6,7 +6,7 @@ Module 4 · Scénario 2 · La CI. Deux workflows, à placer dans
 | Fichier | Qui fait la revue |
 |---|---|
 | `claude-code-review.yml` | Le plugin officiel `code-review`, par l'action `anthropics/claude-code-action`. C'est l'exemple de la slide, repris de la documentation |
-| `relecteur-maison.yml` | Votre relecteur : `claude -p` avec votre `REVIEW.md`, comme le job GitLab de la slide 62 |
+| `relecteur-maison.yml` | Votre relecteur : `claude -p` avec votre `REVIEW.md`, comme le job GitLab de la slide 67 |
 
 ## Les entrées de l'action
 
@@ -28,6 +28,6 @@ Module 4 · Scénario 2 · La CI. Deux workflows, à placer dans
 - Le plugin saute les brouillons, les PR fermées, celles qui ont déjà un
   commentaire de Claude, et celles qu'il juge sans enjeu.
 - Le plugin officiel suit ses propres étapes : pour vos consignes, la variante
-  maison, ou le service géré Code Review (slide 64) qui lit `REVIEW.md`.
+  maison, ou le service géré Code Review (slide 69) qui lit `REVIEW.md`.
 
 Source : [Claude Code GitHub Actions](https://code.claude.com/docs/en/github-actions).

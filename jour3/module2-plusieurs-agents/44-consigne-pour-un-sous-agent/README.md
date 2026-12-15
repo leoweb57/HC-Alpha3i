@@ -1,4 +1,4 @@
-# Slide 39 · La consigne que Claude rédige pour un sous-agent
+# Slide 44 · La consigne que Claude rédige pour un sous-agent
 
 Module 2 · Déléguer. Un sous-agent ne voit pas votre conversation : il ne
 reçoit que la consigne que Claude lui écrit. `consigne-testeur.md` est une
@@ -20,7 +20,7 @@ Claude, à chaque délégation. Vous influencez cette consigne à trois endroits
 
 - **votre demande** : « délègue les tests au testeur, périmètre tests/ seulement » ;
 - **la description de l'agent** (`.claude/agents/testeur.md`) : ce qu'il sait faire ;
-- **le skill qui orchestre** (`/livrer`, slide 43) : « dans chaque délégation,
+- **le skill qui orchestre** (`/livrer`, slide 48) : « dans chaque délégation,
   donne le numéro du ticket et le chemin des fichiers à lire ».
 
 Dans un workflow, le détail de chaque agent, dans `/workflows`, affiche la

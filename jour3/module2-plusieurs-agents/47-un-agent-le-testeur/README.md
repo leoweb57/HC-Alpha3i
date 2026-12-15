@@ -1,4 +1,4 @@
-# Slide 42 · Un agent, de près : le testeur
+# Slide 47 · Un agent, de près : le testeur
 
 Module 2 · Préparer le TP 2. L'agent `testeur` du pipeline, et le skill
 `conventions-tests` qu'il précharge.

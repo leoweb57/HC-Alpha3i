@@ -1,4 +1,4 @@
-# Slide 25 · Équipes d'agents : un chef, des coéquipiers
+# Slide 27 · Équipes d'agents : un chef, des coéquipiers
 
 Module 2 · Plusieurs agents (3/5). Les deux temps de la slide : activer la
 fonction, puis la demander en langage courant.
