@@ -17,9 +17,6 @@ Trois sortes de dossiers :
   numéro et le titre de la slide, et contient du vrai code, commenté, plus
   complet que la slide.
 
-Hors programme, pour aller plus loin : `annexe-revue-en-ci/` (la revue de code
-sur le poste et en CI).
-
 ## Les exemples, slide par slide
 
 | Slide | Dossier | Contenu |
