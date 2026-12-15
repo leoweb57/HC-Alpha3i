@@ -1,4 +1,4 @@
-# Slide 43 · La consigne que Claude rédige pour un sous-agent
+# Slide 22 · La consigne que Claude rédige pour un sous-agent
 
 Module 2 · Déléguer. Un sous-agent ne voit pas votre conversation : il ne
 reçoit que la consigne que Claude lui écrit. `consigne-testeur.md` est une

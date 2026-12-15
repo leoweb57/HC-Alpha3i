@@ -12,9 +12,9 @@ Deux sortes de dossiers :
 
 | Slide | Dossier | Contenu |
 |---|---|---|
-| 27 · Équipes d'agents | `module2-plusieurs-agents/27-equipes-d-agents/` | L'activation, et une demande complète |
-| 32 · Le script d'un workflow | `module2-plusieurs-agents/32-script-de-workflow/` | `audit-routes.js` : `agent`, `pipeline`, `phase`, `log`, `args`, avec contre-vérification |
-| 43 · La consigne d'un sous-agent | `module2-plusieurs-agents/43-consigne-pour-un-sous-agent/` | Les cinq rubriques, remplies |
+| 22 · La consigne d'un sous-agent | `module2-plusieurs-agents/22-consigne-pour-un-sous-agent/` | Les cinq rubriques, remplies |
+| 28 · Équipes d'agents | `module2-plusieurs-agents/28-equipes-d-agents/` | L'activation, et une demande complète |
+| 33 · Le script d'un workflow | `module2-plusieurs-agents/33-script-de-workflow/` | `audit-routes.js` : `agent`, `pipeline`, `phase`, `log`, `args`, avec contre-vérification |
 | 46 · L'agent testeur | `module2-plusieurs-agents/46-un-agent-le-testeur/` | `testeur.md` et le skill qu'il précharge |
 | 47, 49 · /livrer et /goal | `module2-plusieurs-agents/47-49-livrer-et-condition-de-fin/` | Le chef d'orchestre et la condition de fin |
 | 56 · claude -p | `module3-headless/56-claude-p-le-mode-headless/` | Une revue en JSON imposé (`--json-schema`), qui décide seule |
