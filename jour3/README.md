@@ -14,14 +14,14 @@ Deux sortes de dossiers :
 |---|---|---|
 | 27 · Équipes d'agents | `module2-plusieurs-agents/27-equipes-d-agents/` | L'activation, et une demande complète |
 | 32 · Le script d'un workflow | `module2-plusieurs-agents/32-script-de-workflow/` | `audit-routes.js` : `agent`, `pipeline`, `phase`, `log`, `args`, avec contre-vérification |
-| 44 · La consigne d'un sous-agent | `module2-plusieurs-agents/44-consigne-pour-un-sous-agent/` | Les cinq rubriques, remplies |
-| 47 · L'agent testeur | `module2-plusieurs-agents/47-un-agent-le-testeur/` | `testeur.md` et le skill qu'il précharge |
-| 48, 50 · /livrer et /goal | `module2-plusieurs-agents/48-50-livrer-et-condition-de-fin/` | Le chef d'orchestre et la condition de fin |
-| 57 · claude -p | `module3-headless/57-claude-p-le-mode-headless/` | Une revue en JSON imposé (`--json-schema`), qui décide seule |
-| 65 · Scénario 1 : sur votre poste | `module4-industrialiser/65-scenario1-code-review-sur-votre-poste/` | Toutes les formes de `/code-review` |
-| 67 · Scénario 2 : GitLab CI | `module4-industrialiser/67-scenario2-gitlab-ci/` | `.gitlab-ci.yml` complet, commenté |
-| 68 · Scénario 2 : GitHub Actions | `module4-industrialiser/68-scenario2-github-actions/` | Le plugin officiel, et un relecteur maison |
-| 70 · REVIEW.md | `module4-industrialiser/70-exemple-review-md/` | Les consignes de revue, rubrique par rubrique |
+| 43 · La consigne d'un sous-agent | `module2-plusieurs-agents/43-consigne-pour-un-sous-agent/` | Les cinq rubriques, remplies |
+| 46 · L'agent testeur | `module2-plusieurs-agents/46-un-agent-le-testeur/` | `testeur.md` et le skill qu'il précharge |
+| 47, 49 · /livrer et /goal | `module2-plusieurs-agents/47-49-livrer-et-condition-de-fin/` | Le chef d'orchestre et la condition de fin |
+| 56 · claude -p | `module3-headless/56-claude-p-le-mode-headless/` | Une revue en JSON imposé (`--json-schema`), qui décide seule |
+| 64 · Scénario 1 : sur votre poste | `module4-industrialiser/64-scenario1-code-review-sur-votre-poste/` | Toutes les formes de `/code-review` |
+| 66 · Scénario 2 : GitLab CI | `module4-industrialiser/66-scenario2-gitlab-ci/` | `.gitlab-ci.yml` complet, commenté |
+| 67 · Scénario 2 : GitHub Actions | `module4-industrialiser/67-scenario2-github-actions/` | Le plugin officiel, et un relecteur maison |
+| 69 · REVIEW.md | `module4-industrialiser/69-exemple-review-md/` | Les consignes de revue, rubrique par rubrique |
 
 ## Comment s'en servir
 

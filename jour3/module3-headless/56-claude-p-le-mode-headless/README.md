@@ -1,4 +1,4 @@
-# Slide 57 · claude -p : le mode headless
+# Slide 56 · claude -p : le mode headless
 
 Module 3 · Headless. La commande de la slide, poussée un cran plus loin : la
 réponse est un JSON de forme imposée, et le script décide seul s'il y a un
@@ -34,7 +34,7 @@ avant de s'en servir.
 ## À essayer
 
 Dans `helpdesk-jours2-3/`, modifiez un service, puis
-`bash ../jour3/module3-headless/57-claude-p-le-mode-headless/revue-structuree.sh`.
+`bash ../jour3/module3-headless/56-claude-p-le-mode-headless/revue-structuree.sh`.
 Le code de sortie (`echo $?`) dit s'il y a un constat important.
 
 Source : [Run Claude Code programmatically](https://code.claude.com/docs/en/headless).
