@@ -40,4 +40,4 @@ Il faut `glab` installé et connecté (`glab auth login`) sur votre poste.
 
 `/code-review` suit ses propres étapes. Pour une revue qui suit les vôtres :
 un agent `relecteur` (lundi, module 5) ou la commande `claude -p` du TP 3
-(`tp3-headless/relire.sh`), avec votre `REVIEW.md`.
+(`module3-headless/51-claude-p-entrees-et-sorties/relire.sh`), avec votre `REVIEW.md`.

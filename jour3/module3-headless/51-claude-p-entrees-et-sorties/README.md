@@ -9,7 +9,7 @@ problème.
 | `revue-structuree.sh` | La revue, chaque option commentée, avec `--json-schema` |
 | `REVIEW.md` | Les consignes de revue, passées par `--append-system-prompt-file` |
 
-La version du TP 3 (`tp3-headless/relire.sh`) rend du texte et relève le coût
+La version simple (`relire.sh`, dans ce dossier) rend du texte et relève le coût
 de chaque essai dans un CSV.
 
 ## Texte ou JSON imposé ?

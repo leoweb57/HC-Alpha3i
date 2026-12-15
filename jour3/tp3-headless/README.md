@@ -1,164 +1,158 @@
-# Jour 3 · TP 3 · Le relecteur, en mode headless (20 min)
+# Jour 3 · TP 3 · Le pipeline, lancé par claude -p
 
 ## Ce que vous allez faire
 
-Lancer une revue de code par une commande, sans ouvrir Claude Code, puis changer ses réglages et mesurer ce que chacun change.
+Relancer le pipeline du TP 2 sans ouvrir Claude Code : une commande `claude -p`. Puis lui passer la consigne dans un fichier Markdown, et lui demander une réponse dans une forme imposée.
 
-`claude -p` lance Claude en mode headless, sans personne devant l'écran : il prend une consigne, travaille, rend un résultat et s'arrête. C'est la base d'un script, d'un job de nuit, d'une CI. Écrire un agent dans votre propre code avec l'Agent SDK, c'est jeudi.
+**À la fin**, une commande livre le ticket 482 et rend un JSON court, qu'un script peut lire :
 
-Deux parcours. Choisissez-en un : les étapes ne sont pas les mêmes.
-
-| | Parcours A · Sur HelpDesk | Parcours B · Sur votre projet |
-|---|---|---|
-| Vous partez de | Le relecteur fourni, dans `relire.sh` | Le portage d'une unité Delphi, ou la pré-analyse des issues |
-| Vous lancez | Une commande `claude -p`, avec ses réglages | Une commande `claude -p`, sans personne devant l'écran |
-| Vous repartez avec | Le coût de chaque réglage, dans un fichier | Une exécution bornée, et son coût |
-
-## Parcours A · Sur HelpDesk
-
-| Étape | Ce que vous faites | Ce que vous vérifiez |
-|---|---|---|
-| 1. Préparer (3 min) | Un changement à relire | `git status` montre des fichiers modifiés |
-| 2. Lancer (5 min) | `bash relire.sh` | Une revue s'affiche, une ligne dans `releve.csv` |
-| 3. Régler (10 min) | Un réglage à la fois, en tête du script | Une ligne de plus par essai |
-| 4. Comparer (2 min) | Vous lisez `releve.csv` | Vous savez ce que chaque réglage a changé |
-
-Deux fichiers sont fournis :
-
-- `relire.sh` lance `claude -p` dans `helpdesk-jours2-3/`, avec les consignes de `REVIEW.md` ajoutées au prompt système ;
-- `releve.mjs` lit la sortie JSON, affiche la revue et ajoute une ligne à `releve.csv`.
-
-Pas de clé API à installer : `claude -p` utilise votre connexion habituelle.
-
-### Étape 1 · Préparer (3 min)
-
-Il faut un changement à relire, non commité, dans `helpdesk-jours2-3/`. Depuis la racine du dépôt :
-
-```bash
-git apply jour2/tp1-prompts/changement.patch
+```json
+{ "statut": "livre", "couverture_ok": true, "constats_importants": 0, "a_confirmer": ["…"] }
 ```
 
-Si le patch est déjà appliqué, `git apply` refuse : c'est bon signe, passez.
+Ici, on vous donne les commandes : le but est de comprendre ce que fait chaque option. Tout se passe dans `helpdesk-jours2-3/`, sur la branche du TP 2. Les fichiers d'exemple sont dans `jour3/tp3-headless/exemple/`.
 
-### Étape 2 · Lancer (5 min)
+## Étape 0 · Faire le ménage
 
-Dans `jour3/tp3-headless/` :
+**Le besoin.** Pouvoir relancer `/livrer 482` autant de fois que vous voulez.
 
-```bash
-bash relire.sh
-```
+**Pourquoi.** Après le TP 2, le ticket est déjà livré : le code est là, et `docs/pipeline/482/` aussi. L'agent `regles` le voit et s'arrête avant l'étape 1.
 
-Rien ne s'affiche pendant le travail : `claude -p` rend tout à la fin. Comptez une minute.
-
-**Vous devez voir** : les constats de revue, puis une ligne de relevé : la date, le modèle, `success`, les tours, la durée, le coût.
-
-La même ligne est ajoutée à `releve.csv`.
-
-### Étape 3 · Régler (10 min)
-
-En tête de `relire.sh`, quatre réglages :
+**À vous.** Une fois, gardez vos agents et `/livrer` dans un commit :
 
 ```bash
-MODELE="sonnet"
-OUTILS="Read,Grep,Glob,Bash(git diff *)"
-TOURS_MAX=15
-BUDGET_MAX=0.5   # dollars
+git add .claude && git commit -m "Le pipeline du TP 2"
 ```
 
-Changez-en un seul, relancez. Trois essais :
-
-| Essai | Le changement | Ce que vous regardez |
-|---|---|---|
-| 1 | `MODELE="haiku"` | Le coût, et la qualité des constats |
-| 2 | Retirez `Read,` de `OUTILS` | Claude ne lit plus que le diff : les constats changent-ils ? |
-| 3 | `TOURS_MAX=1` | Le relevé ne dit plus `success` mais `error_max_turns` : le script sort en erreur (`echo $?` affiche 2) |
-
-Remettez la valeur d'origine entre deux essais.
-
-### Étape 4 · Comparer (2 min)
+Puis, avant chaque essai, remettez `src/`, `tests/` et `docs/` à zéro :
 
 ```bash
-cat releve.csv
+bash ../jour3/tp3-headless/exemple/remettre-a-zero.sh
 ```
 
-**Vous devez voir** : une ligne par essai. Pour chacune, dites ce que le réglage a changé dans la revue et dans le coût.
+Le script fait `git restore src tests docs` (annule les modifications), puis `git clean -fd src tests docs` (supprime ce qui a été créé, dont `docs/pipeline/482/`).
 
-### C'est réussi quand
+**Les pièges.**
 
-- Vous avez au moins trois lignes dans `releve.csv`.
-- Vous savez dire ce que chaque réglage a changé.
-- Vous avez vu le script sortir en erreur quand une borne est atteinte, au lieu de rendre une revue tronquée.
+- **`git clean` sans dossier.** Il supprime tout ce qui n'est pas commité, vos agents compris : d'où le commit d'abord.
 
-### Ce que chaque option fait
+## Étape 1 · La commande la plus simple
 
-| Option | Ce qu'elle fait |
+**Le besoin.** Le même pipeline, sans terminal ouvert.
+
+**Pourquoi.** C'est la commande qu'on met ensuite dans un hook Git, un job de CI ou une tâche de nuit.
+
+**À vous.**
+
+```bash
+claude -p "/livrer 482" \
+  --permission-mode acceptEdits \
+  --allowedTools "Bash(npm *) Bash(node *) Bash(git status*) Bash(git diff*)" \
+  --output-format json > livraison.json
+```
+
+| Option | Pourquoi |
 |---|---|
-| `-p "…"` | Une consigne, un résultat, puis Claude s'arrête. Personne ne répond aux questions |
-| `--permission-mode dontAsk` | Ce qui n'est pas autorisé est refusé, sans question |
-| `--allowedTools "…"` | Les outils autorisés sans demander |
-| `--append-system-prompt-file REVIEW.md` | Les consignes de revue, ajoutées au prompt système |
-| `--max-turns`, `--max-budget-usd` | Les bornes de l'exécution |
-| `--output-format json` | Le résultat, l'issue (`success` ou l'erreur), les tours, la durée, le coût |
+| `-p "/livrer 482"` | Une consigne, un résultat, puis il s'arrête. Un skill se lance comme dans le terminal |
+| `--permission-mode acceptEdits` | Les éditions de fichiers sont acceptées : personne n'est là pour répondre |
+| `--allowedTools "…"` | Les seules commandes autorisées d'avance. Le reste est refusé |
+| `--output-format json` | La réponse, avec le coût, la durée, le nombre d'appels |
 
-`claude -p` charge `CLAUDE.md`, les skills et les agents du projet, comme en session. Pour un démarrage nu et plus rapide : `--bare`.
+Ouvrez `livraison.json` : `result`, `total_cost_usd`, `num_turns`.
 
-### Bon à savoir
+**Les pièges.**
 
-- **Le diff relu** : `git diff HEAD -- .`, donc les changements non commités de `helpdesk-jours2-3/` seulement (pas vos essais dans `relire.sh`). Pour relire une branche entière, passez la base en second argument : `bash relire.sh ../../helpdesk-jours2-3 origin/main`.
-- **`releve.csv` et `dernier.json` ne sont pas commités** : ils sont dans `.gitignore`.
-- **Le coût affiché est une estimation**, calculée par Claude Code. Sur abonnement, il ne correspond pas à une facture.
-- **Jeudi**, on écrit un agent avec l'Agent SDK, dans votre propre code.
+- **Ça paraît bloqué.** Rien ne s'affiche avant la fin. Comptez quelques minutes.
+- **Une autorisation manquante.** En `-p`, rien ne vous demande : l'outil est refusé. Si le pipeline s'arrête, lisez `result`.
 
-## Parcours B · Sur votre projet
+## Étape 2 · La consigne dans un fichier
 
-Deux montages, au choix. Ils reposent sur les mêmes réglages que le parcours A : peu d'outils, un mode de permission qui ne demande rien, des bornes, un journal. Ces commandes sont des points de départ : elles n'ont pas été exécutées sur votre code.
+**Le besoin.** Ne plus écrire la consigne dans la commande.
 
-### Cas 1 · Atelog : le portage d'une deuxième unité, par une seule commande
+**Pourquoi.** Un fichier se relit, se versionne, et se change sans toucher au script qui lance `claude -p`.
 
-| Étape | Ce que vous faites | Ce que vous vérifiez |
-|---|---|---|
-| 1. Préparer (5 min) | Les tests DUnitX de `UFonctionsPures.pas`, traduits d'abord | Ils échouent : le code n'existe pas encore |
-| 2. Lancer (10 min) | La commande ci-dessous | `rapport.json` existe |
-| 3. Relever (5 min) | Le coût, les tours, l'issue, vos interventions | L'issue vaut `success` |
+**À vous.** Faites le ménage (étape 0), puis :
 
 ```bash
-claude -p "/portage UFonctionsPures.pas" \
-  --permission-mode dontAsk \
-  --allowedTools "Read,Grep,Glob,Edit,Write,Bash(npm test *),Bash(npx vitest *)" \
-  --max-turns 60 --max-budget-usd 5 \
-  --output-format json > rapport.json
+claude -p \
+  --permission-mode acceptEdits \
+  --allowedTools "Bash(npm *) Bash(node *) Bash(git status*) Bash(git diff*)" \
+  --output-format json < ../jour3/tp3-headless/exemple/livrer-482.md > livraison.json
 ```
 
-| Option | Ce qu'elle fait |
-|---|---|
-| `--permission-mode dontAsk` | Ce qui n'est pas dans `--allowedTools` est refusé, sans question. Personne n'est là pour répondre |
-| `--max-turns 60 --max-budget-usd 5` | Les bornes de l'exécution |
-| `--output-format json` | Le coût, les tours et l'issue, dans `rapport.json` |
+`<` envoie le fichier sur l'entrée standard : il remplace le texte en argument. Ouvrez `exemple/livrer-482.md` : il contient simplement `/livrer 482`.
 
-Les tests DUnitX disent le résultat attendu : traduits d'abord, ils deviennent la preuve. Le hook de lundi les protège ensuite (`alpha3i/jour1/module6-tp6-hooks/portage/`).
+**Les pièges.**
 
-Si l'issue n'est pas `success`, une borne a été atteinte : ne lisez pas le résultat comme un travail fini.
+- **Le texte en argument ET un fichier.** Choisissez l'un ou l'autre.
 
-### Cas 2 · Atelog : la pré-analyse des issues, en headless
+## Étape 3 · Une réponse dans une forme imposée
+
+**Le besoin.** Une réponse courte, toujours de la même forme, qu'un script peut lire.
+
+**Pourquoi.** `result` est du texte libre : un script ne peut pas décider dessus. Avec un schéma JSON, Claude rend exactement les champs demandés.
+
+**À vous.** Ménage, puis :
 
 ```bash
-claude -p "Pré-analyse l'issue décrite dans issues/5020.md. Lis le code, ne lance rien. Écris sorties/5020.md : ce qui est lu dans le code, ce qui est supposé, et la mention « non reproduit »." \
-  --permission-mode dontAsk \
-  --allowedTools "Read,Grep,Glob,Write(sorties/**)" \
-  --max-turns 25 --max-budget-usd 1 \
-  --output-format json >> journal.jsonl
+claude -p \
+  --permission-mode acceptEdits \
+  --allowedTools "Bash(npm *) Bash(node *) Bash(git status*) Bash(git diff*)" \
+  --output-format json \
+  --json-schema "$(cat ../jour3/tp3-headless/exemple/statut.json)" \
+  < ../jour3/tp3-headless/exemple/livrer-482.md > livraison.json
+
+node -e "console.log(require('./livraison.json').structured_output)"
 ```
 
-- **Lecture seule, prouvée** : aucun outil de commande, écriture limitée à `sorties/`. Essayez une consigne qui demande d'écrire ailleurs : elle doit être refusée.
-- **Rien n'est posté sur GitLab** : le jeton n'est pas dans l'environnement du script.
-- **Le texte d'une issue est écrit par quelqu'un d'autre** : c'est une donnée à analyser, pas une consigne à suivre.
+Ouvrez `exemple/statut.json` : quatre champs, et une `description` pour chacun. `--json-schema` prend le schéma en texte, d'où `"$(cat …)"`. La réponse arrive dans `structured_output`.
 
-### C'est réussi quand
+**Les pièges.**
 
-- L'exécution s'arrête seule, dans ses bornes.
-- Vous avez relevé son coût, ses tours, et le nombre de fois où vous êtes intervenu.
+- **Mettre la durée dans le schéma.** Claude ne la connaît pas. La durée et le coût sont déjà dans la sortie : `duration_ms`, `total_cost_usd`.
 
-### Bon à savoir
+## Étape 4 · Jouer avec le schéma
 
-- **AutoTest** est construit sur l'Agent SDK, vu jeudi. Relisez-le déjà avec la grille de ce TP : quels outils par agent, quel mode de permission, quelles bornes, quel coût relevé.
-- **Sur abonnement**, le coût affiché est une estimation. Pour un passage chaque nuit, une clé API par usage permet de suivre la dépense.
+**Le besoin.** Obtenir une autre information, sans toucher au pipeline.
+
+**Pourquoi.** Claude lit les `description` du schéma comme des consignes. Changer une description change ce qu'il met dans le champ.
+
+**À vous.** Copiez `statut.json`, changez-le, relancez l'étape 3. Quelques idées :
+
+- un champ `resume` : « en une phrase, pour un chef de projet, sans jargon » ;
+- un champ `risque`, avec `enum: ["faible", "moyen", "eleve"]` : « le risque de régression si on livre tel quel » ;
+- un champ `fichiers` : « les fichiers modifiés, un par ligne » ;
+- la même description, écrite pour un développeur, puis pour un client.
+
+**Les pièges.**
+
+- **Un schéma trop gros.** Demandez ce que le script utilisera, pas tout.
+- **Un champ dans `required` que Claude ne peut pas remplir.** Il inventera. Gardez `required` pour ce qu'il sait vraiment.
+
+## Grille à cocher
+
+- [ ] Les agents et `/livrer` sont dans un commit.
+- [ ] Le ménage remet `src/`, `tests/` et `docs/` à zéro, sans toucher `.claude/`.
+- [ ] `claude -p "/livrer 482"` livre le ticket sans rien demander.
+- [ ] Vous savez lire le coût dans `livraison.json`.
+- [ ] La consigne vient d'un fichier Markdown.
+- [ ] La réponse respecte le schéma, dans `structured_output`.
+- [ ] Un champ ajouté au schéma, avec sa description, revient rempli.
+
+## Ce que vous devez obtenir
+
+Testé le 15 décembre, avec la solution du TP 2, en une passe, pour environ 1 $ :
+
+```json
+{
+  "statut": "livre",
+  "couverture_ok": true,
+  "constats_importants": 0,
+  "a_confirmer": [
+    "Délai de réouverture : 168 heures glissantes…",
+    "Le retard se calcule depuis cree_le, qui ne change pas…"
+  ]
+}
+```
+
+Les points à confirmer changent d'une exécution à l'autre : c'est normal.

@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": ["statut", "couverture_ok", "constats_importants", "a_confirmer"],
+  "properties": {
+    "statut": {
+      "type": "string",
+      "enum": ["livre", "arrete"],
+      "description": "livre si les six étapes de /livrer sont passées, arrete sinon"
+    },
+    "couverture_ok": {
+      "type": "boolean",
+      "description": "true si le script de couverture est sorti en 0"
+    },
+    "constats_importants": {
+      "type": "integer",
+      "description": "le nombre de constats importants dans revue.md"
+    },
+    "a_confirmer": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "les points « À CONFIRMER » de la spec, une phrase chacun"
+    }
+  }
+}

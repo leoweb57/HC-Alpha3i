@@ -3,7 +3,7 @@
 # Usage, depuis jour3/tp3-headless : bash relire.sh [dossier du projet] [base Git]
 set -u
 ICI="$(cd "$(dirname "$0")" && pwd)"
-PROJET="${1:-$ICI/../../helpdesk-jours2-3}"
+PROJET="${1:-$ICI/../../../helpdesk-jours2-3}"
 BASE="${2:-HEAD}"
 
 # Les réglages à faire varier pendant le TP.
