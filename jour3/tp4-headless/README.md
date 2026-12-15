@@ -155,20 +155,33 @@ Une option à la fois, puis comparez `total_cost_usd`, `duration_ms` et le résu
 
 ## Bonus : publier un artefact depuis claude -p
 
-Par défaut, `claude -p` n'a pas l'outil qui publie un artefact. Une variable d'environnement l'ajoute.
+Par défaut, `claude -p` n'a pas l'outil qui publie un artefact. La variable `CLAUDE_CODE_ARTIFACT=1` l'ajoute.
 
-**Il faut :** une connexion à un compte claude.ai (`/login`, abonnement Pro, Max, Team ou Enterprise). Pas une clé API.
+**À vous.** Dans un dossier vide :
 
 ```bash
-CLAUDE_CODE_ARTIFACT=1 claude -p "Publie le fichier rapport.html comme artefact, puis donne-moi son lien." \
-  --allowedTools "Artifact Read" < /dev/null
+CLAUDE_CODE_ARTIFACT=1 claude -p "Crée une petite page HTML de test, avec un formulaire de retour (nom, note de 1 à 5, commentaire), puis publie-la comme artefact et donne-moi son lien." \
+  --allowedTools "Artifact Write Read" --permission-mode acceptEdits < /dev/null
 ```
 
-Claude rend le lien `claude.ai/artifact/…`. L'artefact est privé : vous le partagez ensuite depuis claude.ai.
+Claude écrit la page, la publie, et rend un lien `claude.ai/artifact/…`. Ouvrez-le : vous retrouvez aussi l'artefact sur claude.ai, dans vos artefacts. Il est privé : vous le partagez ensuite depuis le menu Partager.
 
-Idée : à la fin du pipeline, publier `docs/pipeline/482/revue.md` en page HTML, pour la personne qui recette.
+**Comment ça marche.**
 
-- Testé le 15 décembre, sur un poste connecté à claude.ai : l'artefact est publié.
+- `CLAUDE_CODE_ARTIFACT=1` ajoute les outils `Artifact`, `ArtifactComments` et `ArtifactData`. Sans la variable, ils n'existent pas en `-p`.
+- `Write` écrit la page sur le disque ; `Artifact` la publie.
+- `--permission-mode acceptEdits` : personne n'est là pour accepter l'écriture du fichier.
+
+**Quand ça marche.** Claude Code connecté à un compte claude.ai par `/login` : abonnement Pro, Max, Team ou Enterprise. L'artefact arrive sur ce compte.
+
+**Quand ça ne marche pas.**
+
+- Avec une clé API (`ANTHROPIC_API_KEY` définie), Bedrock ou Vertex : pas d'artefact. Vérifiez qu'aucune clé n'est définie dans votre terminal.
+- Si votre organisation a désactivé les artefacts.
+
+**Idée.** À la fin du pipeline, publier `docs/pipeline/482/revue.md` en page HTML, pour la personne qui recette.
+
+- Testé le 15 décembre, sur un poste connecté à claude.ai : la page avec son formulaire est publiée, pour environ 0,13 $.
 - Non testé : dans une CI, sans `/login`. La piste : un jeton créé par `claude setup-token`, passé en variable de CI.
 
 ## Grille à cocher
