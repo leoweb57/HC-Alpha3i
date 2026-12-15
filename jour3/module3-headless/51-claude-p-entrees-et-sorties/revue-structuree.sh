@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# La revue de la slides 52 et 53, avec une réponse STRUCTURÉE : au lieu d'un texte,
+# La revue de la slide 51, avec une réponse STRUCTURÉE : au lieu d'un texte,
 # Claude rend un JSON de forme imposée (--json-schema). Un script peut alors
 # compter les constats importants et décider, sans relire le texte.
 #

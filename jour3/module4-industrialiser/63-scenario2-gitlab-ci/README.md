@@ -1,4 +1,4 @@
-# Slide 62 · GitLab CI : le job de revue
+# Slide 63 · GitLab CI : le job de revue
 
 Module 4 · Scénario 2 · La CI. Le job de la slide, complet et commenté, dans
 `.gitlab-ci.yml`.

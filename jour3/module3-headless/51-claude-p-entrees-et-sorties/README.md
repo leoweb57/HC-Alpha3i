@@ -1,6 +1,6 @@
-# Slides 52 et 53 · claude -p : les options
+# Slide 51 · claude -p : ce qui entre, ce qui sort
 
-Module 3 · Headless. Les options utilisées dans les deux cas concrets des slides 52 et 53, poussées un cran plus loin : la
+Module 3 · Headless. La sortie structurée de la slide 51, sur un cas réel : la
 réponse est un JSON de forme imposée, et le script décide seul s'il y a un
 problème.
 
@@ -34,7 +34,7 @@ avant de s'en servir.
 ## À essayer
 
 Dans `helpdesk-jours2-3/`, modifiez un service, puis
-`bash ../jour3/module3-headless/52-53-claude-p-les-options/revue-structuree.sh`.
+`bash ../jour3/module3-headless/51-claude-p-entrees-et-sorties/revue-structuree.sh`.
 Le code de sortie (`echo $?`) dit s'il y a un constat important.
 
 Source : [Run Claude Code programmatically](https://code.claude.com/docs/en/headless).
