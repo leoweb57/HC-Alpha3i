@@ -13,33 +13,9 @@ Le ticket : `helpdesk-jours2-3/tickets/482.md`, rouvrir un ticket clos. Sept cri
 - une couverture d'au moins 80 % sur les fichiers modifiés ;
 - une revue faite par un agent qui n'a pas écrit le code.
 
-| Étape | Ce que vous faites |
-|---|---|
-| 1. Préparer | Une branche, le ticket lu, le script de couverture essayé à la main |
-| 2. L'agent `regles` | Il écrit la spec |
-| 3. Essayer un agent seul | La spec du 482, et son point ouvert |
-| 4. L'agent `dev` | Il code la spec, rien d'autre |
-| 5. L'agent `testeur` | Il écrit les tests, avec les conventions de l'équipe |
-| 6. L'agent `relecteur` | Il relit sans pouvoir modifier |
-| 7. Le chef d'orchestre | Le skill `/livrer`, qui enchaîne les agents |
-| 8. Les contrôles | Ce qui décide si on passe à l'étape suivante |
-| 9. Lancer | `/livrer 482`, sans intervenir |
-| 10. La condition de fin | `/goal`, si une passe ne suffit pas |
-| 11. Reprendre une étape | Relancer un seul agent, à partir des fichiers |
-
-Pour chaque étape : le besoin, pourquoi, les pièges. Lisez d'abord « Ce qu'il faut savoir avant de commencer » : tout ce dont vous avez besoin y est. Les formats sont ceux de lundi (agents) et d'hier (skills). À la fin, une grille à cocher, puis la solution.
-
 ## Le pipeline à construire
 
-| Agent · `.claude/agents/` | Ce qu'il fait | Il passe au suivant |
-|---|---|---|
-| 1 · `regles` | Lit le ticket et les règles, écrit la spec | `docs/pipeline/482/SPEC.md` |
-| 2 · `dev` | Implémente la spec | le diff, dans git |
-| 3 · `testeur` | Écrit et lance les tests | `docs/pipeline/482/rapport-tests.md` |
-| 4 · un script, pas un agent | Compare la couverture au seuil | un code de sortie |
-| 5 · `relecteur` | Relit le diff | `docs/pipeline/482/revue.md` |
-
-Et `/livrer`, qui les lance dans l'ordre. `/livrer` est un **skill**, pas un agent : il tourne dans votre session, et c'est lui qui pilote.
+Quatre agents, un script de couverture, et `/livrer`, un skill qui les enchaîne.
 
 ```mermaid
 flowchart LR
@@ -69,78 +45,7 @@ flowchart LR
     classDef option stroke-dasharray: 4 4
 ```
 
-Le skill tient le plan. Chaque agent ne connaît que son étape, et ne voit pas votre conversation : il lit les fichiers du précédent.
-
-Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de l'écrire. Dans les deux cas, relisez chaque ligne : c'est vous qui en répondez.
-
-## Ce qu'il faut savoir avant de commencer
-
-### Le pilote : un skill
-
-- `/livrer` connaît tout le déroulé. Chaque agent ne connaît que son étape.
-- Il ne code pas, ne teste pas, ne relit pas : il délègue, lance les scripts, compte les retours.
-- `disable-model-invocation: true` : c'est vous qui lancez une livraison, pas Claude de sa propre initiative.
-- Un agent démarre dans une conversation vierge : le skill doit tout mettre dans la consigne (le ticket, les chemins des fichiers).
-- C'est une consigne : Claude la suit le plus souvent, sans garantie. Pour un enchaînement garanti à l'identique, il faut un workflow.
-
-### Des fichiers entre les agents, pas des résumés
-
-Chaque agent écrit dans `docs/pipeline/482/`. Un fichier :
-
-- **se relit** : par vous, par l'agent suivant, par la CI ;
-- **survit à `/compact`** : un résumé s'oublie ;
-- **permet de reprendre** : une étape échoue, on la relance seule ;
-- **sert de preuve** : affiché, il permet à `/goal` de juger.
-
-### Un bon agent de pipeline
-
-| Champ | Ce qu'on y met |
-|---|---|
-| `tools` | Le minimum. Le relecteur n'a ni `Edit` ni `Write` sur le code |
-| `model` | `opus` là où l'on décide (la spec, la revue), `sonnet` là où l'on exécute |
-| `maxTurns` | Une borne par agent : un agent qui tourne en rond s'arrête |
-| `skills` | Les skills chargés dès le départ (les conventions de test) |
-| `hooks` | Les hooks de cet agent seulement : un interdit imposé, pas seulement écrit |
-| Le corps | Ce qu'il lit, ce qu'il ne touche pas, ce qu'il rend |
-
-« Ne touche pas à `src/` » est une consigne, pas une garantie. Pour l'imposer : un hook dans l'en-tête de l'agent. Pour le vérifier après coup : `git diff --name-only`.
-
-### Un contrôle : trois façons de l'imposer
-
-| Où | Comment | Ce que ça vaut |
-|---|---|---|
-| Dans une étape du skill | Un script rend un code de sortie ; Claude applique la règle écrite | Suivi, sans garantie |
-| Dans les réglages | Un hook `SubagentStop` ou `Stop` refuse la fin (code 2) tant que le seuil n'est pas atteint | Imposé |
-| Pour la session | `/goal` : après chaque tour, un modèle juge ce que la conversation montre | Jugé |
-
-Un seuil de couverture est un chiffre : c'est un script qui le lit, pas un modèle.
-
-### Le skill et la condition de fin
-
-- Le skill fait **une** passe. Si tout passe, c'est fini.
-- Sinon, `/goal` relance un tour tant que la condition n'est pas remplie, avec la raison du verdict.
-- L'évaluateur ne lit que la conversation : c'est le résumé affiché à la fin du skill qui rend la condition jugeable.
-
-### Cinq bornes
-
-| Borne | Où |
-|---|---|
-| `maxTurns` | Dans l'en-tête de chaque agent |
-| Des retours comptés | « deux fois au plus », puis arrêt et compte rendu |
-| Une limite de tours | Dans la condition de `/goal` : « arrêt après 25 tours » |
-| Peu d'outils | Le relecteur lit. Aucun agent ne pousse |
-| Une personne | Elle lit la revue, pousse la branche, ouvre la merge request |
-
-### Le relecteur
-
-La recette de Code Review, le service de revue d'Anthropic :
-
-1. **Chercher** sous plusieurs angles : logique, sécurité, tests.
-2. **Vérifier** chaque constat, avec une preuve `fichier:ligne`.
-3. **Classer** : important ou détail, sans doublon.
-4. **Publier** peu de constats, pas de remarques de style.
-
-Il travaille dans un contexte neuf, en lecture seule, avec des consignes de revue écrites et un modèle fort.
+Chaque agent ne voit pas votre conversation : il lit les fichiers du précédent, dans `docs/pipeline/482/`. Pour écrire un agent : `/agents`, ou demandez à Claude, puis relisez chaque ligne.
 
 ## Étape 1 · Préparer
 
