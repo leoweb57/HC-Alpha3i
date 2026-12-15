@@ -15,13 +15,13 @@ Deux sortes de dossiers :
 | 22 · La consigne d'un sous-agent | `module2-plusieurs-agents/22-consigne-pour-un-sous-agent/` | Les cinq rubriques, remplies |
 | 28 · Équipes d'agents | `module2-plusieurs-agents/28-equipes-d-agents/` | L'activation, et une demande complète |
 | 33 · Le script d'un workflow | `module2-plusieurs-agents/33-script-de-workflow/` | `audit-routes.js` : `agent`, `pipeline`, `phase`, `log`, `args`, avec contre-vérification |
-| 46 · L'agent testeur | `module2-plusieurs-agents/46-un-agent-le-testeur/` | `testeur.md` et le skill qu'il précharge |
-| 47, 49 · /livrer et /goal | `module2-plusieurs-agents/47-49-livrer-et-condition-de-fin/` | Le chef d'orchestre et la condition de fin |
-| 56 · claude -p | `module3-headless/56-claude-p-le-mode-headless/` | Une revue en JSON imposé (`--json-schema`), qui décide seule |
-| 64 · Scénario 1 : sur votre poste | `module4-industrialiser/64-scenario1-code-review-sur-votre-poste/` | Toutes les formes de `/code-review` |
-| 66 · Scénario 2 : GitLab CI | `module4-industrialiser/66-scenario2-gitlab-ci/` | `.gitlab-ci.yml` complet, commenté |
-| 67 · Scénario 2 : GitHub Actions | `module4-industrialiser/67-scenario2-github-actions/` | Le plugin officiel, et un relecteur maison |
-| 69 · REVIEW.md | `module4-industrialiser/69-exemple-review-md/` | Les consignes de revue, rubrique par rubrique |
+| 44 · L'agent testeur | `module2-plusieurs-agents/44-un-agent-le-testeur/` | `testeur.md` et le skill qu'il précharge |
+| 44 · /livrer et /goal | `module2-plusieurs-agents/44-livrer-et-condition-de-fin/` | Le chef d'orchestre et la condition de fin |
+| 49 · claude -p | `module3-headless/49-claude-p-le-mode-headless/` | Une revue en JSON imposé (`--json-schema`), qui décide seule |
+| 57 · Scénario 1 : sur votre poste | `module4-industrialiser/57-scenario1-code-review-sur-votre-poste/` | Toutes les formes de `/code-review` |
+| 59 · Scénario 2 : GitLab CI | `module4-industrialiser/59-scenario2-gitlab-ci/` | `.gitlab-ci.yml` complet, commenté |
+| 60 · Scénario 2 : GitHub Actions | `module4-industrialiser/60-scenario2-github-actions/` | Le plugin officiel, et un relecteur maison |
+| 62 · REVIEW.md | `module4-industrialiser/62-exemple-review-md/` | Les consignes de revue, rubrique par rubrique |
 
 ## Comment s'en servir
 

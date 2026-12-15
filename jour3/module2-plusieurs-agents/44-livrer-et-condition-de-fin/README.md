@@ -1,7 +1,7 @@
-# Slides 47 et 49 · Le chef d'orchestre, et la condition de fin
+# Slide 44 · Le chef d'orchestre, et la condition de fin
 
 Module 2 · Préparer le TP 2. Le skill `/livrer` qui enchaîne les agents
-(slide 47), et la condition de fin qu'on lui donne avec `/goal` (slide 49).
+(slide 44), et la condition de fin qu'on lui donne avec `/goal`.
 
 ## `/livrer` : un skill, pas un agent
 

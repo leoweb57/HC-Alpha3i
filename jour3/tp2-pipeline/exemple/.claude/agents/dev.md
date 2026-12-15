@@ -4,6 +4,13 @@ description: Implémente une spec du pipeline, rien d'autre. Deuxième étape de
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
 maxTurns: 40
+hooks:
+  PreToolUse:
+    - matcher: "Edit|Write"
+      hooks:
+        - type: command
+          command: node
+          args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-dossier.mjs", "tests/"]
 ---
 
 Tu implémentes la spec indiquée, et rien d'autre.

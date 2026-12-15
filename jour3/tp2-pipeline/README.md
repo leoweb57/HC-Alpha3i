@@ -27,7 +27,7 @@ Le ticket : `helpdesk-jours2-3/tickets/482.md`, rouvrir un ticket clos. Sept cri
 | 10. La condition de fin | `/goal`, si une passe ne suffit pas |
 | 11. Reprendre une étape | Relancer un seul agent, à partir des fichiers |
 
-Pour chaque étape : le besoin, pourquoi, les pièges. Les formats sont dans les slides du module 2, et dans ce que vous avez écrit lundi (agents) et hier (skills). À la fin, une grille à cocher, puis la solution.
+Pour chaque étape : le besoin, pourquoi, les pièges. Lisez d'abord « Ce qu'il faut savoir avant de commencer » : tout ce dont vous avez besoin y est. Les formats sont ceux de lundi (agents) et d'hier (skills). À la fin, une grille à cocher, puis la solution.
 
 ## Le pipeline à construire
 
@@ -39,11 +39,11 @@ Pour chaque étape : le besoin, pourquoi, les pièges. Les formats sont dans les
 | 4 · un script, pas un agent | Compare la couverture au seuil | un code de sortie |
 | 5 · `relecteur` | Relit le diff | `docs/pipeline/482/revue.md` |
 
-Et le skill `/livrer`, qui les lance dans l'ordre.
+Et `/livrer`, qui les lance dans l'ordre. `/livrer` est un **skill**, pas un agent : il tourne dans votre session, et c'est lui qui pilote.
 
 ```mermaid
 flowchart LR
-    L["/livrer 482<br/>votre session : délègue,<br/>lance le script, compte les retours"]
+    L["/livrer 482 · un skill<br/>dans votre session : délègue,<br/>lance le script, compte les retours"]
 
     R["1 · regles<br/>opus<br/>écrit la spec"]
     D["2 · dev<br/>sonnet<br/>code la spec"]
@@ -72,6 +72,76 @@ flowchart LR
 Le skill tient le plan. Chaque agent ne connaît que son étape, et ne voit pas votre conversation : il lit les fichiers du précédent.
 
 Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de l'écrire. Dans les deux cas, relisez chaque ligne : c'est vous qui en répondez.
+
+## Ce qu'il faut savoir avant de commencer
+
+### Le pilote : un skill
+
+- `/livrer` connaît tout le déroulé. Chaque agent ne connaît que son étape.
+- Il ne code pas, ne teste pas, ne relit pas : il délègue, lance les scripts, compte les retours.
+- `disable-model-invocation: true` : c'est vous qui lancez une livraison, pas Claude de sa propre initiative.
+- Un agent démarre dans une conversation vierge : le skill doit tout mettre dans la consigne (le ticket, les chemins des fichiers).
+- C'est une consigne : Claude la suit le plus souvent, sans garantie. Pour un enchaînement garanti à l'identique, il faut un workflow.
+
+### Des fichiers entre les agents, pas des résumés
+
+Chaque agent écrit dans `docs/pipeline/482/`. Un fichier :
+
+- **se relit** : par vous, par l'agent suivant, par la CI ;
+- **survit à `/compact`** : un résumé s'oublie ;
+- **permet de reprendre** : une étape échoue, on la relance seule ;
+- **sert de preuve** : affiché, il permet à `/goal` de juger.
+
+### Un bon agent de pipeline
+
+| Champ | Ce qu'on y met |
+|---|---|
+| `tools` | Le minimum. Le relecteur n'a ni `Edit` ni `Write` sur le code |
+| `model` | `opus` là où l'on décide (la spec, la revue), `sonnet` là où l'on exécute |
+| `maxTurns` | Une borne par agent : un agent qui tourne en rond s'arrête |
+| `skills` | Les skills chargés dès le départ (les conventions de test) |
+| `hooks` | Les hooks de cet agent seulement : un interdit imposé, pas seulement écrit |
+| Le corps | Ce qu'il lit, ce qu'il ne touche pas, ce qu'il rend |
+
+« Ne touche pas à `src/` » est une consigne, pas une garantie. Pour l'imposer : un hook dans l'en-tête de l'agent. Pour le vérifier après coup : `git diff --name-only`.
+
+### Un contrôle : trois façons de l'imposer
+
+| Où | Comment | Ce que ça vaut |
+|---|---|---|
+| Dans une étape du skill | Un script rend un code de sortie ; Claude applique la règle écrite | Suivi, sans garantie |
+| Dans les réglages | Un hook `SubagentStop` ou `Stop` refuse la fin (code 2) tant que le seuil n'est pas atteint | Imposé |
+| Pour la session | `/goal` : après chaque tour, un modèle juge ce que la conversation montre | Jugé |
+
+Un seuil de couverture est un chiffre : c'est un script qui le lit, pas un modèle.
+
+### Le skill et la condition de fin
+
+- Le skill fait **une** passe. Si tout passe, c'est fini.
+- Sinon, `/goal` relance un tour tant que la condition n'est pas remplie, avec la raison du verdict.
+- L'évaluateur ne lit que la conversation : c'est le résumé affiché à la fin du skill qui rend la condition jugeable.
+
+### Six bornes
+
+| Borne | Où |
+|---|---|
+| `maxTurns` | Dans l'en-tête de chaque agent |
+| Des retours comptés | « deux fois au plus », puis arrêt et compte rendu |
+| Une limite de tours | Dans la condition de `/goal` : « arrêt après 25 tours » |
+| Peu d'outils | Le relecteur lit. Aucun agent ne pousse |
+| Un worktree | `claude -w ticket-482` : votre copie de travail reste propre |
+| Une personne | Elle lit la revue, pousse la branche, ouvre la merge request |
+
+### Le relecteur
+
+La recette de Code Review, le service de revue d'Anthropic :
+
+1. **Chercher** sous plusieurs angles : logique, sécurité, tests.
+2. **Vérifier** chaque constat, avec une preuve `fichier:ligne`.
+3. **Classer** : important ou détail, sans doublon.
+4. **Publier** peu de constats, pas de remarques de style.
+
+Il travaille dans un contexte neuf, en lecture seule, avec des consignes de revue écrites et un modèle fort.
 
 ## Étape 1 · Préparer
 
@@ -103,6 +173,8 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 - Une borne : combien de tours au plus ?
 - Ce qu'il fait d'un point ouvert du ticket.
 - Ce qu'il fait si le ticket se contredit.
+
+**Indice.** Cinq champs suffisent dans l'en-tête : `name`, `description`, `tools`, `model`, `maxTurns`. Pas de hook : sans `Edit`, il ne peut pas modifier le code.
 
 **Les pièges.**
 
@@ -141,10 +213,14 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 - Ce qu'il lance pour vérifier son code, sans les tests.
 - Ce qu'il fait quand on lui renvoie un constat de revue ou un test rouge.
 - Ce qu'il rend à la fin.
+- Rendez l'interdit sur `tests/` imposé, pas seulement écrit : un hook dans l'en-tête de l'agent.
+
+**Indice.** Un agent peut porter ses propres hooks, dans son en-tête (champ `hooks`), comme un skill hier. Un hook `PreToolUse` sur `Edit|Write` reçoit le chemin du fichier dans `tool_input.file_path`. Un code de sortie 2 refuse l'outil, et le message sur stderr revient à l'agent. Un seul petit script, qui prend le dossier interdit en argument, sert à `dev` et au testeur.
 
 **Les pièges.**
 
-- **« Ne touche pas à `tests/` » est une consigne.** Elle est suivie le plus souvent, sans garantie. Vous la ferez vérifier par un script à l'étape 8.
+- **« Ne touche pas à `tests/` » est une consigne.** Elle est suivie le plus souvent, sans garantie. Le hook l'impose.
+- **Le hook ne voit pas `Bash`.** Un `sed` lancé par `Bash` passe à côté. Le contrôle git de l'étape 8 l'attrape.
 - **Le hors périmètre.** Le ticket l'écrit : l'agent ne doit pas faire l'interface web « en passant ».
 
 ## Étape 5 · L'agent `testeur`
@@ -159,6 +235,9 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 - Écrivez `.claude/agents/testeur.md`, qui précharge ce skill.
 - Ce qu'il fait quand un test échoue à cause du code.
 - Ce qu'il écrit dans `rapport-tests.md`.
+- Le même hook qu'à l'étape 4, cette fois sur `src/`.
+
+**Indice.** Deux champs font le travail : `skills` dans l'en-tête de l'agent, pour précharger le skill ; `user-invocable: false` dans l'en-tête du skill, pour le cacher du menu `/`.
 
 **Les pièges.**
 
@@ -180,6 +259,8 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 - Chaque constat avec sa preuve `fichier:ligne`, classé important ou détail.
 - Une première ligne de `revue.md` qu'un script ou `/goal` peut lire sans tout relire.
 
+**Indice.** Pas de hook : sans `Edit`, il ne modifie pas le code. `Write` ne lui sert qu'à écrire `revue.md`. Une première ligne du genre `Constats importants : N` se lit d'un coup d'œil.
+
 **Les pièges.**
 
 - **Le champ `memory`.** Dès qu'il est activé, l'agent reçoit `Read`, `Write` et `Edit`. Un relecteur avec mémoire n'est plus en lecture seule.
@@ -198,6 +279,8 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 - À chaque délégation, il donne le numéro du ticket et les chemins des fichiers à lire.
 - Il finit par un résumé : les fichiers modifiés, la couverture, le nombre de constats importants, les points à confirmer.
 
+**Indice.** Trois champs dans l'en-tête : `description`, `argument-hint`, `disable-model-invocation`. Dans le corps, `$0` est le premier argument : le numéro du ticket. Écrivez les étapes numérotées, une phrase chacune : « Délègue à `regles` : … ».
+
 **Les pièges.**
 
 - **Un agent ne voit pas la conversation du skill.** Le skill doit dire à Claude de tout mettre dans la consigne.
@@ -215,6 +298,8 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 - après le relecteur : que faire d'un constat important, combien de fois ?
 - un contrôle de la consigne de `dev` et du testeur : une commande git qui montre si un fichier interdit a été touché.
 - ce que fait le skill quand un retour de trop arrive.
+
+**Indice.** Le skill dit à Claude de lancer la commande, d'afficher sa sortie, et ce qu'il fait selon le résultat. Une étape de contrôle tient en trois lignes : la commande, l'affichage, la règle (« Échec : retour à l'étape 3, deux fois au plus »).
 
 **Les pièges.**
 
@@ -280,9 +365,9 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 - [ ] `regles` n'a pas `Edit`, et signale le point ouvert.
 - [ ] La spec a un cas de test par critère, et le point ouvert est marqué.
 - [ ] Vous avez ouvert la transcription d'un agent (`/tasks`).
-- [ ] `dev` ne touche pas `tests/`, et ne fait rien du hors périmètre.
+- [ ] `dev` ne touche pas `tests/`, et un hook l'impose.
 - [ ] `conventions-tests` est préchargé par `testeur`, et absent du menu `/`.
-- [ ] `testeur` signale un test rouge sans corriger le code.
+- [ ] `testeur` signale un test rouge sans corriger le code, et un hook lui interdit `src/`.
 - [ ] `relecteur` n'a ni `Edit` ni `memory`, et sa première ligne se lit seule.
 - [ ] `/livrer` ne se lance qu'à la main, et délègue chaque étape.
 - [ ] Chaque contrôle a un nombre de retours.
@@ -299,11 +384,25 @@ Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de 
 
 ## Solution
 
-La solution complète est dans `exemple/.claude/` : les quatre agents, `/livrer` et `conventions-tests`. Si le temps manque, copiez-la et passez à l'étape 9 :
+La solution complète est dans `exemple/.claude/` : les quatre agents, leurs hooks, `/livrer` et `conventions-tests`. Si le temps manque, copiez-la et passez à l'étape 9.
+
+### Essayer la solution telle quelle
+
+Depuis la racine du dépôt :
 
 ```bash
+cd helpdesk-jours2-3
+git status --short                                   # vide ; sinon : git stash -u
+git switch -c pipeline-482
 cp -r ../jour3/tp2-pipeline/exemple/.claude/. .claude/
+claude
 ```
+
+Puis, dans Claude : `/livrer 482`. Acceptez les commandes `npm`, `node` et `git diff`.
+
+**Vous devez obtenir**, dans `docs/pipeline/482/` : `SPEC.md`, `rapport-tests.md` et `revue.md`. Et, à la fin, un résumé : les fichiers modifiés, la sortie du script de couverture, le nombre de constats importants, les points « À CONFIRMER ».
+
+La copie remplace l'agent `relecteur` de lundi. Les réglages et les hooks de `.claude/settings.json` ne changent pas.
 
 ### Étape 1
 
@@ -336,7 +435,7 @@ Le point ouvert (7 jours, ou 168 heures ?) doit apparaître dans la spec, tranch
 - `tools: Read, Grep, Glob, Edit, Write, Bash` : il code et lance le linter.
 - `model: sonnet` : il exécute un plan écrit.
 - Il lance `npm run lint` et `npm run typecheck`, pas les tests.
-- Il ne touche pas `tests/` : les tests sont le travail de l'agent suivant.
+- Il ne touche pas `tests/` : les tests sont le travail de l'agent suivant. Un hook `PreToolUse` l'impose : `.claude/hooks/proteger-dossier.mjs tests/`.
 - Un constat renvoyé : il corrige ce point précis, pas le reste.
 
 ### Étape 5 · `testeur` et `conventions-tests`
@@ -346,6 +445,7 @@ Le point ouvert (7 jours, ou 168 heures ?) doit apparaître dans la spec, tranch
 - `skills: [conventions-tests]` dans l'en-tête de l'agent : le skill est chargé dès le départ.
 - `user-invocable: false` dans le skill : il n'apparaît pas dans le menu `/`.
 - `maxTurns: 30`.
+- Le même hook, sur `src/`.
 - Un test rouge à cause du code : il l'écrit dans le rapport, avec le fichier et la ligne en cause.
 
 ### Étape 6 · `relecteur`
@@ -368,7 +468,7 @@ Le point ouvert (7 jours, ou 168 heures ?) doit apparaître dans la spec, tranch
 - Après le testeur : `npm test`, puis `node scripts/couverture.mjs --seuil 80 --modifies`, sorties affichées. Échec : retour au testeur, deux fois au plus.
 - Après le relecteur : un constat important, retour à `dev`, une fois.
 - Un retour de trop : arrêt, et dire à quelle étape et pourquoi.
-- Le contrôle des fichiers interdits n'est pas dans la solution : ajoutez-le. Par exemple, après `dev`, `git diff --name-only -- tests/` doit être vide.
+- Après `dev` : `git diff --name-only -- tests/`, sortie affichée, qui doit être vide. Il attrape ce que le hook ne voit pas (une modification par `Bash`).
 
 ### Étape 10 · La condition
 

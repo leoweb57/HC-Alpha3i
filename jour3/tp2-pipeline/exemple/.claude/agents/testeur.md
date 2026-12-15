@@ -5,6 +5,13 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 model: sonnet
 maxTurns: 30
 skills: [conventions-tests]
+hooks:
+  PreToolUse:
+    - matcher: "Edit|Write"
+      hooks:
+        - type: command
+          command: node
+          args: ["${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-dossier.mjs", "src/"]
 ---
 
 Lis la spec indiquée. Écris les tests dans `tests/` : un test par cas de la spec, au moins.

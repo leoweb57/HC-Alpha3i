@@ -1,4 +1,4 @@
-# Slide 69 · Exemple : les consignes d'une code review
+# Slide 62 · Exemple : les consignes d'une code review
 
 Module 4 · La revue. Le `REVIEW.md` complet du TP 4. Un seul fichier de
 consignes, lu par les trois scénarios :
