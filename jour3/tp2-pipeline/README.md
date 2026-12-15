@@ -1,329 +1,367 @@
-# Jour 3 · TP 2 · Un pipeline piloté par une condition de fin (45 min)
+# Jour 3 · TP 2 · Un pipeline d'agents, du ticket au code relu (90 min)
 
 ## Ce que vous allez faire
 
-Compléter un pipeline de quatre agents et un skill qui les enchaîne, puis lui confier un ticket du début à la fin, sans intervenir.
-
-Deux parcours. Choisissez-en un : les étapes ne sont pas les mêmes.
-
-| | Parcours A · Sur HelpDesk | Parcours B · Sur votre projet |
-|---|---|---|
-| Vous partez de | Le ticket 482, quatre agents à compléter | Le portage du modèle horaire (Atelog), ou le ticket #5589 (Alpha 3i) |
-| Le contrôle | La couverture des fichiers modifiés ≥ 80 % | La comparaison ancien / nouveau, ou vos tests Angular |
-| Vous repartez avec | Un pipeline qui livre un ticket sans vous | Le même pipeline, adapté à votre cas |
-
-## Avant de commencer : comment marche le pipeline
-
-À lire avant l'étape 1 : tout ce qui suit sert dans les deux parcours.
-
-### Un pipeline, c'est quoi ?
-
-Des sous-agents qui travaillent **à la suite**. Chacun fait une seule tâche, puis passe un fichier au suivant. Celui du TP mène un ticket jusqu'au code relu.
-
-| Agent · `.claude/agents/` | Ce qu'il fait | Outils | Modèle | Il passe au suivant |
-|---|---|---|---|---|
-| 1 · `regles` | Lit le ticket et les règles, écrit la spec | Lecture | Opus | `SPEC.md` |
-| 2 · `dev` | Implémente la spec, rien d'autre | Édition | Sonnet | le diff |
-| 3 · `testeur` | Écrit et lance les tests | Édition dans `tests/` | Sonnet | `rapport-tests.md` |
-| 4 · le script `couverture.mjs` (pas un agent) | Compare la couverture au seuil | Un script | Aucun | un code de sortie |
-| 5 · `relecteur` | Relit le diff, qu'il n'a pas écrit | Lecture | Opus | `revue.md` |
-
-- **La couverture est un script, pas un agent.** Comparer un chiffre à un seuil ne demande pas de modèle.
-- **Le modèle suit le module 1.** Opus là où l'on décide (la spec, la revue), Sonnet là où l'on exécute.
-- **Deux agents en plus, selon le ticket.** Une maquette si le ticket touche le front, validée avant le code. Une mise à jour de la doc si le diff change un comportement documenté.
-
-### Les agents se passent des fichiers, pas des résumés
-
-Chaque agent écrit dans `docs/pipeline/<ticket>/` : `SPEC.md`, `rapport-tests.md`, `couverture.txt`, `revue.md`. Le code, lui, est dans le diff git.
-
-- **On peut le relire** : vous, l'agent suivant, un job de CI.
-- **Il survit à `/compact`** : un résumé s'oublie, un fichier reste.
-- **On peut reprendre** : une étape échoue, on la relance seule, avec la même spec.
-- **Il sert de preuve** : affiché dans la conversation, il permet à `/goal` de juger.
-
-Un résumé passé d'agent en agent se déforme à chaque passage. Un fichier se relit.
-
-### Un agent, de près : `testeur`
-
-Un agent du pipeline est un fichier `.claude/agents/<nom>.md` : un en-tête, puis sa consigne.
-
-| Champ | Ce qu'on y met |
-|---|---|
-| `tools` | Seulement les outils utiles à cet agent. Le relecteur n'a ni `Edit` ni `Write` |
-| `model` | `sonnet` pour exécuter, `opus` pour décider |
-| `maxTurns` | Une borne par agent : un agent qui tourne en rond s'arrête |
-| `skills` | Les skills chargés dès le départ, par exemple les conventions de test de l'équipe |
-| Le corps | Ce qu'il lit, ce qu'il ne touche pas, ce qu'il rend |
-
-« Ne modifie jamais `src/` » est une consigne : elle est suivie le plus souvent, sans garantie. Pour en être sûr, un script vérifie après l'agent avec `git diff --name-only`.
-
-Le testeur signale un test qui échoue à cause du code, il ne corrige pas le code. Sinon, il finit par réécrire le code pour faire passer ses tests.
-
-### Le chef d'orchestre : le skill `/livrer`
-
-Un skill, lancé dans votre conversation, enchaîne les agents. Il connaît tout le déroulé ; chaque agent ne connaît que son étape.
-
-```text
-1. Délègue à regles : la spec du ticket.
-2. Délègue à dev : implémenter la spec.
-3. Délègue à testeur : les tests et leur rapport.
-4. Lance le script de couverture. Échec : retour à l'étape 3, deux fois au plus.
-5. Délègue à relecteur : la revue du diff. Constat important : retour à l'étape 2, une fois.
-6. Affiche : fichiers modifiés, couverture, constats.
-```
-
-- **`disable-model-invocation: true`** : c'est vous qui lancez une livraison, pas Claude de sa propre initiative.
-- **« Délègue à … »** : chaque agent démarre dans une conversation vierge. Votre conversation ne reçoit que son retour court.
-- **Les contrôles sont écrits** : un script, ou la revue, décide si on passe à l'étape suivante.
-- **Les retours sont comptés** : deux fois, puis arrêt et compte rendu. Sans nombre, deux agents peuvent se renvoyer la balle longtemps.
-- **L'étape 6 affiche le résumé** : c'est ce que vous lisez, et ce que `/goal` pourra juger.
-
-Le skill est une consigne : Claude la suit le plus souvent. Pour un enchaînement garanti à l'identique, il faut un workflow.
-
-### Un contrôle : trois façons de l'imposer
-
-| Où | Comment | Ce que ça vaut |
-|---|---|---|
-| Dans l'étape du skill | Un script rend un code de sortie ; Claude le lit et applique la règle écrite | Suivi, sans garantie |
-| Dans les réglages | Un hook `SubagentStop` ou `Stop` refuse la fin (code 2) tant que le seuil n'est pas atteint | Imposé |
-| Pour la session | `/goal` : après chaque tour, un modèle juge ce que la conversation montre | Jugé |
-
-On les combine : le script mesure, le skill réagit, `/goal` garde Claude au travail tant que le script ne passe pas.
-
-Un hook `Stop` n'est pas coupé au bout de huit refus si Claude utilise des outils entre deux : prévoyez un compteur dans le script.
-
-### Piloter par une condition de fin
-
-Le skill fait **une** passe complète. Si tout passe du premier coup, c'est fini. Sinon, `/goal` relance un tour tant que la condition n'est pas remplie, avec la raison du verdict : couverture trop basse, constat important dans la revue…
-
-- Le skill décrit le chemin, la condition dit où s'arrêter : il faut les deux.
-- L'évaluateur ne lit que la conversation : c'est l'étape 6 du skill, qui affiche les résultats, qui rend la condition jugeable.
-- Tant qu'un agent travaille en arrière-plan, l'évaluation attend : c'est normal.
-- `Ctrl+O` montre le détail des verdicts, `/goal` montre l'état.
-
-### Six bornes pour un pipeline
-
-Un pipeline qui tourne seul doit pouvoir s'arrêter seul.
-
-| Borne | Où |
-|---|---|
-| `maxTurns` | Dans l'en-tête de chaque agent |
-| Des retours comptés | Deux reprises par contrôle, puis arrêt et compte rendu |
-| « arrêt après 25 tours » | Dans la condition de `/goal`. En script : `--max-turns`, `--max-budget-usd` |
-| Peu d'outils | Le relecteur lit, il n'édite pas. Aucun agent ne pousse |
-| `claude -w ticket-482` | Tout le pipeline dans un worktree : votre copie de travail reste propre |
-| Une personne | Elle lit la revue, pousse la branche et ouvre la merge request |
-
-Un seul worktree pour tout le pipeline, pas un par agent : chaque agent doit voir le travail du précédent. `claude -w` part de la branche par défaut du dépôt distant ; pour emporter un travail non poussé, réglez `worktree.baseRef` à `head`. `--max-budget-usd` est une estimation : gardez une marge.
-
-### Un relecteur qui n'a pas écrit le code
-
-La même recette que Code Review, le service de revue d'Anthropic :
-
-1. **Chercher** sous plusieurs angles : logique, sécurité, tests.
-2. **Vérifier** chaque constat, avec une preuve `fichier:ligne`.
-3. **Classer** : fusionner les doublons, trier en important ou détail.
-4. **Publier** peu de constats, pas de remarques de style.
-
-Quatre règles pour votre relecteur :
-
-- **Un contexte neuf** : un sous-agent, pas une copie de la conversation, qui hériterait des angles morts de l'auteur.
-- **En lecture seule** : il signale, la correction revient à l'agent `dev`.
-- **Des consignes de revue écrites** : quoi signaler, à quel niveau, quoi ignorer.
-- **Un modèle fort** : relire, c'est décider. Opus, ou un advisor.
-
-Attention au champ `memory` : dès qu'il est activé, le sous-agent reçoit `Read`, `Write` et `Edit`. Un relecteur avec mémoire n'est plus en lecture seule.
-
-## Parcours A · Sur HelpDesk
-
-| Étape | Ce que vous faites | Ce que vous vérifiez |
-|---|---|---|
-| 1. Installer (5 min) | Vous copiez les agents et le skill dans HelpDesk | `/agents` montre les quatre agents |
-| 2. Les agents (10 min) | Vous remplissez deux trous par agent | Chaque agent a ses outils, sa borne, son interdit |
-| 3. Les contrôles (10 min) | Vous complétez trois passages de `/livrer` | Chaque échec a un retour, et un nombre de retours |
-| 4. Lancer (20 min) | La condition de fin, puis `/livrer 482` | Le ticket est livré sans vous |
+Monter un pipeline : des agents qui travaillent à la suite, chacun sur une seule tâche, et un skill qui les enchaîne. Puis lui confier le ticket 482 de HelpDesk, de la spec jusqu'au code relu, sans intervenir.
 
 Le ticket : `helpdesk-jours2-3/tickets/482.md`, rouvrir un ticket clos. Sept critères d'acceptation, un point ouvert.
 
-### Étape 1 · Installer (5 min)
+**À la fin**, `/livrer 482` produit, sans vous :
 
-Depuis la racine du dépôt, sur une branche, avec un dépôt propre :
+- une spec, avec le point ouvert tranché par défaut et signalé ;
+- le code et les tests ;
+- une couverture d'au moins 80 % sur les fichiers modifiés ;
+- une revue faite par un agent qui n'a pas écrit le code.
 
-```bash
-cd helpdesk-jours2-3
-git status --short          # vide ; sinon : git stash -u
-git switch -c pipeline-482
-cp -r ../jour3/tp2-pipeline/depart/.claude/. .claude/
-```
+| Étape | Ce que vous faites |
+|---|---|
+| 1. Préparer | Une branche, le ticket lu, le script de couverture essayé à la main |
+| 2. L'agent `regles` | Il écrit la spec |
+| 3. Essayer un agent seul | La spec du 482, et son point ouvert |
+| 4. L'agent `dev` | Il code la spec, rien d'autre |
+| 5. L'agent `testeur` | Il écrit les tests, avec les conventions de l'équipe |
+| 6. L'agent `relecteur` | Il relit sans pouvoir modifier |
+| 7. Le chef d'orchestre | Le skill `/livrer`, qui enchaîne les agents |
+| 8. Les contrôles | Ce qui décide si on passe à l'étape suivante |
+| 9. Lancer | `/livrer 482`, sans intervenir |
+| 10. La condition de fin | `/goal`, si une passe ne suffit pas |
+| 11. Reprendre une étape | Relancer un seul agent, à partir des fichiers |
 
-La copie remplace l'agent `relecteur` de lundi par sa version du pipeline.
+Pour chaque étape : le besoin, pourquoi, les pièges. Les formats sont dans les slides du module 2, et dans ce que vous avez écrit lundi (agents) et hier (skills). À la fin, une grille à cocher, puis la solution.
 
-Lancez `claude`, puis `/agents`. **Vous devez voir** : `regles`, `dev`, `testeur`, `relecteur`.
+## Le pipeline à construire
 
-| Pièce | Ce qu'elle fait | Ce qu'elle écrit |
+| Agent · `.claude/agents/` | Ce qu'il fait | Il passe au suivant |
 |---|---|---|
-| `regles` | Lit le ticket et le code, écrit la spec | `docs/pipeline/482/SPEC.md` |
-| `dev` | Implémente la spec | `src/`, `docs/API.md` |
-| `testeur` | Écrit les tests de la spec | `tests/`, `docs/pipeline/482/rapport-tests.md` |
-| `relecteur` | Relit les fichiers modifiés | `docs/pipeline/482/revue.md` |
-| `/livrer` | Enchaîne les quatre, lance les scripts, compte les retours | Rien : il délègue |
-| `conventions-tests` | Les conventions de test, lues par le testeur | Rien : un skill de référence |
+| 1 · `regles` | Lit le ticket et les règles, écrit la spec | `docs/pipeline/482/SPEC.md` |
+| 2 · `dev` | Implémente la spec | le diff, dans git |
+| 3 · `testeur` | Écrit et lance les tests | `docs/pipeline/482/rapport-tests.md` |
+| 4 · un script, pas un agent | Compare la couverture au seuil | un code de sortie |
+| 5 · `relecteur` | Relit le diff | `docs/pipeline/482/revue.md` |
 
-### Étape 2 · Les agents (10 min)
+Et le skill `/livrer`, qui les lance dans l'ordre.
 
-Ouvrez les quatre fichiers de `.claude/agents/`. Chaque trou est marqué `TROU 1` ou `TROU 2`.
+Pour écrire un agent, vous pouvez utiliser `/agents`, ou demander à Claude de l'écrire. Dans les deux cas, relisez chaque ligne : c'est vous qui en répondez.
 
-| Agent | Trou 1 | Trou 2 |
-|---|---|---|
-| `regles` | `tools` : le minimum pour lire le code et écrire un fichier | `model` : écrire une spec, c'est décider |
-| `dev` | `tools` : il écrit du code et lance le linter | Ce qu'il ne doit pas toucher, et pourquoi |
-| `testeur` | `maxTurns` : une borne pour cet agent | Que faire quand un test échoue à cause du code |
-| `relecteur` | `tools` : il signale, il ne corrige pas | La première ligne de `revue.md`, lisible par un script |
+## Étape 1 · Préparer
 
-`tools` s'écrit comme une liste : `Read, Grep, Glob, Write`.
+**Le besoin.** Un endroit propre où le pipeline peut travailler, et un ticket que vous connaissez.
 
-Pour le relecteur, la première ligne doit permettre de trancher sans tout relire. La condition de fin de l'étape 4 attend : `Constats importants : 0`.
+**Pourquoi.** Le pipeline va modifier `src/`, `tests/` et `docs/`. Sur une branche, vous pouvez tout jeter. Et sans avoir lu le ticket, vous ne saurez pas juger ce qu'il produit.
 
-### Étape 3 · Les contrôles (10 min)
+**À vous.**
 
-Ouvrez `.claude/skills/livrer/SKILL.md`. Trois passages sont marqués `À COMPLÉTER`.
+- Dans `helpdesk-jours2-3/`, partez d'un dépôt propre, sur une nouvelle branche `pipeline-482`.
+- Lisez le ticket 482. Repérez les sept critères et le point ouvert.
+- Lancez le script de couverture à la main, sur les fichiers modifiés seulement : `node scripts/couverture.mjs --seuil 80 --modifies`. Lisez son en-tête pour comprendre ses options.
 
-| Passage | La question | Une piste |
-|---|---|---|
-| Étape 4, le contrôle | Quel script, quel seuil ? Que faire en cas d'échec, combien de fois ? | `npm test`, puis `node scripts/couverture.mjs --seuil 80 --modifies` |
-| Étape 5, la revue | Que faire d'un constat important, combien de fois ? | Retour au `dev`, une fois |
-| Étape 6, le résumé | Qu'afficher pour que `/goal` puisse juger ? | Les sorties des scripts, le nombre de constats |
+**Les pièges.**
 
-Un retour sans limite, c'est une boucle sans fin. Donnez toujours un nombre.
+- **Des fichiers modifiés d'hier.** Le script `--modifies` les compterait. Mettez-les de côté avant.
+- **Un agent `relecteur` existe déjà.** C'est celui de lundi. Vous allez le remplacer par celui du pipeline.
 
-Relancez Claude (`/exit`, puis `claude`) : les agents et les skills sont lus au démarrage.
+## Étape 2 · L'agent `regles`
 
-### Étape 4 · Lancer (20 min)
+**Le besoin.** Une spec écrite avant le code : les règles, les fichiers à toucher, un cas de test par critère, le hors périmètre, et les points ouverts.
 
-Dans Claude, `/clear`, puis la condition de fin :
+**Pourquoi.** Chaque agent suivant lit ce fichier. C'est le contrat. Un résumé passé d'agent en agent se déforme ; un fichier se relit.
 
-```text
-/goal node scripts/couverture.mjs --seuil 80 --modifies sort en 0 ; npm test sort en 0 ; la première ligne de docs/pipeline/482/revue.md est « Constats importants : 0 » ; aucun test existant n'est modifié ; arrêt après 25 tours.
-```
+**À vous.** Écrivez `.claude/agents/regles.md`.
 
-Puis :
+- Quels outils ? Il lit le code et écrit un seul fichier.
+- Quel modèle ? Écrire une spec, c'est décider (module 1).
+- Une borne : combien de tours au plus ?
+- Ce qu'il fait d'un point ouvert du ticket.
+- Ce qu'il fait si le ticket se contredit.
 
-```text
-/livrer 482
-```
+**Les pièges.**
 
-Laissez tourner. Ne répondez pas à sa place : s'il s'arrête, lisez pourquoi.
+- **`Edit` dans ses outils.** Il pourrait toucher au code. Il ne doit écrire que dans `docs/pipeline/`.
+- **Le point ouvert tranché en silence.** L'agent doit le signaler, sinon personne ne le verra.
+- **Une description vague.** C'est elle que Claude lit pour choisir l'agent.
 
-**Vous devez voir**, dans l'ordre :
+## Étape 3 · Essayer un agent seul
 
-1. `regles` écrit la spec. Le point ouvert du ticket (7 jours, ou 168 heures ?) y est tranché par défaut et marqué « À CONFIRMER ».
-2. `dev` modifie `src/routes/`, `src/services/`, `docs/API.md`.
-3. `testeur` écrit les tests et le rapport.
-4. Les deux scripts du contrôle, et leurs sorties.
-5. `relecteur` écrit la revue. Première ligne : `Constats importants : N`.
-6. Le résumé, puis `/goal` qui annonce la condition atteinte.
+**Le besoin.** Vérifier un agent avant de l'enchaîner aux autres.
 
-Relisez ensuite `docs/pipeline/482/` : la spec, le rapport de tests, la revue. Cherchez le « À CONFIRMER » : c'est à vous de trancher.
+**Pourquoi.** Dans un pipeline, une spec ratée fait rater tout le reste. Un agent essayé seul se corrige vite.
 
-### C'est réussi quand
+**À vous.**
 
-- Le ticket 482 est livré sans que vous interveniez, en moins de 25 tours.
-- La couverture des fichiers modifiés est au moins de 80 %, la revue n'a aucun constat important.
-- Vous avez lu le point « À CONFIRMER » de la spec.
+- Relancez Claude : les agents sont lus au démarrage.
+- Demandez à Claude d'utiliser l'agent `regles` pour le ticket 482.
+- Ouvrez `docs/pipeline/482/SPEC.md`. Le point ouvert est-il tranché et signalé ? Chaque critère a-t-il son cas de test ?
+- Pendant que l'agent travaille, ouvrez `/tasks`, puis Entrée : lisez la consigne que Claude lui a écrite.
 
-Gardez la branche : le TP 5 part de `docs/pipeline/482/`.
+**Les pièges.**
 
-### Exemple
+- **L'agent ne voit pas votre conversation.** Tout ce qu'il doit savoir est dans sa définition et dans la consigne que Claude lui écrit. Si la spec manque d'une information, c'est là qu'il faut regarder.
+- **Corriger la spec à la main.** Corrigez plutôt l'agent, puis relancez : sinon, le prochain ticket aura le même défaut.
 
-`exemple/.claude/` : les quatre agents et le skill, complets. Si le temps manque, copiez-les à la place des vôtres et passez à l'étape 4 :
+## Étape 4 · L'agent `dev`
+
+**Le besoin.** Un agent qui implémente la spec, et rien d'autre.
+
+**Pourquoi.** S'il écrit aussi les tests, il écrira des tests qui passent sur son code, même faux.
+
+**À vous.** Écrivez `.claude/agents/dev.md`.
+
+- Ce qu'il lit : la spec, et les règles du projet.
+- Ce qu'il ne touche pas, et pourquoi.
+- Ce qu'il lance pour vérifier son code, sans les tests.
+- Ce qu'il fait quand on lui renvoie un constat de revue ou un test rouge.
+- Ce qu'il rend à la fin.
+
+**Les pièges.**
+
+- **« Ne touche pas à `tests/` » est une consigne.** Elle est suivie le plus souvent, sans garantie. Vous la ferez vérifier par un script à l'étape 8.
+- **Le hors périmètre.** Le ticket l'écrit : l'agent ne doit pas faire l'interface web « en passant ».
+
+## Étape 5 · L'agent `testeur`
+
+**Le besoin.** Un agent qui écrit un test par cas de la spec, avec les conventions de l'équipe.
+
+**Pourquoi.** Les conventions (Vitest, `maintenant` passé en argument, la base rechargée avant chaque test) ne sont pas dans le ticket. Un skill de référence les donne à l'agent dès le départ.
+
+**À vous.**
+
+- Écrivez un skill `conventions-tests`, que personne ne lance à la main : une connaissance de fond. Mettez-y les conventions de test de HelpDesk (lisez `tests/` pour les trouver).
+- Écrivez `.claude/agents/testeur.md`, qui précharge ce skill.
+- Ce qu'il fait quand un test échoue à cause du code.
+- Ce qu'il écrit dans `rapport-tests.md`.
+
+**Les pièges.**
+
+- **Le testeur qui corrige le code.** Il finit par réécrire le code pour faire passer ses tests. Il signale, il ne corrige pas.
+- **Modifier un test existant.** Un test existant qui casse, c'est un comportement qui a changé : c'est à signaler.
+- **Le skill de conventions visible dans le menu `/`.** Il n'est pas fait pour être lancé à la main. Un champ de l'en-tête le cache.
+
+## Étape 6 · L'agent `relecteur`
+
+**Le besoin.** Une revue faite par un agent qui n'a pas écrit le code, et qui ne peut pas le modifier.
+
+**Pourquoi.** L'auteur relit avec ses propres angles morts. Un contexte neuf ne les a pas.
+
+**À vous.** Remplacez `.claude/agents/relecteur.md`.
+
+- Quels outils ? Il signale, il ne corrige pas. Mais il écrit `revue.md`.
+- Quel modèle ? Relire, c'est décider.
+- Ses angles : la logique, la sécurité, les tests.
+- Chaque constat avec sa preuve `fichier:ligne`, classé important ou détail.
+- Une première ligne de `revue.md` qu'un script ou `/goal` peut lire sans tout relire.
+
+**Les pièges.**
+
+- **Le champ `memory`.** Dès qu'il est activé, l'agent reçoit `Read`, `Write` et `Edit`. Un relecteur avec mémoire n'est plus en lecture seule.
+- **Des constats inventés.** Sans consigne, un relecteur trouve toujours quelque chose. Dites-lui qu'il a le droit d'écrire « rien à signaler ».
+
+## Étape 7 · Le chef d'orchestre
+
+**Le besoin.** Un skill qui lance les quatre agents dans l'ordre, et que vous seul pouvez lancer.
+
+**Pourquoi.** Le skill connaît tout le déroulé ; chaque agent ne connaît que son étape. Et une livraison ne doit pas partir parce que Claude l'a jugé utile.
+
+**À vous.** Écrivez `.claude/skills/livrer/SKILL.md`.
+
+- Il reçoit un numéro de ticket.
+- Il ne code pas, ne teste pas, ne relit pas : il délègue.
+- À chaque délégation, il donne le numéro du ticket et les chemins des fichiers à lire.
+- Il finit par un résumé : les fichiers modifiés, la couverture, le nombre de constats importants, les points à confirmer.
+
+**Les pièges.**
+
+- **Un agent ne voit pas la conversation du skill.** Le skill doit dire à Claude de tout mettre dans la consigne.
+- **Le résumé oublié.** Sans lui, vous devez ouvrir quatre fichiers pour savoir où en est le ticket. Et `/goal` ne pourra rien juger (étape 10).
+
+## Étape 8 · Les contrôles
+
+**Le besoin.** Entre deux étapes, quelque chose décide si on passe. Pas l'avis d'un agent : une commande, ou une revue.
+
+**Pourquoi.** Un seuil de couverture est un chiffre : c'est un script qui le lit, pas un modèle. Et un retour en arrière sans limite, c'est une boucle sans fin.
+
+**À vous.** Dans `/livrer`, ajoutez :
+
+- après le testeur : les tests et le script de couverture. Que faire en cas d'échec, combien de fois ?
+- après le relecteur : que faire d'un constat important, combien de fois ?
+- un contrôle de la consigne de `dev` et du testeur : une commande git qui montre si un fichier interdit a été touché.
+- ce que fait le skill quand un retour de trop arrive.
+
+**Les pièges.**
+
+- **Un retour sans nombre.** Deux agents peuvent se renvoyer la balle longtemps. Écrivez toujours « deux fois au plus ».
+- **Lire la sortie au lieu du code de sortie.** Le script dit oui ou non par son code de sortie : faites-le afficher.
+
+## Étape 9 · Lancer
+
+**Le besoin.** Le ticket 482, de la spec à la revue, sans vous.
+
+**Pourquoi.** C'est le but : vous ne relisez qu'à la fin, ce que les contrôles n'ont pas pu juger.
+
+**À vous.**
+
+- Effacez `docs/pipeline/482/` de l'étape 3 : le pipeline repart de zéro.
+- Relancez Claude, `/clear`, puis `/livrer 482`.
+- Laissez tourner. Ne répondez pas à sa place : s'il s'arrête, lisez pourquoi.
+- Comptez quelques minutes : notre essai a pris 4 minutes, pour environ 1 $ estimé.
+
+**Les pièges.**
+
+- **Les demandes d'autorisation.** Le pipeline lance `npm` et `node`. Acceptez-les avec « ne plus demander », ou passez en mode auto avant de lancer.
+- **Intervenir « pour aider ».** Si vous corrigez à la main, vous ne savez plus si le pipeline marche.
+
+## Étape 10 · La condition de fin
+
+**Le besoin.** Si une passe ne suffit pas, Claude continue jusqu'à ce que la preuve soit là.
+
+**Pourquoi.** Le skill fait une passe. La condition dit où s'arrêter. Il faut les deux.
+
+**À vous.**
+
+- Lisez le résumé de `/livrer`. Tout est-il vert ?
+- Si non, écrivez une condition `/goal` vérifiable : les tests, la couverture, la première ligne de la revue, aucun test existant modifié, et une borne en tours.
+- Regardez les verdicts : `Ctrl+O` pour le détail, `/goal` pour l'état.
+
+**Les pièges.**
+
+- **Mettre `/livrer` dans la condition.** Le skill ne se lance qu'à la main : Claude ne peut pas l'appeler lui-même. Une condition qui le demande tourne en rond jusqu'à l'arrêt forcé.
+- **Une preuve restée dans un fichier.** L'évaluateur ne lit que la conversation. Ce qui n'est pas affiché ne compte pas.
+- **« Aucun test existant n'est modifié ».** Un fichier de test existant apparaît modifié quand le testeur y ajoute des tests : c'est normal. Ce qui compte, c'est qu'aucun test déjà écrit n'ait changé. `git diff tests/` le montre.
+
+## Étape 11 · Reprendre une étape
+
+**Le besoin.** Refaire une seule étape, sans relancer tout le pipeline.
+
+**Pourquoi.** C'est l'intérêt des fichiers entre les agents : chaque étape repart de ce qui est écrit, pas d'une conversation.
+
+**À vous.**
+
+- Effacez `docs/pipeline/482/revue.md`.
+- Demandez à Claude de relancer seulement le relecteur sur ce ticket.
+- Comparez les deux revues.
+- Puis lisez le « À CONFIRMER » de la spec : c'est à vous de trancher.
+- Gardez la branche : le TP 5 part de `docs/pipeline/482/`.
+
+**Les pièges.**
+
+- **Deux revues différentes.** C'est normal : un modèle ne répond pas deux fois pareil. Un constat important qui n'apparaît qu'une fois mérite qu'on le vérifie à la main.
+
+## Grille à cocher
+
+- [ ] Le travail est sur une branche, partie d'un dépôt propre.
+- [ ] `regles` n'a pas `Edit`, et signale le point ouvert.
+- [ ] La spec a un cas de test par critère, et le point ouvert est marqué.
+- [ ] Vous avez lu la consigne que Claude a écrite pour un agent (`/tasks`).
+- [ ] `dev` ne touche pas `tests/`, et ne fait rien du hors périmètre.
+- [ ] `conventions-tests` est préchargé par `testeur`, et absent du menu `/`.
+- [ ] `testeur` signale un test rouge sans corriger le code.
+- [ ] `relecteur` n'a ni `Edit` ni `memory`, et sa première ligne se lit seule.
+- [ ] `/livrer` ne se lance qu'à la main, et délègue chaque étape.
+- [ ] Chaque contrôle a un nombre de retours.
+- [ ] Une commande git vérifie les fichiers interdits.
+- [ ] Le résumé final affiche tout ce que `/goal` doit juger.
+- [ ] Le ticket 482 est livré sans que vous interveniez.
+- [ ] Vous avez relancé une étape seule, à partir des fichiers.
+- [ ] Vous avez tranché le point « À CONFIRMER ».
+
+## Pour aller plus loin
+
+- **Le ticket 483 en arrière-plan.** Lancez une deuxième session sur le ticket 483, en arrière-plan, et suivez les deux dans agent view (`claude agents`). Chacune dans sa copie : sinon, les deux pipelines se marchent dessus.
+- **Un contrôle imposé.** Remplacez le contrôle de couverture du skill par un hook `SubagentStop` qui refuse la fin du testeur tant que le seuil n'est pas atteint.
+
+## Solution
+
+La solution complète est dans `exemple/.claude/` : les quatre agents, `/livrer` et `conventions-tests`. Si le temps manque, copiez-la et passez à l'étape 9 :
 
 ```bash
 cp -r ../jour3/tp2-pipeline/exemple/.claude/. .claude/
 ```
 
+### Étape 1
+
+```bash
+git status --short          # vide ; sinon : git stash -u
+git switch -c pipeline-482
+node scripts/couverture.mjs --seuil 80 --modifies
+```
+
+Sans fichier modifié, le script n'a rien à juger. `--modifies` compare à `HEAD` : il ne juge que ce que le pipeline aura touché.
+
+### Étape 2 · `regles`
+
+`exemple/.claude/agents/regles.md`.
+
+- `tools: Read, Grep, Glob, Write` : lire le code, écrire la spec. Pas d'`Edit`, pas de `Bash`.
+- `model: opus` : la spec décide de tout le reste.
+- `maxTurns: 20`.
+- Le point ouvert : une décision par défaut, marquée « À CONFIRMER ».
+- Un ticket qui se contredit : l'écrire en tête de la spec et s'arrêter.
+
+### Étape 3
+
+Le point ouvert (7 jours, ou 168 heures ?) doit apparaître dans la spec, tranché à 168 heures comme le propose le ticket, et marqué « À CONFIRMER ».
+
+### Étape 4 · `dev`
+
+`exemple/.claude/agents/dev.md`.
+
+- `tools: Read, Grep, Glob, Edit, Write, Bash` : il code et lance le linter.
+- `model: sonnet` : il exécute un plan écrit.
+- Il lance `npm run lint` et `npm run typecheck`, pas les tests.
+- Il ne touche pas `tests/` : les tests sont le travail de l'agent suivant.
+- Un constat renvoyé : il corrige ce point précis, pas le reste.
+
+### Étape 5 · `testeur` et `conventions-tests`
+
+`exemple/.claude/agents/testeur.md` et `exemple/.claude/skills/conventions-tests/SKILL.md`.
+
+- `skills: [conventions-tests]` dans l'en-tête de l'agent : le skill est chargé dès le départ.
+- `user-invocable: false` dans le skill : il n'apparaît pas dans le menu `/`.
+- `maxTurns: 30`.
+- Un test rouge à cause du code : il l'écrit dans le rapport, avec le fichier et la ligne en cause.
+
+### Étape 6 · `relecteur`
+
+`exemple/.claude/agents/relecteur.md`.
+
+- `tools: Read, Grep, Glob, Write` : `Write` pour `revue.md` seulement, aucun `Edit`.
+- `model: opus`.
+- Première ligne : `Constats importants : N`.
+- « Rien à signaler : écris-le. N'invente pas de constat. »
+- Pas de `memory` : il recevrait `Edit`.
+
+### Étapes 7 et 8 · `/livrer`
+
+`exemple/.claude/skills/livrer/SKILL.md`.
+
+- `disable-model-invocation: true` : vous seul le lancez.
+- `argument-hint: "<ticket>"`, et `$0` pour le numéro.
+- « Dans chaque délégation, donne le numéro du ticket et le chemin des fichiers à lire. Un agent ne voit pas cette conversation. »
+- Après le testeur : `npm test`, puis `node scripts/couverture.mjs --seuil 80 --modifies`, sorties affichées. Échec : retour au testeur, deux fois au plus.
+- Après le relecteur : un constat important, retour à `dev`, une fois.
+- Un retour de trop : arrêt, et dire à quelle étape et pourquoi.
+- Le contrôle des fichiers interdits n'est pas dans la solution : ajoutez-le. Par exemple, après `dev`, `git diff --name-only -- tests/` doit être vide.
+
+### Étape 10 · La condition
+
+```text
+/goal node scripts/couverture.mjs --seuil 80 --modifies sort en 0 ; npm test sort en 0 ; la première ligne de docs/pipeline/482/revue.md est « Constats importants : 0 » ; aucun test existant n'est modifié ; arrêt après 25 tours.
+```
+
+`/goal` démarre un tour dès qu'il est posé : Claude reprend là où `/livrer` s'est arrêté, en relançant les agents qu'il faut.
+
 ### Ce que chaque pièce apporte
 
 | Pièce | Ce qu'elle garantit | Ce qu'elle ne garantit pas |
 |---|---|---|
-| Un agent par tâche | Un contexte neuf, des outils comptés | Qu'il respecte sa consigne (« pas `src/` ») |
+| Un agent par tâche | Un contexte neuf, des outils comptés | Qu'il respecte sa consigne |
 | Des fichiers entre les agents | Une trace relisible, une étape relançable seule | Que le fichier dise vrai |
 | Le script de couverture | Un chiffre exact, un code de sortie | Que les tests vérifient quelque chose |
 | Les retours comptés | Pas de boucle sans fin | Que deux retours suffisent |
 | `/goal` | Un tour de plus tant que la preuve manque | Rien que la conversation ne montre pas |
 
-## Parcours B · Sur votre projet
+## Sur votre projet
 
-Deux cas, au choix. Votre code reste dans votre dépôt d'exercices : il n'est pas dans ce dépôt public.
+Le même pipeline s'adapte. Ce qui change, c'est le contrôle.
 
-### Cas 1 · Atelog : le portage du modèle horaire
-
-Les étapes 4 à 6 de votre chaîne de portage. Les règles (`regles.md`) et les tests de lundi sont là.
-
-**Le principe : ancien contre nouveau.** Pour un portage, le contrôle n'est pas un seuil de couverture : c'est la comparaison des sorties de l'ancien et du nouveau code, sur les mêmes entrées.
-
-```text
-pour chaque cas enregistré (entrée, sortie de l'ancien) :
-    sortie ← nouveau module NestJS(entrée)
-    si sortie ≠ sortie de référence :
-        afficher le cas, l'attendu, l'obtenu
-        sortir en erreur
-sortir en 0 : tous les cas sont identiques
-```
-
-- **Pas de Delphi dans le pipeline** : on rejoue les sorties déjà relevées, ici les 7 cas.
-- **Le premier écart** donne à l'agent `dev` un cas précis à corriger.
-- **Pour aller plus loin** : des entrées tirées au hasard, ou un échantillon de production, là où l'ancien code tourne encore.
-
-Quand la spec ne correspond plus au code, l'ancien comportement est la seule référence.
-
-| Étape | Ce que vous faites | Ce que vous vérifiez |
-|---|---|---|
-| 1. Installer (5 min) | Les quatre agents et `/livrer`, comme au parcours A | `/agents` montre les quatre agents |
-| 2. Changer le contrôle (10 min) | L'étape 4 de `/livrer` compare au lieu de mesurer la couverture | La commande de comparaison est écrite en entier |
-| 3. Trancher (10 min) | Les trois points ouverts, avant de lancer | Chaque point a une décision écrite |
-| 4. Lancer (20 min) | La condition de fin, puis `/livrer` | `comparer.mjs` répond CONFORME |
-
-**Étape 2.** Dans `.claude/skills/livrer/SKILL.md`, remplacez l'étape 4 par :
-
-```text
-4. Lance les tests, puis joue les 7 cas et lance :
-   node jeu-essai/comparer.mjs resultat-a-la-main/resultats-attendus.csv <correspondance.json> <dossier des cas obtenus>
-   Affiche la sortie. Un cas « ÉCART » : retour à l'étape 2 avec le détail du cas, deux fois au plus.
-```
-
-**Étape 3.** Le pipeline ne tranchera pas ces points pour vous :
-
-- Les deux comportements discutables du Delphi : reproduits à l'identique, ou écart décidé et écrit ?
-- Où le pipeline capture-t-il la liste produite par le NestJS, pour qu'elle ait le format du corps envoyé à `GestionCreneauFiltre` ?
-- La base de test : myScore y est-il installé ? Sinon, on compare aux sept cas déjà relevés, pas à un rejeu.
-
-**Étape 4.**
-
-```text
-/goal comparer.mjs répond CONFORME pour les 7 cas ; les tests unitaires passent ; aucun fichier de resultat-a-la-main/ ni de source-delphi/ n'est modifié ; les comportements discutables sont listés dans le rapport ; arrêt après 30 tours.
-```
-
-**C'est réussi quand** `comparer.mjs` répond CONFORME, le code suit les règles de l'équipe, et le temps passé est noté à côté des six jours estimés à la main.
-
-Le principe de la comparaison, sur un exemple jouet : `exemple/controle-portage/`.
-
-### Cas 2 · Alpha 3i : le ticket #5589, page « liste des incidents »
-
-Le cahier des charges (v0) donne la matière de chaque agent. Il laisse aussi huit points ouverts.
-
-| Agent | Ce que donne le cahier des charges | À trancher avant de lancer |
-|---|---|---|
-| Règles | Trois niveaux : incident, analyse, action. Douze critères d'acceptation | Les huit points ouverts : filtres, pagination… |
-| Maquette | Arborescence dépliable, zone de filtres, colonnes par niveau | Les colonnes, à faire valider. Joignez la maquette du 23/10 |
-| Code | Une page Angular à créer ; la page de détail et l'endpoint existent | L'endpoint rend-il une liste ? Sinon, le périmètre change |
-| Tests | CA1 à CA12, déjà écrits « étant donné, quand, alors » | Un test par critère décidé, pas par critère ouvert |
-| Revue, doc | Le périmètre et le hors périmètre sont écrits | Rien hors du périmètre |
-
-Ce qui change par rapport au pipeline HelpDesk :
-
-- L'agent `regles` lit le cahier des charges et vos règles Angular (la charte CIMAG 19). Il marque chaque point ouvert « À CONFIRMER » et s'arrête s'il en reste : pour ce ticket, mieux vaut un arrêt qu'une décision par défaut.
-- Un agent `maquette` en plus : une page HTML statique, qu'une personne valide avant l'agent `dev`.
-- L'agent `testeur` écrit un test par critère d'acceptation décidé. Le contrôle de couverture utilise votre commande de test Angular.
-- La condition de fin : votre commande de test sort en 0 ; la revue n'a aucun constat important ; aucun fichier hors du périmètre du ticket n'est modifié (`git diff --name-only`).
-
-**C'est réussi quand** les huit points ouverts sont tranchés avant le lancement, et que le ticket est livré dans son périmètre.
+- **Un portage (Atelog).** Le contrôle n'est pas un seuil de couverture : c'est la comparaison des sorties de l'ancien et du nouveau code, sur les mêmes entrées. Remplacez l'étape de couverture de `/livrer` par un script qui rejoue les cas relevés et sort en erreur au premier écart. Le principe, sur un exemple jouet : `exemple/controle-portage/`.
+- **Une page Angular depuis un ticket (Alpha 3i).** L'agent `regles` lit le cahier des charges et vos règles Angular. Il s'arrête s'il reste un point ouvert : sur ce ticket, mieux vaut un arrêt qu'une décision par défaut. Ajoutez un agent `maquette`, validé par une personne avant `dev`. Le contrôle : votre commande de test, et `git diff --name-only` pour rester dans le périmètre.

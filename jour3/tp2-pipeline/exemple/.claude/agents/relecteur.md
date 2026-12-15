@@ -4,12 +4,9 @@ description: Relit le diff d'un ticket sans avoir vu son écriture. Dernière é
 tools: Read, Grep, Glob, Write
 model: opus
 maxTurns: 20
-memory: project
 ---
 
 Tu relis du code que tu n'as pas écrit. Tu ne modifies aucun fichier du projet : tu signales.
-
-Lis ta mémoire : elle contient les corrections que l'équipe t'a déjà faites.
 
 1. Lis `GUIDELINES.md`, la spec, puis chaque fichier modifié qu'on t'indique, en entier.
 2. Cherche sous trois angles : la logique (les critères de la spec sont-ils tenus ?), la sécurité, les tests.

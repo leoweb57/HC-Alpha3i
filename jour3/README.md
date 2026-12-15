@@ -12,16 +12,16 @@ Deux sortes de dossiers :
 
 | Slide | Dossier | Contenu |
 |---|---|---|
-| 23 · Équipes d'agents | `module2-plusieurs-agents/23-equipes-d-agents/` | L'activation, et une demande complète |
-| 26 · Le script d'un workflow | `module2-plusieurs-agents/26-script-de-workflow/` | `audit-routes.js` : `agent`, `pipeline`, `phase`, `log`, `args`, avec contre-vérification |
-| 30 · La consigne d'un sous-agent | `module2-plusieurs-agents/30-consigne-pour-un-sous-agent/` | Les cinq rubriques, remplies |
-| 33 · L'agent testeur | `module2-plusieurs-agents/33-un-agent-le-testeur/` | `testeur.md` et le skill qu'il précharge |
-| 34, 36 · /livrer et /goal | `module2-plusieurs-agents/34-36-livrer-et-condition-de-fin/` | Le chef d'orchestre et la condition de fin |
-| 44 · claude -p | `module3-headless/44-claude-p-le-mode-headless/` | Une revue en JSON imposé (`--json-schema`), qui décide seule |
-| 52 · Scénario 1 : sur votre poste | `module4-industrialiser/52-scenario1-code-review-sur-votre-poste/` | Toutes les formes de `/code-review` |
-| 54 · Scénario 2 : GitLab CI | `module4-industrialiser/54-scenario2-gitlab-ci/` | `.gitlab-ci.yml` complet, commenté |
-| 55 · Scénario 2 : GitHub Actions | `module4-industrialiser/55-scenario2-github-actions/` | Le plugin officiel, et un relecteur maison |
-| 57 · REVIEW.md | `module4-industrialiser/57-exemple-review-md/` | Les consignes de revue, rubrique par rubrique |
+| 25 · Équipes d'agents | `module2-plusieurs-agents/25-equipes-d-agents/` | L'activation, et une demande complète |
+| 29 · Le script d'un workflow | `module2-plusieurs-agents/29-script-de-workflow/` | `audit-routes.js` : `agent`, `pipeline`, `phase`, `log`, `args`, avec contre-vérification |
+| 35 · La consigne d'un sous-agent | `module2-plusieurs-agents/35-consigne-pour-un-sous-agent/` | Les cinq rubriques, remplies |
+| 38 · L'agent testeur | `module2-plusieurs-agents/38-un-agent-le-testeur/` | `testeur.md` et le skill qu'il précharge |
+| 39, 41 · /livrer et /goal | `module2-plusieurs-agents/39-41-livrer-et-condition-de-fin/` | Le chef d'orchestre et la condition de fin |
+| 48 · claude -p | `module3-headless/48-claude-p-le-mode-headless/` | Une revue en JSON imposé (`--json-schema`), qui décide seule |
+| 56 · Scénario 1 : sur votre poste | `module4-industrialiser/56-scenario1-code-review-sur-votre-poste/` | Toutes les formes de `/code-review` |
+| 58 · Scénario 2 : GitLab CI | `module4-industrialiser/58-scenario2-gitlab-ci/` | `.gitlab-ci.yml` complet, commenté |
+| 59 · Scénario 2 : GitHub Actions | `module4-industrialiser/59-scenario2-github-actions/` | Le plugin officiel, et un relecteur maison |
+| 61 · REVIEW.md | `module4-industrialiser/61-exemple-review-md/` | Les consignes de revue, rubrique par rubrique |
 
 ## Comment s'en servir
 
